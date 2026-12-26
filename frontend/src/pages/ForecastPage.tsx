@@ -126,7 +126,7 @@ export default function ForecastPage({
               {isPlaying ? <Pause size={13} /> : <Play size={13} />}
               <span>{isPlaying ? "Pause Forecast" : "Play Timeline"}</span>
             </button>
-            <div style={{ display: "flex", gap: "4px", background: "#05070a", border: "1px solid rgba(255,255,255,0.08)", padding: "4px", borderRadius: "3px" }}>
+            <div style={{ display: "flex", gap: "4px", background: "var(--bg-surface-elevated)", border: "1px solid rgba(255,255,255,0.08)", padding: "4px", borderRadius: "3px" }}>
               {([0, 6, 12, 24] as const).map(h => (
                 <button
                   key={h}
@@ -328,8 +328,8 @@ export default function ForecastPage({
                     const y = (r: number) => 75 - 57 * calcHollandWind(r) / Math.max(peak, 1);
                     const x = (r: number) => 25 + 260 * r / 160;
                     return <g>
-                      <polyline points={Array.from({length: 161}, (_, r) => `${x(r)},${y(r)}`).join(" ")} fill="none" stroke="#8b5cf6" strokeWidth="2.5"/>
-                      <text x="80" y="12" fill="#ef4444" fontSize="9">Profile peak {peak} km/h</text>
+                      <polyline points={Array.from({length: 161}, (_, r) => `${x(r)},${y(r)}`).join(" ")} fill="none" stroke="#006e67" strokeWidth="2.5"/>
+                      <text x="80" y="12" fill="#a91c33" fontSize="9">Profile peak {peak} km/h</text>
                       <circle cx={x(hoveredRadius)} cy={y(hoveredRadius)} r="4" fill="#f59e0b"/>
                     </g>;
                   })()}
@@ -345,8 +345,8 @@ export default function ForecastPage({
             {/* Launch to Full Tactical Map */}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "12px 16px", background: "rgba(56, 189, 248, 0.05)", border: "1px solid rgba(56, 189, 248, 0.2)", borderRadius: "3px" }}>
               <div>
-                <div style={{ fontSize: "11px", fontWeight: 700, color: "#ffffff" }}>View in tactical map</div>
-                <div style={{ fontSize: "10px", color: "#64748b" }}>Inspect 3D city buildings under active wind load</div>
+                <div style={{ fontSize: "11px", fontWeight: 700, color: "#102d40" }}>View in tactical map</div>
+                <div style={{ fontSize: "10px", color: "#415e70" }}>Inspect 3D city buildings under active wind load</div>
               </div>
               <button
                 type="button"
@@ -365,10 +365,10 @@ export default function ForecastPage({
         <div className="op-technical-panel" style={{ padding: "16px 20px" }}>
           <div className="op-tech-panel-header" style={{ marginBottom: "10px" }}>
             <div className="op-tech-panel-title">
-              <Clock size={13} style={{ color: "#8b5cf6" }} />
+              <Clock size={13} style={{ color: "#005f5b" }} />
               <span>FORECAST WAYPOINTS</span>
             </div>
-            <span style={{ fontSize: "11px", fontFamily: "'Space Mono', monospace", color: "#64748b" }}>
+            <span style={{ fontSize: "11px", fontFamily: "'Space Mono', monospace", color: "#415e70" }}>
               {mlResult?.model_provenance.uncertainty_status ?? "Model unavailable"}
             </span>
           </div>
@@ -394,14 +394,14 @@ export default function ForecastPage({
                   }}
                   onClick={() => { setSelectedHorizon(w.horizon); setIsPlaying(false); }}
                 >
-                  <td style={{ fontWeight: 700, color: w.horizon === selectedHorizon ? "#8b5cf6" : "#ffffff" }}>
+                  <td style={{ fontWeight: 700, color: w.horizon === selectedHorizon ? "#005f5b" : "#102d40" }}>
                     {w.label}
                   </td>
                   <td style={{ fontFamily: "'Space Mono', monospace" }}>{w.lat}°N, {w.lon}°E</td>
-                  <td style={{ fontFamily: "'Space Mono', monospace", color: "#8b5cf6" }}>{w.wind} km/h</td>
-                  <td style={{ fontFamily: "'Space Mono', monospace", color: "#f59e0b" }}>{w.pressure} hPa</td>
+                  <td style={{ fontFamily: "'Space Mono', monospace", color: "#005f5b" }}>{w.wind} km/h</td>
+                  <td style={{ fontFamily: "'Space Mono', monospace", color: "#854300" }}>{w.pressure} hPa</td>
                   <td style={{ fontFamily: "'Space Mono', monospace" }}>{w.uncertaintyKm == null ? "Unavailable" : w.uncertaintyKm + " km"}</td>
-                  <td style={{ color: w.horizon === 24 ? "#f43f5e" : "#cbd5e1", fontWeight: w.horizon === 24 ? 700 : "normal" }}>
+                  <td style={{ color: w.horizon === 24 ? "#af1935" : "#29495e", fontWeight: w.horizon === 24 ? 700 : "normal" }}>
                     {w.stage}
                   </td>
                 </tr>

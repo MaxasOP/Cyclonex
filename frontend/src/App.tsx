@@ -51,8 +51,6 @@ import {
   BookOpen,
   Radio,
   Search,
-  Sun,
-  Moon,
   ChevronLeft,
   ChevronRight,
   RefreshCw,
@@ -348,16 +346,7 @@ export default function App() {
     document.querySelector('.saas-rail-item[aria-current="page"]')?.scrollIntoView({block:"nearest",inline:"center"});
   }, [currentView]);
 
-  // Primary Theme State (Default: light)
-  const [theme, setTheme] = useState<"light" | "dark">(() => {
-    const saved = localStorage.getItem("cyclonex_theme");
-    return saved === "dark" ? "dark" : "light";
-  });
 
-  useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("cyclonex_theme", theme);
-  }, [theme]);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -866,7 +855,7 @@ export default function App() {
       {/* 58px Persistent Left Rail Navigation across ALL views */}
       <aside className="saas-nav-rail" aria-label="Main Navigation">
         <a className="saas-rail-brand" href="/" aria-label="Cyclonex home">
-          <IconVortex />
+          <img src="/favicon.svg" width="34" height="34" alt="" />
         </a>
         <nav className="saas-rail-nav">
           {APP_NAV_ITEMS.map((item) => {
@@ -877,9 +866,9 @@ export default function App() {
                 key={item.id}
                 type="button"
                 className={`saas-rail-item ${isActive ? "active" : ""}`}
-                onClick={() => navigateTo(item.id)}
+                onClick={() => item.id === "landing" ? window.location.assign("/") : navigateTo(item.id)}
                 aria-current={isActive ? "page" : undefined}
-                aria-label={item.label}
+                title={item.label} aria-label={item.label}
               >
                 <Icon size={18} />
                 <span className="saas-tooltip">{item.label}</span>
@@ -904,7 +893,7 @@ export default function App() {
       <div className="saas-main-viewport">
         <header className="saas-top-bar">
           <div className="saas-breadcrumb">
-            <span className="saas-breadcrumb-item" onClick={() => navigateTo("landing")}>CYCLONEX</span>
+            <a className="saas-breadcrumb-item" href="/">Cyclonex</a>
             <span className="saas-breadcrumb-separator">/</span>
             <span className="saas-breadcrumb-active">
               {currentView === "landing" ? "Overview" :
@@ -957,23 +946,12 @@ export default function App() {
 
           {/* Header Meta */}
           <div className="saas-header-meta">
-            {/* Minimalist Dark / Light Mode Switcher */}
-            <button
-              type="button"
-              className="saas-theme-toggle"
-              onClick={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
-              title={theme === "dark" ? "Switch to Minimal White Theme" : "Switch to Minimal Dark Theme"}
-            >
-              {theme === "dark" ? <Sun size={13} /> : <Moon size={13} />}
-              <span>{theme === "dark" ? "Light" : "Dark"}</span>
-            </button>
-
             <div className="saas-time-pill" title="Live Indian Standard Time">
               {currentTimeIST}
             </div>
             <button
               type="button"
-              className="saas-action-btn primary"
+              className="saas-action-btn primary" aria-label="Print screening report"
               onClick={printScreeningReport}
               title="Print scenario screening report; choose Save as PDF in your browser"
             >
@@ -1124,7 +1102,7 @@ export default function App() {
                       <div className="tactical-control-group">
                         <label className="tactical-control-label">Reference storm</label>
                         <select
-                          className="tactical-select"
+                          className="tactical-select" aria-label="Reference storm"
                           value={selectedPreset}
                           onChange={(e) => void handlePresetChange(e.target.value as keyof typeof presets)}
                         >
@@ -1146,7 +1124,7 @@ export default function App() {
                               <input
                                 type="number"
                                 className="tactical-box-input"
-                                value={draft.wind}
+                                aria-label="Peak wind (km/h)" name="wind" value={draft.wind}
                                 onChange={(e) => setDraft((p) => ({ ...p, wind: e.target.value }))}
                               />
                               <span className="tactical-unit">km/h</span>
@@ -1159,7 +1137,7 @@ export default function App() {
                               <input
                                 type="number"
                                 className="tactical-box-input"
-                                value={draft.pressure}
+                                aria-label="Central pressure (hPa)" name="pressure" value={draft.pressure}
                                 onChange={(e) => setDraft((p) => ({ ...p, pressure: e.target.value }))}
                               />
                               <span className="tactical-unit">hPa</span>
@@ -1173,7 +1151,7 @@ export default function App() {
                                 type="number"
                                 step="0.01"
                                 className="tactical-box-input"
-                                value={draft.lat}
+                                aria-label="Latitude" name="lat" value={draft.lat}
                                 onChange={(e) => setDraft((p) => ({ ...p, lat: e.target.value }))}
                               />
                               <span className="tactical-unit">°N</span>
@@ -1187,7 +1165,7 @@ export default function App() {
                                 type="number"
                                 step="0.01"
                                 className="tactical-box-input"
-                                value={draft.lon}
+                                aria-label="Longitude" name="lon" value={draft.lon}
                                 onChange={(e) => setDraft((p) => ({ ...p, lon: e.target.value }))}
                               />
                               <span className="tactical-unit">°E</span>
@@ -1200,7 +1178,7 @@ export default function App() {
                               <input
                                 type="number"
                                 className="tactical-box-input"
-                                value={draft.heading}
+                                aria-label="Heading (degrees)" name="heading" value={draft.heading}
                                 onChange={(e) => setDraft((p) => ({ ...p, heading: e.target.value }))}
                               />
                               <span className="tactical-unit">°</span>
@@ -1213,7 +1191,7 @@ export default function App() {
                               <input
                                 type="number"
                                 className="tactical-box-input"
-                                value={draft.speed}
+                                aria-label="Forward speed (km/h)" name="speed" value={draft.speed}
                                 onChange={(e) => setDraft((p) => ({ ...p, speed: e.target.value }))}
                               />
                               <span className="tactical-unit">km/h</span>
@@ -1357,7 +1335,7 @@ export default function App() {
                       setDraft((prev) => ({ ...prev, lat: String(lat), lon: String(lon) }));
                       void runFullPipeline(String(lat), String(lon), form.wind, form.pressure, "Custom Sector", form.heading, form.speed, form.radius);
                     }}
-                    theme={theme}
+                    theme="light"
                   />
 
                   {viewDimension === "2d" && !isRightPanelOpen && (
@@ -1598,7 +1576,7 @@ export default function App() {
               <div className="cell-drawer-content">
                 <div className="cell-dossier-card">
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                    <span style={{ fontSize: "11px", fontWeight: 800, color: "#7dd3fc" }}>
+                    <span style={{ fontSize: "11px", fontWeight: 800, color: "var(--accent-cyan)" }}>
                       {selectedCell.cell_id.toUpperCase()}
                     </span>
                     <span
@@ -1612,8 +1590,8 @@ export default function App() {
                       {selectedCell.damage.classification}
                     </span>
                   </div>
-                  <div style={{ fontSize: "11px", color: "#8295ab", marginTop: "4px" }}>
-                    Damage screening index: <strong style={{ color: "#ffffff" }}>{selectedCell.damage.damage_score.toFixed(4)}</strong>
+                  <div style={{ fontSize: "11px", color: "var(--text-muted)", marginTop: "4px" }}>
+                    Damage screening index: <strong style={{ color: "var(--text-primary)" }}>{selectedCell.damage.damage_score.toFixed(4)}</strong>
                   </div>
                 </div>
 
@@ -1671,7 +1649,7 @@ export default function App() {
                   </div>
                   <div className="dossier-row">
                     <span>Primary Hazard Driver</span>
-                    <strong style={{ color: "#f87171" }}>{selectedCell.drivers.primary}</strong>
+                    <strong style={{ color: "var(--status-red)" }}>{selectedCell.drivers.primary}</strong>
                   </div>
                 </div>
               </div>

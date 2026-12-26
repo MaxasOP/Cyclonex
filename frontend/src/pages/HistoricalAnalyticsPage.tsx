@@ -49,7 +49,7 @@ export default function HistoricalAnalyticsPage({
         { label: "Landfall (T-0h)", x: 205, y: 145, wind: 110, pressure: 988 },
         { label: "Inland Decay (+12h)", x: 230, y: 125, wind: 60, pressure: 998 },
       ],
-      color: "#8b5cf6",
+      color: "#005f5b",
     },
     {
       key: "biparjoy",
@@ -71,7 +71,7 @@ export default function HistoricalAnalyticsPage({
         { label: "Landfall (T-0h)", x: 165, y: 95, wind: 125, pressure: 972 },
         { label: "Dissipation (+18h)", x: 190, y: 70, wind: 50, pressure: 1000 },
       ],
-      color: "#f59e0b",
+      color: "#854300",
     },
     {
       key: "tauktae",
@@ -93,7 +93,7 @@ export default function HistoricalAnalyticsPage({
         { label: "Landfall (T-0h)", x: 175, y: 115, wind: 160, pressure: 958 },
         { label: "Inland (+12h)", x: 195, y: 85, wind: 70, pressure: 992 },
       ],
-      color: "#ef4444",
+      color: "#ad1b32",
     },
     {
       key: "amphan",
@@ -115,7 +115,7 @@ export default function HistoricalAnalyticsPage({
         { label: "Landfall (T-0h)", x: 350, y: 90, wind: 155, pressure: 955 },
         { label: "Kolkata (+6h)", x: 360, y: 70, wind: 115, pressure: 970 },
       ],
-      color: "#10b981",
+      color: "#00624c",
     },
     {
       key: "fani",
@@ -137,7 +137,7 @@ export default function HistoricalAnalyticsPage({
         { label: "Odisha Inland (+6h)", x: 355, y: 100, wind: 120, pressure: 965 },
         { label: "Dissipation (+18h)", x: 375, y: 80, wind: 55, pressure: 998 },
       ],
-      color: "#a855f7",
+      color: "#005f5b",
     },
   ];
 
@@ -180,7 +180,7 @@ export default function HistoricalAnalyticsPage({
             <div style={{
               position: "relative",
               height: "420px",
-              background: "#030508",
+              background: "var(--bg-surface-elevated)",
               border: "1px solid rgba(255, 255, 255, 0.1)",
               borderRadius: "4px",
               overflow: "hidden"
@@ -193,19 +193,19 @@ export default function HistoricalAnalyticsPage({
                 left: 0,
                 right: 0,
                 padding: "8px 14px",
-                background: "rgba(5, 8, 14, 0.9)",
+                background: "var(--bg-surface-elevated)",
                 borderBottom: "1px solid rgba(255,255,255,0.06)",
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
                 fontFamily: "'Space Mono', monospace",
                 fontSize: "10.5px",
-                color: "#64748b",
+                color: "#415e70",
                 zIndex: 10
               }}>
                 <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
                   <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: currentStorm.color }} />
-                  <span style={{ color: "#ffffff", fontWeight: 700 }}>SCHEMATIC REFERENCE TRACKS</span>
+                  <span style={{ color: "#102d40", fontWeight: 700 }}>SCHEMATIC REFERENCE TRACKS</span>
                 </div>
                 <div>ACTIVE FOCUS: {currentStorm.name.toUpperCase()} ({currentStorm.year})</div>
               </div>
@@ -217,13 +217,13 @@ export default function HistoricalAnalyticsPage({
                     <path d="M 25 0 L 0 0 0 25" fill="none" stroke="rgba(255, 255, 255, 0.025)" strokeWidth="1" />
                   </pattern>
                 </defs>
-                <rect width="500" height="420" fill="#030508" />
+                <rect width="500" height="420" fill="#eef7fa" />
                 <rect width="500" height="420" fill="url(#histGrid)" />
 
                 {/* Stylized Indian Subcontinent Landmass Polygon */}
                 <path
                   d="M 120,40 L 260,30 L 390,40 L 410,120 L 370,180 L 310,270 L 250,370 L 245,370 L 190,260 L 160,180 L 120,120 Z"
-                  fill="rgba(30, 41, 59, 0.35)"
+                  fill="#ccdee2"
                   stroke="rgba(148, 163, 184, 0.25)"
                   strokeWidth="1.5"
                 />
@@ -269,7 +269,7 @@ export default function HistoricalAnalyticsPage({
                       <text
                         x={n.x + 8}
                         y={n.y + 4}
-                        fill={isNodeActive ? "#ffffff" : "#64748b"}
+                        fill={isNodeActive ? "#052e39" : "#314c5b"}
                         fontSize="9"
                         fontFamily="'Space Mono', monospace"
                         fontWeight={isNodeActive ? "bold" : "normal"}
@@ -287,7 +287,7 @@ export default function HistoricalAnalyticsPage({
                 bottom: "10px",
                 left: "14px",
                 right: "14px",
-                background: "rgba(4, 7, 12, 0.92)",
+                background: "var(--bg-surface-elevated)",
                 backdropFilter: "blur(6px)",
                 border: "1px solid rgba(255, 255, 255, 0.08)",
                 padding: "8px 14px",
@@ -299,16 +299,16 @@ export default function HistoricalAnalyticsPage({
                 zIndex: 10
               }}>
                 <div>
-                  TIMESTEP: <strong style={{ color: currentStorm.color }}>{activeNode.label}</strong> &middot; SUSTAINED: <strong style={{ color: "#ffffff" }}>{activeNode.wind} km/h</strong>
+                  TIMESTEP: <strong style={{ color: currentStorm.color }}>{activeNode.label}</strong> &middot; SUSTAINED: <strong style={{ color: "#102d40" }}>{activeNode.wind} km/h</strong>
                 </div>
                 <div>
-                  PRESSURE: <strong style={{ color: "#f59e0b" }}>{activeNode.pressure} hPa</strong> &middot; ACCURACY: <strong style={{ color: "#10b981" }}>{currentStorm.modelAccuracy}</strong>
+                  PRESSURE: <strong style={{ color: "#854300" }}>{activeNode.pressure} hPa</strong> &middot; ACCURACY: <strong style={{ color: "#00624c" }}>{currentStorm.modelAccuracy}</strong>
                 </div>
               </div>
 
             </div>
 
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: "11px", color: "#64748b", padding: "0 4px" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: "11px", color: "#415e70", padding: "0 4px" }}>
               <span>Click any storm path or node on map to synchronize with intensity curve</span>
               <span style={{ color: currentStorm.color }}>Dataset: NOAA National Centers for Environmental Information (NCEI)</span>
             </div>
@@ -329,12 +329,12 @@ export default function HistoricalAnalyticsPage({
                 </span>
               </div>
 
-              <div style={{ fontSize: "11px", color: "#94a3b8", marginBottom: "12px" }}>
+              <div style={{ fontSize: "11px", color: "#456074", marginBottom: "12px" }}>
                 Hover or click points along the timeline to highlight the corresponding storm location on the map.
               </div>
 
               {/* Time Series SVG Graph */}
-              <div style={{ background: "#020408", border: "1px solid rgba(255,255,255,0.05)", padding: "12px", marginBottom: "14px" }}>
+              <div style={{ background: "var(--bg-surface-elevated)", border: "1px solid rgba(255,255,255,0.05)", padding: "12px", marginBottom: "14px" }}>
                 <svg width="100%" height="110" viewBox="0 0 320 110" style={{ display: "block" }}>
                   {/* Axis */}
                   <line x1="30" y1="90" x2="310" y2="90" stroke="#334155" strokeWidth="1" />
@@ -379,12 +379,12 @@ export default function HistoricalAnalyticsPage({
               </div>
 
               {/* Active Step Readout */}
-              <div style={{ padding: "10px", background: "#03060a", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "3px" }}>
+              <div style={{ padding: "10px", background: "var(--bg-surface-elevated)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "3px" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "4px" }}>
-                  <span style={{ fontSize: "11px", fontWeight: 700, color: "#ffffff" }}>{activeNode.label}</span>
-                  <span style={{ fontSize: "10.5px", fontFamily: "'Space Mono', monospace", color: "#8b5cf6" }}>{activeNode.wind} km/h &middot; {activeNode.pressure} hPa</span>
+                  <span style={{ fontSize: "11px", fontWeight: 700, color: "#102d40" }}>{activeNode.label}</span>
+                  <span style={{ fontSize: "10.5px", fontFamily: "'Space Mono', monospace", color: "#005f5b" }}>{activeNode.wind} km/h &middot; {activeNode.pressure} hPa</span>
                 </div>
-                <div style={{ fontSize: "10.5px", color: "#64748b" }}>
+                <div style={{ fontSize: "10.5px", color: "#415e70" }}>
                   {currentStorm.notes}
                 </div>
               </div>
@@ -394,7 +394,7 @@ export default function HistoricalAnalyticsPage({
             <div className="op-technical-panel">
               <div className="op-tech-panel-header">
                 <div className="op-tech-panel-title">
-                  <Archive size={14} style={{ color: "#8b5cf6" }} />
+                  <Archive size={14} style={{ color: "#005f5b" }} />
                   <span>HISTORICAL BENCHMARK SELECTION</span>
                 </div>
               </div>
@@ -425,10 +425,10 @@ export default function HistoricalAnalyticsPage({
         <div className="op-technical-panel" style={{ padding: "16px 20px" }}>
           <div className="op-tech-panel-header" style={{ marginBottom: "10px" }}>
             <div className="op-tech-panel-title">
-              <CheckCircle2 size={13} style={{ color: "#10b981" }} />
+              <CheckCircle2 size={13} style={{ color: "#00624c" }} />
               <span>HINDCAST ERROR VERIFICATION MATRIX</span>
             </div>
-            <span style={{ fontSize: "11px", fontFamily: "'Space Mono', monospace", color: "#64748b" }}>
+            <span style={{ fontSize: "11px", fontFamily: "'Space Mono', monospace", color: "#415e70" }}>
               10 BENCHMARK CYCLONES (2014–2023)
             </span>
           </div>
@@ -455,14 +455,14 @@ export default function HistoricalAnalyticsPage({
                   }}
                   onClick={() => setSelectedStormKey(s.key)}
                 >
-                  <td style={{ fontWeight: 700, color: s.key === selectedStormKey ? "#8b5cf6" : "#ffffff" }}>
+                  <td style={{ fontWeight: 700, color: s.key === selectedStormKey ? "#005f5b" : "#102d40" }}>
                     {s.name}
                   </td>
                   <td>{s.basin} · {s.year}</td>
                   <td>{s.landfall}</td>
-                  <td style={{ fontFamily: "'Space Mono', monospace", color: "#8b5cf6" }}>{s.peakWind}</td>
+                  <td style={{ fontFamily: "'Space Mono', monospace", color: "#005f5b" }}>{s.peakWind}</td>
                   <td style={{ fontFamily: "'Space Mono', monospace" }}>{s.trackError24h}</td>
-                  <td style={{ fontFamily: "'Space Mono', monospace", color: "#10b981" }}>{s.modelAccuracy}</td>
+                  <td style={{ fontFamily: "'Space Mono', monospace", color: "#00624c" }}>{s.modelAccuracy}</td>
                   <td style={{ textAlign: "right" }}>
                     <button
                       type="button"

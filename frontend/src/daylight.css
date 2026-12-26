@@ -1,0 +1,131 @@
+@media screen {
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg-app:#f5f9fb; --bg-input:#f4f8fa; --bg-surface-elevated:#edf5f7;
+    --text-primary:#102d40; --text-secondary:#284759; --text-muted:#486273; --text-dim:#506979;
+    --accent-cyan:#006e67; --accent-blue:#006e67; --accent-blue-dark:#005650;
+    --border-focus:#006e67; --border-accent:#00847a; --border-subtle:#d5e2e7; --border-medium:#bdcfd7;
+    --atlas-paper:#fff; --atlas-paper-deep:#edf5f7; --atlas-ink:var(--text-primary);
+    --atlas-ink-soft:var(--text-muted); --atlas-rule:var(--border-subtle); --atlas-ocean:var(--accent-cyan);
+    --status-red:#bc2739; --status-orange:#ac4208; --status-amber:#925000; --status-green:#006e50;
+    --font-sans:"Segoe UI",Arial,sans-serif;
+  }
+  .saas-shell {font-family:var(--font-sans);background:var(--bg-app);color:var(--text-primary)}
+  .saas-shell :is(.saas-top-bar,.saas-nav-rail,.map-view-dock,.map-timeline-player,.tactical-panel,.op-technical-panel,.cell-detail-drawer) {
+    color:var(--text-primary); background:white; border-color:var(--border-subtle);
+  }
+  .saas-shell .saas-top-bar {min-height:58px}
+  .saas-shell .saas-breadcrumb-item {font:bold 21px var(--font-sans);color:var(--text-primary);text-decoration:none;letter-spacing:-.7px}
+  .saas-shell .saas-breadcrumb-active {font-size:14px}
+  .saas-shell .saas-rail-brand {background:none;border:0}
+  .saas-shell .saas-rail-item {color:#465e71}
+  .saas-shell .saas-rail-item[aria-current=page] {background:#d9f4ef;color:#005b54}
+  .saas-shell .saas-rail-item.active:before {background:var(--accent-cyan)}
+  .saas-shell :is(.saas-search-input,.saas-time-pill,.tactical-select,.tactical-input-box,.tactical-kpi-card,.tactical-dossier-card,.student-project-card,.tactical-action-btn,.op-btn-secondary,.op-layer-tab,.timeline-step-btn) {
+    color:var(--text-primary); background:var(--bg-input); border:1px solid var(--border-subtle);border-radius:8px;
+  }
+  .saas-shell :is(.saas-search-input,.tactical-select,.tactical-box-input) {font-size:13px}
+  .saas-shell :is(.saas-search-input,.tactical-box-input)::placeholder {color:var(--text-muted);opacity:1}
+  .saas-shell :is(.tactical-panel-title,.tactical-layer-item,.tactical-recalc-btn,.tactical-secondary-btn,.tactical-action-btn,.threat-meta,.dossier-row,.student-project-meta,.tactical-panel-sub) {font-size:12px}
+  .saas-shell :is(.tactical-control-label,.tactical-box-label,.kpi-label,.tactical-unit) {font-size:10px;letter-spacing:.05em}
+  .saas-shell :is(.threat-code,.threat-meta strong,.student-project-title,.student-project-meta strong,.dossier-header,.dossier-row strong,.tactical-box-input,.op-loss-stat strong,.op-section-title) {color:var(--text-primary)}
+  .saas-shell :is(.student-team,.student-project-meta,.op-section-desc,.op-section-kicker,.op-tech-panel-title,.saas-live-label,.op-hero-mission,.dock-opacity-label,.live-status-sub,.op-loss-stat span,.tactical-box-label,.kpi-label,.tactical-unit,.dossier-row span) {color:var(--text-muted)}
+  .saas-shell :is(.tactical-panel-header,.tactical-panel-body) {padding-inline:16px}
+  .saas-shell .tactical-panel-body {gap:16px}
+  .saas-shell :is(.tactical-panel-header,.tactical-panel-restore-btn,.tactical-collapse-btn,.tactical-secondary-btn,.tactical-mode-btn,.dock-btn) {background:white;color:var(--text-primary);border-color:var(--border-subtle)}
+  .saas-shell :is(.tactical-mode-btn,.tactical-secondary-btn,.tactical-recalc-btn,.tactical-collapse-btn,.dock-btn) {border-radius:7px}
+  .saas-shell .tactical-threat-card {background:#fff5f4;border:1px solid #f3c9c7;border-left:4px solid var(--status-red);border-radius:9px}
+  .saas-shell .threat-badge.red,.saas-shell .op-loss-stat strong.red {color:var(--status-red)}
+  .saas-shell .tactical-modes-grid {display:flex;flex-wrap:wrap;gap:5px}
+  .saas-shell .tactical-mode-btn {flex:1 0 auto;padding:9px 6px;font-size:10px}
+  .saas-shell :is(.saas-action-btn.primary,.op-btn-primary,.tactical-recalc-btn,.dock-btn.active,.tactical-mode-btn.active,.timeline-step-btn.active,.op-layer-tab.active,.timeline-play-btn) {
+    background:#006e67;color:white;border-color:#006e67;box-shadow:none;border-radius:7px;
+  }
+  .saas-shell .map-view-dock {left:10px;right:10px;top:10px;justify-content:center;flex-wrap:wrap;border-radius:12px;padding:7px;gap:5px}
+  .saas-shell .dock-divider {display:none}
+  .saas-shell .dock-btn {padding:6px;font-size:11px}
+  .saas-shell .dock-opacity-slider {accent-color:var(--accent-cyan)}
+  .saas-shell .op-temporal-strip {height:auto;flex-wrap:wrap;padding:8px 12px 18px;gap:6px;background:#fff}
+  .saas-shell :is(.op-loss-telemetry,.op-telemetry-live-status) {flex-wrap:wrap;gap:6px 12px}
+  .saas-shell .map-timeline-player {bottom:90px;max-width:96%;flex-wrap:wrap}
+  .saas-shell .leaflet-container {background:#e6eff3!important}
+  .saas-shell .sat-review .sat-output {background:#e6f6f3;border:1px solid #badfd9;color:var(--text-primary)}
+  .saas-shell .sat-output p {color:var(--text-secondary)}
+  .saas-shell .sat-review .op-btn-primary {background:#006e67!important;color:white!important}
+  .saas-shell .op-showcase-root {background:var(--bg-app);color:var(--text-primary)}
+  .saas-shell .op-technical-panel {border-radius:12px}
+  .saas-shell button {touch-action:manipulation;transition:background-color 150ms ease-out,transform 120ms ease-out}
+  .saas-shell button:active:not(:disabled) {transform:scale(.98)}
+  .saas-shell :is(button,a,input,select,textarea):focus-visible {outline:3px solid #00736a;outline-offset:2px}
+  .saas-shell .tactical-input-box:focus-within {border-color:var(--accent-cyan);box-shadow:0 0 0 2px #09887730}
+  @media (hover:hover) and (pointer:fine) {
+    .saas-shell :is(.saas-action-btn.primary,.op-btn-primary,.tactical-recalc-btn):hover:not(:disabled) {background:#005650;color:white}
+    .saas-shell :is(.saas-rail-item,.tactical-secondary-btn,.tactical-action-btn,.dock-btn:not(.active)):hover {background:#def3ef;color:#004f49}
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .saas-shell *, .saas-shell *::before,.saas-shell *::after {transition:none!important;animation:none!important}
+  }
+}
+@media screen {
+  .saas-shell :is(.saas-search-kbd,.op-workspace-desc,.op-pipeline-step-num,.op-pipeline-step-sub) {color:#425c70}
+  .saas-shell :is(.op-visual-pipeline-nav,.op-workspace-row) {background:white;border:1px solid var(--border-subtle);border-radius:10px}
+  .saas-shell .op-workspace-row {width:100%;padding:15px;text-align:left}
+  .saas-shell :is(.op-workspace-name,.op-pipeline-step-label) {color:var(--text-primary)}
+  .saas-shell .op-pipeline-step-btn.active {background:#ddf4ef;border-color:var(--accent-cyan)}
+  .saas-shell .op-ledger-table td {color:var(--text-primary)}
+  .saas-shell .op-editorial-header {display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .saas-shell .op-editorial-header > div {flex-wrap:wrap;max-width:100%}
+  .saas-shell .op-section-desc a,.news-drawer a {color:#005e61}
+  .news-drawer {background:white;color:#16364b;line-height:1.55}
+  .news-drawer :is(input,button,select) {background:#f3f8fa;color:#143347;border:1px solid #bed1da;padding:9px 12px;border-radius:7px;font:inherit;margin:3px 2px}
+  .news-drawer button:hover {background:#def3ef;color:#00544e}
+  .news-drawer h2 {color:#102d40;font-size:17px}
+  .news-drawer a {overflow-wrap:anywhere}
+  .news-drawer .text-slate-400,.news-drawer .text-slate-300 {color:#465e71}
+  .news-drawer .text-cyan-400 {color:#006e67}
+  .news-drawer .text-red-400 {color:#b01d33}
+}
+@media screen {
+  .saas-shell .op-formula-legend,.saas-shell .op-formula-legend strong {color:#334e61}
+  .saas-shell .tactical-center-viewport:has(.op-temporal-strip) {display:flex;flex-direction:column;min-width:0}
+  .tactical-center-viewport .leaflet-map-wrapper {flex:1;min-height:0}
+  .saas-shell .op-temporal-strip {position:static;flex:none;padding:10px 14px;max-height:125px;overflow:auto}
+  .saas-shell .map-timeline-player {bottom:24px;width:max-content;max-width:calc(100% - 92px);justify-content:center;border-radius:10px}
+  .saas-shell .timeline-steps {flex-wrap:wrap}
+  .saas-shell .timeline-badge {color:#005c56}
+  .saas-shell :is(.cell-dossier-card,.cell-drawer-header,.btn-close-drawer) {background:var(--bg-input);color:var(--text-primary);border-color:var(--border-medium)}
+  .saas-shell :is(.cell-drawer-title,.cell-dossier-heading,.cell-dossier-card .dossier-row) {color:var(--text-secondary)}
+  .saas-shell .tactical-input-box input {background:transparent}
+  .saas-shell .saas-rail-item:focus-visible {outline-offset:-2px}
+  .saas-shell .op-visual-pipeline-nav {overflow-x:auto}
+  .saas-shell .op-pipeline-step-btn {min-width:106px}
+  @media (max-width:1100px) {
+    .saas-shell .tactical-console-container {display:block;overflow-y:auto}
+    .saas-shell :is(.tactical-left-panel,.tactical-right-panel) {width:100%;min-width:0;max-width:none;height:auto;max-height:none}
+    .saas-shell .tactical-center-viewport {height:max(640px,78dvh)}
+  }
+}
+@media screen {
+  .saas-shell .op-temporal-strip .saas-action-btn {color:#005850;background:#e8f5f3;border:1px solid #b5d8d3}
+  .saas-shell .tactical-recalc-btn:disabled {opacity:1;background:#41696e}
+  .saas-shell .saas-search-input {padding-right:34px}
+  .saas-shell .news-drawer button[aria-pressed=true] {background:#006e67;color:white}
+  .saas-shell .news-drawer .flex {flex-wrap:wrap}
+  .saas-shell .news-drawer .flex input {flex:1 1 120px}
+  .saas-shell .op-showcase-container table {font-variant-numeric:tabular-nums}
+  .saas-shell .op-showcase-container :is(input,select,button) {accent-color:var(--accent-cyan)}
+  .saas-shell .op-showcase-container .op-ledger-table td {font-size:12px}
+  .saas-shell .op-showcase-container .op-technical-panel {box-shadow:0 2px 5px #18374906}
+  .saas-shell .op-showcase-container .op-technical-panel a {color:#005e61}
+  @media(max-width:760px) {
+    .saas-shell .op-split-grid > * {min-width:0}
+    .saas-shell .op-showcase-container :is(.op-technical-panel,.op-editorial-header,.op-showcase-section) {max-width:100%;overflow-x:auto}
+    .saas-shell .op-showcase-container .op-ledger-table {display:block;overflow-x:auto}
+    .saas-shell .op-showcase-container .op-workspace-row {flex-wrap:wrap}
+    .saas-shell .map-timeline-player {max-width:calc(100% - 65px);left:46%;bottom:22px;padding:6px}
+    .saas-shell .map-view-dock {padding:5px;gap:4px}
+    .saas-shell .op-temporal-strip {max-height:145px}
+    .saas-shell .timeline-steps {justify-content:center}
+    .saas-shell .saas-rail-footer .saas-rail-item {min-width:44px;padding-inline:0}
+  }
+}

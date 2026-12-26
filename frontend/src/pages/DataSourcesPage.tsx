@@ -174,7 +174,7 @@ export default function DataSourcesPage() {
           </div>
 
           <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-            <span style={{ fontSize: "11px", fontFamily: "'Space Mono', monospace", color: "#10b981", display: "flex", alignItems: "center", gap: "6px" }}>
+            <span style={{ fontSize: "11px", fontFamily: "'Space Mono', monospace", color: "#00624c", display: "flex", alignItems: "center", gap: "6px" }}>
               <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#10b981" }} />
               REFERENCE CATALOGUE
             </span>
@@ -184,7 +184,7 @@ export default function DataSourcesPage() {
         {/* PRIMARY VISUAL OBJECT: Animated Multi-Source Ingestion Pipeline Diagram */}
         <div style={{
           position: "relative",
-          background: "#030508",
+          background: "var(--bg-surface-elevated)",
           border: "1px solid rgba(255, 255, 255, 0.1)",
           borderRadius: "4px",
           padding: "24px",
@@ -192,10 +192,10 @@ export default function DataSourcesPage() {
           overflow: "hidden"
         }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px", borderBottom: "1px solid rgba(255,255,255,0.06)", paddingBottom: "10px" }}>
-            <span style={{ fontSize: "11px", fontWeight: 700, fontFamily: "'Space Mono', monospace", color: "#8b5cf6" }}>
+            <span style={{ fontSize: "11px", fontWeight: 700, fontFamily: "'Space Mono', monospace", color: "#005f5b" }}>
               DATA INGESTION BUS ARCHITECTURE
             </span>
-            <span style={{ fontSize: "10.5px", color: "#64748b", fontFamily: "'Space Mono', monospace" }}>
+            <span style={{ fontSize: "10.5px", color: "#415e70", fontFamily: "'Space Mono', monospace" }}>
               CLICK ANY SOURCE TO INSPECT PACKET SPECIFICATION
             </span>
           </div>
@@ -225,15 +225,15 @@ export default function DataSourcesPage() {
                       width="150"
                       height="38"
                       rx="3"
-                      fill={isSelected ? "rgba(56, 189, 248, 0.12)" : "#070b12"}
+                      fill={isSelected ? "rgba(56, 189, 248, 0.12)" : "#ffffff"}
                       stroke={isSelected ? s.flowColor : "rgba(255, 255, 255, 0.1)"}
                       strokeWidth={isSelected ? 1.8 : 1}
                     />
                     <circle cx="24" cy={y + 1} r="4" fill={s.flowColor} />
-                    <text x="36" y={y - 3} fill={isSelected ? "#ffffff" : "#cbd5e1"} fontSize="9.5" fontWeight="bold" fontFamily="'Space Mono', monospace">
+                    <text x="36" y={y - 3} fill="#153c50" fontSize="9.5" fontWeight="bold" fontFamily="'Space Mono', monospace">
                       {s.name.split(" ")[0]}
                     </text>
-                    <text x="36" y={y + 10} fill="#64748b" fontSize="8" fontFamily="'Space Mono', monospace">
+                    <text x="36" y={y + 10} fill="#153c50" fontSize="8" fontFamily="'Space Mono', monospace">
                       {s.provider} &middot; {s.cadence.split(" ")[0]}
                     </text>
 
@@ -258,53 +258,53 @@ export default function DataSourcesPage() {
                   width="140"
                   height="120"
                   rx="4"
-                  fill="#06090e"
+                  fill="#ffffff"
                   stroke="#8b5cf6"
                   strokeWidth="2"
                   filter="drop-shadow(0 0 16px rgba(56, 189, 248, 0.25))"
                 />
                 <circle cx="70" cy="35" r="14" fill="rgba(56, 189, 248, 0.1)" stroke="#8b5cf6" strokeWidth="1.5" />
-                <text x="70" y="39" textAnchor="middle" fill="#8b5cf6" fontSize="10" fontWeight="bold" fontFamily="'Space Mono', monospace">X</text>
+                <text x="70" y="39" textAnchor="middle" fill="#153c50" fontSize="10" fontWeight="bold" fontFamily="'Space Mono', monospace">X</text>
                 
-                <text x="70" y="65" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="bold" fontFamily="'Space Mono', monospace">CYCLONEX</text>
-                <text x="70" y="80" textAnchor="middle" fill="#94a3b8" fontSize="8" fontFamily="'Space Mono', monospace">NORMALIZATION</text>
-                <text x="70" y="93" textAnchor="middle" fill="#10b981" fontSize="8" fontWeight="bold" fontFamily="'Space Mono', monospace">200m GRID ENGINE</text>
-                <text x="70" y="106" textAnchor="middle" fill="#64748b" fontSize="7.5" fontFamily="'Space Mono', monospace">LATENCY: &lt; 1.8s</text>
+                <text x="70" y="65" textAnchor="middle" fill="#153c50" fontSize="11" fontWeight="bold" fontFamily="'Space Mono', monospace">CYCLONEX</text>
+                <text x="70" y="80" textAnchor="middle" fill="#153c50" fontSize="8" fontFamily="'Space Mono', monospace">NORMALIZATION</text>
+                <text x="70" y="93" textAnchor="middle" fill="#153c50" fontSize="8" fontWeight="bold" fontFamily="'Space Mono', monospace">200m GRID ENGINE</text>
+                <text x="70" y="106" textAnchor="middle" fill="#153c50" fontSize="7.5" fontFamily="'Space Mono', monospace">LATENCY: &lt; 1.8s</text>
               </g>
             </svg>
 
             {/* Right: Selected Feed Telemetry Inspector Card */}
-            <div style={{ background: "#05080e", border: "1px solid rgba(255, 255, 255, 0.08)", padding: "16px", borderRadius: "3px" }}>
+            <div style={{ background: "var(--bg-surface-elevated)", border: "1px solid rgba(255, 255, 255, 0.08)", padding: "16px", borderRadius: "3px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-                <span style={{ fontSize: "13px", fontWeight: 700, color: "#ffffff" }}>{activeSource.name}</span>
-                <span style={{ fontSize: "10px", fontFamily: "'Space Mono', monospace", color: activeSource.flowColor, border: `1px solid ${activeSource.flowColor}`, padding: "1px 6px", borderRadius: "2px" }}>
+                <span style={{ fontSize: "13px", fontWeight: 700, color: "#102d40" }}>{activeSource.name}</span>
+                <span style={{ fontSize: "10px", fontFamily: "'Space Mono', monospace", color: "var(--text-primary)", border: `1px solid ${activeSource.flowColor}`, padding: "1px 6px", borderRadius: "2px" }}>
                   {activeSource.status}
                 </span>
               </div>
-              <div style={{ fontSize: "11px", color: "#64748b", marginBottom: "12px" }}>
+              <div style={{ fontSize: "11px", color: "#415e70", marginBottom: "12px" }}>
                 {activeSource.provider} &middot; {activeSource.instrument}
               </div>
 
-              <p style={{ fontSize: "11.5px", color: "#94a3b8", lineHeight: 1.5, margin: "0 0 14px" }}>
+              <p style={{ fontSize: "11.5px", color: "#456074", lineHeight: 1.5, margin: "0 0 14px" }}>
                 {activeSource.description}
               </p>
 
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px", fontSize: "10.5px", fontFamily: "'Space Mono', monospace" }}>
-                <div style={{ padding: "6px 8px", background: "#020407", border: "1px solid rgba(255,255,255,0.05)" }}>
-                  <div style={{ color: "#64748b", fontSize: "9px" }}>RESOLUTION</div>
-                  <div style={{ color: "#cbd5e1" }}>{activeSource.resolution}</div>
+                <div style={{ padding: "6px 8px", background: "var(--bg-surface-elevated)", border: "1px solid rgba(255,255,255,0.05)" }}>
+                  <div style={{ color: "#415e70", fontSize: "9px" }}>RESOLUTION</div>
+                  <div style={{ color: "#29495e" }}>{activeSource.resolution}</div>
                 </div>
-                <div style={{ padding: "6px 8px", background: "#020407", border: "1px solid rgba(255,255,255,0.05)" }}>
-                  <div style={{ color: "#64748b", fontSize: "9px" }}>CADENCE</div>
-                  <div style={{ color: "#8b5cf6" }}>{activeSource.cadence}</div>
+                <div style={{ padding: "6px 8px", background: "var(--bg-surface-elevated)", border: "1px solid rgba(255,255,255,0.05)" }}>
+                  <div style={{ color: "#415e70", fontSize: "9px" }}>CADENCE</div>
+                  <div style={{ color: "#005f5b" }}>{activeSource.cadence}</div>
                 </div>
-                <div style={{ padding: "6px 8px", background: "#020407", border: "1px solid rgba(255,255,255,0.05)" }}>
-                  <div style={{ color: "#64748b", fontSize: "9px" }}>INGEST LATENCY</div>
-                  <div style={{ color: "#10b981" }}>{activeSource.latency}</div>
+                <div style={{ padding: "6px 8px", background: "var(--bg-surface-elevated)", border: "1px solid rgba(255,255,255,0.05)" }}>
+                  <div style={{ color: "#415e70", fontSize: "9px" }}>INGEST LATENCY</div>
+                  <div style={{ color: "#00624c" }}>{activeSource.latency}</div>
                 </div>
-                <div style={{ padding: "6px 8px", background: "#020407", border: "1px solid rgba(255,255,255,0.05)" }}>
-                  <div style={{ color: "#64748b", fontSize: "9px" }}>COVERAGE</div>
-                  <div style={{ color: "#cbd5e1" }}>{activeSource.coverage.split("(")[0]}</div>
+                <div style={{ padding: "6px 8px", background: "var(--bg-surface-elevated)", border: "1px solid rgba(255,255,255,0.05)" }}>
+                  <div style={{ color: "#415e70", fontSize: "9px" }}>COVERAGE</div>
+                  <div style={{ color: "#29495e" }}>{activeSource.coverage.split("(")[0]}</div>
                 </div>
               </div>
             </div>
@@ -316,10 +316,10 @@ export default function DataSourcesPage() {
         <div className="op-technical-panel" style={{ padding: "16px 20px", marginBottom: "28px" }}>
           <div className="op-tech-panel-header" style={{ marginBottom: "10px" }}>
             <div className="op-tech-panel-title">
-              <Database size={13} style={{ color: "#8b5cf6" }} />
+              <Database size={13} style={{ color: "#005f5b" }} />
               <span>EARTH OBSERVATION DATA FEEDS SPECIFICATION</span>
             </div>
-            <span style={{ fontSize: "11px", fontFamily: "'Space Mono', monospace", color: "#64748b" }}>
+            <span style={{ fontSize: "11px", fontFamily: "'Space Mono', monospace", color: "#415e70" }}>
               5 CATALOGUE ENTRIES
             </span>
           </div>
@@ -346,16 +346,16 @@ export default function DataSourcesPage() {
                   }}
                   onClick={() => setSelectedSourceId(s.id)}
                 >
-                  <td style={{ fontWeight: 700, color: s.id === selectedSourceId ? "#8b5cf6" : "#ffffff" }}>
+                  <td style={{ fontWeight: 700, color: s.id === selectedSourceId ? "#005f5b" : "#102d40" }}>
                     {s.name}
                   </td>
                   <td>{s.provider}</td>
                   <td style={{ fontFamily: "'Space Mono', monospace" }}>{s.spectrum}</td>
                   <td style={{ fontFamily: "'Space Mono', monospace" }}>{s.resolution}</td>
-                  <td style={{ fontFamily: "'Space Mono', monospace", color: "#8b5cf6" }}>{s.cadence}</td>
-                  <td style={{ fontFamily: "'Space Mono', monospace", color: "#10b981" }}>{s.latency}</td>
+                  <td style={{ fontFamily: "'Space Mono', monospace", color: "#005f5b" }}>{s.cadence}</td>
+                  <td style={{ fontFamily: "'Space Mono', monospace", color: "#00624c" }}>{s.latency}</td>
                   <td>
-                    <span style={{ color: "#10b981", fontWeight: 700, fontFamily: "'Space Mono', monospace", fontSize: "10.5px" }}>
+                    <span style={{ color: "#00624c", fontWeight: 700, fontFamily: "'Space Mono', monospace", fontSize: "10.5px" }}>
                       {s.status}
                     </span>
                   </td>
@@ -369,7 +369,7 @@ export default function DataSourcesPage() {
         <div className="op-technical-panel">
           <div className="op-tech-panel-header">
             <div className="op-tech-panel-title">
-              <Terminal size={14} style={{ color: "#8b5cf6" }} />
+              <Terminal size={14} style={{ color: "#005f5b" }} />
               <span>INTERACTIVE DEVELOPER REST API CONSOLE</span>
             </div>
             <span className="op-tech-panel-badge">FASTAPI BACKEND :8000</span>
@@ -388,7 +388,7 @@ export default function DataSourcesPage() {
                 }}
                 style={{ padding: "6px 12px", fontSize: "11px" }}
               >
-                <span style={{ color: ep.method === "GET" ? "#10b981" : "#8b5cf6", marginRight: "6px", fontWeight: 800 }}>
+                <span style={{ color: ep.method === "GET" ? "#00624c" : "#005f5b", marginRight: "6px", fontWeight: 800 }}>
                   {ep.method}
                 </span>
                 {ep.path}
@@ -398,16 +398,16 @@ export default function DataSourcesPage() {
 
           <div className="op-split-grid" style={{ gridTemplateColumns: "1fr 1fr", gap: "20px" }}>
             <div>
-              <div style={{ fontSize: "11px", color: "#94a3b8", marginBottom: "8px" }}>
+              <div style={{ fontSize: "11px", color: "#456074", marginBottom: "8px" }}>
                 {activeEndpoint.description}
               </div>
 
               {activeEndpoint.samplePayload && (
                 <div style={{ marginBottom: "12px" }}>
-                  <div style={{ fontSize: "10px", color: "#64748b", fontFamily: "'Space Mono', monospace", marginBottom: "4px" }}>
+                  <div style={{ fontSize: "10px", color: "#415e70", fontFamily: "'Space Mono', monospace", marginBottom: "4px" }}>
                     REQUEST BODY (JSON):
                   </div>
-                  <pre style={{ margin: 0, padding: "10px", background: "#020408", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "3px", fontSize: "11px", color: "#8b5cf6", fontFamily: "'Space Mono', monospace" }}>
+                  <pre style={{ margin: 0, padding: "10px", background: "var(--bg-surface-elevated)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "3px", fontSize: "11px", color: "#005f5b", fontFamily: "'Space Mono', monospace" }}>
                     {activeEndpoint.samplePayload}
                   </pre>
                 </div>
@@ -427,7 +427,7 @@ export default function DataSourcesPage() {
 
             <div>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "4px" }}>
-                <span style={{ fontSize: "10px", color: "#64748b", fontFamily: "'Space Mono', monospace" }}>
+                <span style={{ fontSize: "10px", color: "#415e70", fontFamily: "'Space Mono', monospace" }}>
                   HTTP RESPONSE
                 </span>
                 <button
@@ -435,19 +435,19 @@ export default function DataSourcesPage() {
                   disabled={!apiOutput}
                   aria-label="Copy API response"
                   onClick={() => handleCopy(apiOutput)}
-                  style={{ background: "transparent", border: "none", color: "#64748b", cursor: "pointer", fontSize: "10.5px" }}
+                  style={{ background: "transparent", border: "none", color: "#415e70", cursor: "pointer", fontSize: "10.5px" }}
                 >
-                  {copiedPath ? <Check size={12} style={{ color: "#10b981" }} /> : <Copy size={12} />}
+                  {copiedPath ? <Check size={12} style={{ color: "#00624c" }} /> : <Copy size={12} />}
                 </button>
               </div>
               <pre style={{
                 margin: 0,
                 padding: "12px",
-                background: "#020408",
+                background: "var(--bg-surface-elevated)",
                 border: "1px solid rgba(255,255,255,0.08)",
                 borderRadius: "3px",
                 fontSize: "11px",
-                color: "#10b981",
+                color: "#00624c",
                 fontFamily: "'Space Mono', monospace",
                 minHeight: "140px", maxHeight: "430px", overflowY: "auto",
                 overflowX: "auto"

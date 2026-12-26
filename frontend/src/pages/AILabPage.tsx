@@ -220,7 +220,7 @@ export default function AILabPage({
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
-                background: "#05070a",
+                background: "var(--bg-surface-elevated)",
                 border: "1px solid rgba(255,255,255,0.08)",
                 padding: "8px 12px",
                 borderRadius: "4px",
@@ -239,8 +239,8 @@ export default function AILabPage({
                   </button>
                 ))}
               </div>
-              <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10.5px", color: "#64748b" }}>
-                REFERENCE SENSOR: <strong style={{ color: "#8b5cf6" }}>{currentChannelObj.sensor}</strong>
+              <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10.5px", color: "#415e70" }}>
+                REFERENCE SENSOR: <strong style={{ color: "#005f5b" }}>{currentChannelObj.sensor}</strong>
               </div>
             </div>
 
@@ -528,7 +528,7 @@ export default function AILabPage({
                   bottom: "10px",
                   left: "14px",
                   right: "14px",
-                  background: "rgba(4, 7, 12, 0.92)",
+                  background: "var(--bg-surface-elevated)",
                   backdropFilter: "blur(8px)",
                   border: "1px solid rgba(255, 255, 255, 0.08)",
                   padding: "8px 14px",
@@ -543,32 +543,32 @@ export default function AILabPage({
               >
                 <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
                   <span>
-                    TARGET: <strong style={{ color: "#ffffff" }}>{stormName.split("(")[0].trim().toUpperCase()}</strong>
+                    TARGET: <strong style={{ color: "#102d40" }}>{stormName.split("(")[0].trim().toUpperCase()}</strong>
                   </span>
                   <span>
-                    CENTER: <strong style={{ color: "#8b5cf6" }}>{currentLat.toFixed(2)}°N, {currentLon.toFixed(2)}°E</strong>
+                    CENTER: <strong style={{ color: "#005f5b" }}>{currentLat.toFixed(2)}°N, {currentLon.toFixed(2)}°E</strong>
                   </span>
                   <span>
-                    DVORAK: <strong style={{ color: "#f59e0b" }}>{dvorakCI}</strong>
+                    DVORAK: <strong style={{ color: "#854300" }}>{dvorakCI}</strong>
                   </span>
                   <span>
-                    VMAX: <strong style={{ color: "#8b5cf6" }}>{currentWind} km/h</strong>
+                    VMAX: <strong style={{ color: "#005f5b" }}>{currentWind} km/h</strong>
                   </span>
                 </div>
-                <div style={{ color: "#10b981", fontWeight: 700 }}>
+                <div style={{ color: "#00624c", fontWeight: 700 }}>
                   CONFIDENCE: {confidenceLabel}
                 </div>
               </div>
             </div>
 
             {/* Explanatory Caption */}
-            <div style={{ fontSize: "11px", color: "#64748b", display: "flex", justifyContent: "space-between", padding: "0 4px" }}>
+            <div style={{ fontSize: "11px", color: "#415e70", display: "flex", justifyContent: "space-between", padding: "0 4px" }}>
               <span>
                 {viewMode === "slider"
                   ? "← Drag slider left/right to contrast raw radiometry against extracted isotherms"
                   : `Viewing Step 0${activeStage}: ${PIPELINE_STAGES[activeStage - 1].desc}`}
               </span>
-              <span style={{ color: "#8b5cf6" }}>{currentChannelObj.bandInfo}</span>
+              <span style={{ color: "#005f5b" }}>{currentChannelObj.bandInfo}</span>
             </div>
           </div>
 
@@ -578,7 +578,7 @@ export default function AILabPage({
             <div className="op-technical-panel">
               <div className="op-tech-panel-header">
                 <div className="op-tech-panel-title">
-                  <Activity size={14} style={{ color: "#8b5cf6" }} />
+                  <Activity size={14} style={{ color: "#005f5b" }} />
                   <span>EXPERIMENTAL SCENARIO ANALYSIS</span>
                 </div>
                 <span className="op-tech-panel-badge">{analysis?.model_status.classification || "NOT RUN"}</span>
@@ -586,32 +586,32 @@ export default function AILabPage({
 
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "14px", marginBottom: "16px" }}>
                 <div>
-                  <div style={{ fontSize: "10px", color: "#64748b", textTransform: "uppercase" }}>Wind-derived T proxy</div>
-                  <div style={{ fontSize: "28px", fontWeight: 800, color: "#ffffff", fontFamily: "'Space Mono', monospace" }}>
+                  <div style={{ fontSize: "10px", color: "#415e70", textTransform: "uppercase" }}>Wind-derived T proxy</div>
+                  <div style={{ fontSize: "28px", fontWeight: 800, color: "#102d40", fontFamily: "'Space Mono', monospace" }}>
                     {dvorakCI}
                   </div>
-                  <div style={{ fontSize: "10.5px", color: "#94a3b8" }}>Heuristic proxy; not measured Dvorak CI</div>
+                  <div style={{ fontSize: "10.5px", color: "#456074" }}>Heuristic proxy; not measured Dvorak CI</div>
                 </div>
                 <div>
-                  <div style={{ fontSize: "10px", color: "#64748b", textTransform: "uppercase" }}>Estimated Vmax</div>
-                  <div style={{ fontSize: "28px", fontWeight: 800, color: "#8b5cf6", fontFamily: "'Space Mono', monospace" }}>
+                  <div style={{ fontSize: "10px", color: "#415e70", textTransform: "uppercase" }}>Estimated Vmax</div>
+                  <div style={{ fontSize: "28px", fontWeight: 800, color: "#005f5b", fontFamily: "'Space Mono', monospace" }}>
                     {currentWind} <span style={{ fontSize: "13px" }}>km/h</span>
                   </div>
-                  <div style={{ fontSize: "10.5px", color: "#94a3b8" }}>{dvorakKnots} kt Sustained Wind</div>
+                  <div style={{ fontSize: "10.5px", color: "#456074" }}>{dvorakKnots} kt Sustained Wind</div>
                 </div>
                 <div>
-                  <div style={{ fontSize: "10px", color: "#64748b", textTransform: "uppercase" }}>Min Central Pressure</div>
-                  <div style={{ fontSize: "20px", fontWeight: 700, color: "#f59e0b", fontFamily: "'Space Mono', monospace" }}>
+                  <div style={{ fontSize: "10px", color: "#415e70", textTransform: "uppercase" }}>Min Central Pressure</div>
+                  <div style={{ fontSize: "20px", fontWeight: 700, color: "#854300", fontFamily: "'Space Mono', monospace" }}>
                     {currentPressure} <span style={{ fontSize: "12px" }}>hPa</span>
                   </div>
-                  <div style={{ fontSize: "10.5px", color: "#94a3b8" }}>ΔP: {deltaP} hPa deficit</div>
+                  <div style={{ fontSize: "10.5px", color: "#456074" }}>ΔP: {deltaP} hPa deficit</div>
                 </div>
                 <div>
-                  <div style={{ fontSize: "10px", color: "#64748b", textTransform: "uppercase" }}>Model Confidence</div>
-                  <div style={{ fontSize: "20px", fontWeight: 700, color: "#10b981", fontFamily: "'Space Mono', monospace" }}>
+                  <div style={{ fontSize: "10px", color: "#415e70", textTransform: "uppercase" }}>Model Confidence</div>
+                  <div style={{ fontSize: "20px", fontWeight: 700, color: "#00624c", fontFamily: "'Space Mono', monospace" }}>
                     {confidenceLabel}
                   </div>
-                  <div style={{ fontSize: "10.5px", color: "#94a3b8" }}>Experimental outputs; no calibrated confidence</div>
+                  <div style={{ fontSize: "10.5px", color: "#456074" }}>Experimental outputs; no calibrated confidence</div>
                 </div>
               </div>
 
@@ -624,16 +624,16 @@ export default function AILabPage({
                 }}
               >
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <div style={{ fontSize: "11px", fontWeight: 700, color: "#cbd5e1" }}>
+                  <div style={{ fontSize: "11px", fontWeight: 700, color: "#29495e" }}>
                     IMD: {imdClassification}
                   </div>
                   {analysis?.rapid_intensification && (
-                    <span style={{ fontSize: "9.5px", padding: "2px 6px", borderRadius: "3px", background: analysis.rapid_intensification.is_ri_expected ? "rgba(239,68,68,0.2)" : "rgba(16,185,129,0.2)", color: analysis.rapid_intensification.is_ri_expected ? "#ef4444" : "#10b981", fontWeight: 700 }}>
+                    <span style={{ fontSize: "9.5px", padding: "2px 6px", borderRadius: "3px", background: analysis.rapid_intensification.is_ri_expected ? "rgba(239,68,68,0.2)" : "rgba(16,185,129,0.2)", color: analysis.rapid_intensification.is_ri_expected ? "#ad1b32" : "#00624c", fontWeight: 700 }}>
                       RI heuristic: {analysis.rapid_intensification.probability == null ? "Unavailable" : (analysis.rapid_intensification.probability * 100).toFixed(0) + "% (uncalibrated)"}
                     </span>
                   )}
                 </div>
-                <div style={{ fontSize: "10.5px", color: "#64748b", marginTop: "2px" }}>
+                <div style={{ fontSize: "10.5px", color: "#415e70", marginTop: "2px" }}>
                   {analysis?.classification?.pattern ? `Estimated pattern: ${analysis.classification.pattern.replace(/_/g, ' ').toUpperCase()}` : "Run an analysis to view the current method and provenance."}
                 </div>
               </div>
@@ -643,7 +643,7 @@ export default function AILabPage({
             <div className="op-technical-panel">
               <div className="op-tech-panel-header">
                 <div className="op-tech-panel-title">
-                  <Sliders size={14} style={{ color: "#8b5cf6" }} />
+                  <Sliders size={14} style={{ color: "#005f5b" }} />
                   <span>MANUAL PARAMETER OVERRIDE</span>
                 </div>
                 <span className="op-tech-panel-badge">TEST BENCH</span>
@@ -651,7 +651,7 @@ export default function AILabPage({
 
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", marginBottom: "14px" }}>
                 <div>
-                  <label style={{ fontSize: "10px", color: "#64748b", display: "block", marginBottom: "4px" }}>
+                  <label style={{ fontSize: "10px", color: "#415e70", display: "block", marginBottom: "4px" }}>
                     LATITUDE (°N)
                   </label>
                   <input
@@ -661,9 +661,9 @@ export default function AILabPage({
                     onChange={(e) => setCustomLat(e.target.value)}
                     style={{
                       width: "100%",
-                      background: "#03060a",
+                      background: "var(--bg-surface-elevated)",
                       border: "1px solid rgba(255,255,255,0.1)",
-                      color: "#ffffff",
+                      color: "#102d40",
                       padding: "6px 8px",
                       fontFamily: "'Space Mono', monospace",
                       fontSize: "12px",
@@ -672,7 +672,7 @@ export default function AILabPage({
                   />
                 </div>
                 <div>
-                  <label style={{ fontSize: "10px", color: "#64748b", display: "block", marginBottom: "4px" }}>
+                  <label style={{ fontSize: "10px", color: "#415e70", display: "block", marginBottom: "4px" }}>
                     LONGITUDE (°E)
                   </label>
                   <input
@@ -682,9 +682,9 @@ export default function AILabPage({
                     onChange={(e) => setCustomLon(e.target.value)}
                     style={{
                       width: "100%",
-                      background: "#03060a",
+                      background: "var(--bg-surface-elevated)",
                       border: "1px solid rgba(255,255,255,0.1)",
-                      color: "#ffffff",
+                      color: "#102d40",
                       padding: "6px 8px",
                       fontFamily: "'Space Mono', monospace",
                       fontSize: "12px",
@@ -693,7 +693,7 @@ export default function AILabPage({
                   />
                 </div>
                 <div>
-                  <label style={{ fontSize: "10px", color: "#64748b", display: "block", marginBottom: "4px" }}>
+                  <label style={{ fontSize: "10px", color: "#415e70", display: "block", marginBottom: "4px" }}>
                     WIND SPEED (km/h)
                   </label>
                   <input
@@ -702,9 +702,9 @@ export default function AILabPage({
                     onChange={(e) => setCustomWind(e.target.value)}
                     style={{
                       width: "100%",
-                      background: "#03060a",
+                      background: "var(--bg-surface-elevated)",
                       border: "1px solid rgba(255,255,255,0.1)",
-                      color: "#ffffff",
+                      color: "#102d40",
                       padding: "6px 8px",
                       fontFamily: "'Space Mono', monospace",
                       fontSize: "12px",
@@ -713,7 +713,7 @@ export default function AILabPage({
                   />
                 </div>
                 <div>
-                  <label style={{ fontSize: "10px", color: "#64748b", display: "block", marginBottom: "4px" }}>
+                  <label style={{ fontSize: "10px", color: "#415e70", display: "block", marginBottom: "4px" }}>
                     PRESSURE (hPa)
                   </label>
                   <input
@@ -722,9 +722,9 @@ export default function AILabPage({
                     onChange={(e) => setCustomPressure(e.target.value)}
                     style={{
                       width: "100%",
-                      background: "#03060a",
+                      background: "var(--bg-surface-elevated)",
                       border: "1px solid rgba(255,255,255,0.1)",
-                      color: "#ffffff",
+                      color: "#102d40",
                       padding: "6px 8px",
                       fontFamily: "'Space Mono', monospace",
                       fontSize: "12px",
@@ -759,8 +759,8 @@ export default function AILabPage({
               }}
             >
               <div>
-                <div style={{ fontSize: "11px", fontWeight: 700, color: "#ffffff" }}>Project to Tactical Map</div>
-                <div style={{ fontSize: "10px", color: "#64748b" }}>
+                <div style={{ fontSize: "11px", fontWeight: 700, color: "#102d40" }}>Project to Tactical Map</div>
+                <div style={{ fontSize: "10px", color: "#415e70" }}>
                   Track {currentWind} km/h wind field at {currentLat.toFixed(2)}°N, {currentLon.toFixed(2)}°E
                 </div>
               </div>

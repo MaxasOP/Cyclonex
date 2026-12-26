@@ -58,7 +58,7 @@ export default function DocumentationPage() {
             </div>
 
             <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-              <div style={{ fontSize: "11px", fontWeight: 700, color: "#94a3b8", padding: "6px 0 2px" }}>
+              <div style={{ fontSize: "11px", fontWeight: 700, color: "#456074", padding: "6px 0 2px" }}>
                 1. Physics &amp; Aerodynamics
               </div>
               <button
@@ -69,7 +69,7 @@ export default function DocumentationPage() {
                   background: "transparent",
                   border: "none",
                   fontSize: "11.5px",
-                  color: activeSection === "holland" ? "#8b5cf6" : "#64748b",
+                  color: activeSection === "holland" ? "#005f5b" : "#415e70",
                   fontWeight: activeSection === "holland" ? 600 : 400,
                   padding: "4px 8px",
                   cursor: "pointer",
@@ -86,7 +86,7 @@ export default function DocumentationPage() {
                   background: "transparent",
                   border: "none",
                   fontSize: "11.5px",
-                  color: activeSection === "is875" ? "#8b5cf6" : "#64748b",
+                  color: activeSection === "is875" ? "#005f5b" : "#415e70",
                   fontWeight: activeSection === "is875" ? 600 : 400,
                   padding: "4px 8px",
                   cursor: "pointer",
@@ -103,7 +103,7 @@ export default function DocumentationPage() {
                   background: "transparent",
                   border: "none",
                   fontSize: "11.5px",
-                  color: activeSection === "surge" ? "#8b5cf6" : "#64748b",
+                  color: activeSection === "surge" ? "#005f5b" : "#415e70",
                   fontWeight: activeSection === "surge" ? 600 : 400,
                   padding: "4px 8px",
                   cursor: "pointer",
@@ -113,7 +113,7 @@ export default function DocumentationPage() {
                 IIT-D Hydrodynamic Surge
               </button>
 
-              <div style={{ fontSize: "11px", fontWeight: 700, color: "#94a3b8", padding: "14px 0 2px" }}>
+              <div style={{ fontSize: "11px", fontWeight: 700, color: "#456074", padding: "14px 0 2px" }}>
                 2. AI &amp; Satellite Cognition
               </div>
               <button
@@ -124,7 +124,7 @@ export default function DocumentationPage() {
                   background: "transparent",
                   border: "none",
                   fontSize: "11.5px",
-                  color: activeSection === "dvorak" ? "#8b5cf6" : "#64748b",
+                  color: activeSection === "dvorak" ? "#005f5b" : "#415e70",
                   fontWeight: activeSection === "dvorak" ? 600 : 400,
                   padding: "4px 8px",
                   cursor: "pointer",
@@ -141,7 +141,7 @@ export default function DocumentationPage() {
                   background: "transparent",
                   border: "none",
                   fontSize: "11.5px",
-                  color: activeSection === "risk-scoring" ? "#8b5cf6" : "#64748b",
+                  color: activeSection === "risk-scoring" ? "#005f5b" : "#415e70",
                   fontWeight: activeSection === "risk-scoring" ? 600 : 400,
                   padding: "4px 8px",
                   cursor: "pointer",
@@ -151,7 +151,7 @@ export default function DocumentationPage() {
                 200m Spatial Vulnerability
               </button>
 
-              <div style={{ fontSize: "11px", fontWeight: 700, color: "#94a3b8", padding: "14px 0 2px" }}>
+              <div style={{ fontSize: "11px", fontWeight: 700, color: "#456074", padding: "14px 0 2px" }}>
                 3. Civil Defense Protocols
               </div>
               <button
@@ -162,7 +162,7 @@ export default function DocumentationPage() {
                   background: "transparent",
                   border: "none",
                   fontSize: "11.5px",
-                  color: activeSection === "ndma-sops" ? "#8b5cf6" : "#64748b",
+                  color: activeSection === "ndma-sops" ? "#005f5b" : "#415e70",
                   fontWeight: activeSection === "ndma-sops" ? 600 : 400,
                   padding: "4px 8px",
                   cursor: "pointer",
@@ -182,7 +182,7 @@ export default function DocumentationPage() {
               <div className="op-section-kicker">ATMOSPHERIC PHYSICS</div>
               <h2 className="op-section-title" style={{ fontSize: "22px" }}>1. Holland (1980) Parametric Wind Model</h2>
 
-              <p style={{ fontSize: "13.5px", color: "#94a3b8", lineHeight: 1.65, margin: "0 0 16px" }}>
+              <p style={{ fontSize: "13.5px", color: "#456074", lineHeight: 1.65, margin: "0 0 16px" }}>
                 The Holland 1980 model provides an analytical formulation for the radial surface wind profile of tropical
                 cyclones by solving the gradient wind equation under cyclostrophic balance combined with a modified rectangular
                 hyperbolic pressure profile.
@@ -229,7 +229,7 @@ export default function DocumentationPage() {
               <div className="op-section-kicker">STRUCTURAL ENGINEERING</div>
               <h2 className="op-section-title" style={{ fontSize: "22px" }}>2. IS:875 (Part 3) &mdash; Design Wind Pressure</h2>
 
-              <p style={{ fontSize: "13.5px", color: "#94a3b8", lineHeight: 1.65, margin: "0 0 16px" }}>
+              <p style={{ fontSize: "13.5px", color: "#456074", lineHeight: 1.65, margin: "0 0 16px" }}>
                 The Bureau of Indian Standards (BIS) code IS:875 (Part 3) dictates the design wind loads on buildings and
                 structures. CycloneX computes design wind speed \(V_z\) at building height \(z\) and converts it directly
                 to aerodynamic facade pressure \(p_z\).
@@ -249,7 +249,7 @@ export default function DocumentationPage() {
               <div className="op-section-kicker">HYDRODYNAMIC MODELING</div>
               <h2 className="op-section-title" style={{ fontSize: "22px" }}>3. IIT-Delhi Coastal Storm Surge Formulation</h2>
 
-              <p style={{ fontSize: "13.5px", color: "#94a3b8", lineHeight: 1.65, margin: "0 0 16px" }}>
+              <p style={{ fontSize: "13.5px", color: "#456074", lineHeight: 1.65, margin: "0 0 16px" }}>
                 Storm surge height \(\eta\) along shallow coastal bathymetries is computed through numerical integration of
                 the vertically integrated shallow water hydrodynamic equations:
               </p>
@@ -258,7 +258,7 @@ export default function DocumentationPage() {
                 ∂η/∂t + ∂(Hu)/∂x + ∂(Hv)/∂y = 0
               </div>
 
-              <p style={{ fontSize: "13px", color: "#94a3b8", lineHeight: 1.6 }}>
+              <p style={{ fontSize: "13px", color: "#456074", lineHeight: 1.6 }}>
                 Coupled with wind stress forcing &tau; = &rho;a &middot; Cd &middot; |V| &middot; u and inverse barometric effect
                 &Delta;&eta; = 0.01 &middot; (Pn - Pc) meters.
               </p>
@@ -269,7 +269,7 @@ export default function DocumentationPage() {
               <div className="op-section-kicker">AI &amp; SATELLITE COGNITION</div>
               <h2 className="op-section-title" style={{ fontSize: "22px" }}>4. Automated Dvorak Technique (ADT) &amp; ConvNet</h2>
 
-              <p style={{ fontSize: "13.5px", color: "#94a3b8", lineHeight: 1.65, margin: "0 0 16px" }}>
+              <p style={{ fontSize: "13.5px", color: "#456074", lineHeight: 1.65, margin: "0 0 16px" }}>
                 The Automated Dvorak Technique determines tropical cyclone intensity objectively from geostationary infrared
                 satellite imagery without human subjective bias.
               </p>
@@ -307,7 +307,7 @@ export default function DocumentationPage() {
               <div className="op-section-kicker">RISK SCORING METHODOLOGY</div>
               <h2 className="op-section-title" style={{ fontSize: "22px" }}>5. 200m Parcel Structural Vulnerability</h2>
 
-              <p style={{ fontSize: "13.5px", color: "#94a3b8", lineHeight: 1.65, margin: "0 0 16px" }}>
+              <p style={{ fontSize: "13.5px", color: "#456074", lineHeight: 1.65, margin: "0 0 16px" }}>
                 CycloneX integrates hazard intensity, asset exposure, and structural fragility into a unified risk metric:
               </p>
 
@@ -327,19 +327,19 @@ export default function DocumentationPage() {
                   </thead>
                   <tbody>
                     <tr>
-                      <td style={{ color: "#ef4444", fontWeight: 700 }}>D4 / D5 (Critical)</td>
+                      <td style={{ color: "#ad1b32", fontWeight: 700 }}>D4 / D5 (Critical)</td>
                       <td>Complete roof detachment / wall collapse</td>
                       <td>D ≥ 0.55 (screening index)</td>
                       <td>Mandatory pre-landfall evacuation</td>
                     </tr>
                     <tr>
-                      <td style={{ color: "#f59e0b", fontWeight: 700 }}>D2 / D3 (Moderate)</td>
+                      <td style={{ color: "#854300", fontWeight: 700 }}>D2 / D3 (Moderate)</td>
                       <td>Facade cladding shear, glazing failure</td>
                       <td>0.25 ≤ D &lt; 0.55</td>
                       <td>Shelter in interior rooms</td>
                     </tr>
                     <tr>
-                      <td style={{ color: "#10b981", fontWeight: 700 }}>D0 / D1 (Nominal)</td>
+                      <td style={{ color: "#00624c", fontWeight: 700 }}>D0 / D1 (Nominal)</td>
                       <td>Minor superficial tile displacement</td>
                       <td>D &lt; 0.25; no damage below 0.10</td>
                       <td>Standard precautionary alert</td>
@@ -354,18 +354,18 @@ export default function DocumentationPage() {
               <div className="op-section-kicker">DISASTER PROTOCOLS</div>
               <h2 className="op-section-title" style={{ fontSize: "22px" }}>6. NDMA 4-Stage Operational Cyclone Protocol</h2>
 
-              <p style={{ fontSize: "13.5px", color: "#94a3b8", lineHeight: 1.65, margin: "0 0 16px" }}>
+              <p style={{ fontSize: "13.5px", color: "#456074", lineHeight: 1.65, margin: "0 0 16px" }}>
                 National Disaster Management Authority (NDMA) certified 4-stage warning system issued by the Cyclone Warning Division (IMD):
               </p>
 
               <div className="op-step-pipeline" style={{ gridTemplateColumns: "repeat(4, 1fr)" }}>
                 <div className="op-step-node">
-                  <div className="op-step-idx" style={{ color: "#94a3b8" }}>STAGE 1</div>
+                  <div className="op-step-idx" style={{ color: "#456074" }}>STAGE 1</div>
                   <div className="op-step-title">Pre-Cyclone Watch</div>
                   <div className="op-step-desc">Issued 72h prior to depression genesis; sea state advisories.</div>
                 </div>
                 <div className="op-step-node">
-                  <div className="op-step-idx" style={{ color: "#f59e0b" }}>STAGE 2</div>
+                  <div className="op-step-idx" style={{ color: "#854300" }}>STAGE 2</div>
                   <div className="op-step-title">Cyclone Alert (Yellow)</div>
                   <div className="op-step-desc">Issued 48h prior; track cone published; fisheries recall.</div>
                 </div>
@@ -375,7 +375,7 @@ export default function DocumentationPage() {
                   <div className="op-step-desc">Issued 24h prior; landfall sector named; MPCS shelters pre-opened.</div>
                 </div>
                 <div className="op-step-node" style={{ borderTopColor: "#ef4444" }}>
-                  <div className="op-step-idx" style={{ color: "#ef4444" }}>STAGE 4</div>
+                  <div className="op-step-idx" style={{ color: "#ad1b32" }}>STAGE 4</div>
                   <div className="op-step-title">Post-Landfall (Red)</div>
                   <div className="op-step-desc">Issued 12h prior to landfall; mandatory evacuation enforced.</div>
                 </div>

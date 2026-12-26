@@ -348,7 +348,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
         {/* System Health Status Center Banner */}
         <div
           style={{
-            background: "rgba(10, 15, 26, 0.9)",
+            background: "var(--bg-surface-elevated)",
             border: "1px solid rgba(255, 255, 255, 0.08)",
             borderRadius: "8px",
             padding: "8px 16px",
@@ -363,26 +363,26 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "14px", flexWrap: "wrap" }}>
-            <span style={{ color: "#94a3b8", display: "flex", alignItems: "center", gap: "5px" }}>
+            <span style={{ color: "#456074", display: "flex", alignItems: "center", gap: "5px" }}>
               <Server size={12} color="#8b5cf6" />
               SYSTEM HEALTH:
             </span>
-            <span style={{ color: data?.system_status?.meteorology === "LIVE" ? "#34d399" : "#fbbf24" }}>
+            <span style={{ color: data?.system_status?.meteorology === "LIVE" ? "#00624c" : "#814500" }}>
               ● MET: {data?.system_status?.meteorology || "NOT_CHECKED"}
             </span>
-            <span style={{ color: data?.system_status?.gee_sentinel1 === "CONNECTED" ? "#34d399" : "#a78bfa" }}>
+            <span style={{ color: data?.system_status?.gee_sentinel1 === "CONNECTED" ? "#00624c" : "#005f5b" }}>
               ● GEE SATELLITE: {data?.system_status?.gee_sentinel1 || "NOT_CHECKED"}
             </span>
-            <span style={{ color: "#34d399" }}>
+            <span style={{ color: "#00624c" }}>
               ● ML ENGINE: {data?.system_status?.ml_engine || "NOT_CHECKED"}
             </span>
-            <span style={{ color: data?.system_status?.gemini_ai === "ACTIVE" ? "#c084fc" : "#f59e0b" }}>
+            <span style={{ color: data?.system_status?.gemini_ai === "ACTIVE" ? "#005f5b" : "#854300" }}>
               ● GEMINI: {data?.system_status?.gemini_ai || "NOT_CHECKED"}
             </span>
-            <span style={{ color: data?.system_status?.rule_engine === "ACTIVE" ? "#f59e0b" : "#64748b" }}>
+            <span style={{ color: data?.system_status?.rule_engine === "ACTIVE" ? "#854300" : "#415e70" }}>
               ● RULE ENGINE: {data?.system_status?.rule_engine || "NOT_CHECKED"}
             </span>
-            <span style={{ color: "#34d399" }}>
+            <span style={{ color: "#00624c" }}>
               ● TTS VOICE: {("speechSynthesis" in window ? "BROWSER_SUPPORTED" : "UNSUPPORTED")}
             </span>
           </div>
@@ -394,7 +394,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
               style={{
                 background: showProvenanceDrawer ? "rgba(37, 99, 235, 0.3)" : "rgba(255, 255, 255, 0.05)",
                 border: "1px solid rgba(255, 255, 255, 0.12)",
-                color: "#e2e8f0",
+                color: "#19374a",
                 padding: "3px 8px",
                 borderRadius: "4px",
                 cursor: "pointer",
@@ -413,7 +413,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
         {/* Developer Failure Simulation Drawer (Demonstrates Graceful Degradation) */}
         <div
           style={{
-            background: "rgba(15, 23, 42, 0.6)",
+            background: "var(--bg-surface-elevated)",
             border: "1px solid rgba(245, 158, 11, 0.25)",
             borderRadius: "6px",
             padding: "8px 16px",
@@ -426,11 +426,11 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
             fontSize: "11px",
           }}
         >
-          <span style={{ color: "#fbbf24", fontWeight: 700, display: "flex", alignItems: "center", gap: "6px" }}>
+          <span style={{ color: "#814500", fontWeight: 700, display: "flex", alignItems: "center", gap: "6px" }}>
             🛠️ TEST GRACEFUL DEGRADATION:
           </span>
           <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-            <label style={{ display: "flex", alignItems: "center", gap: "6px", color: failGemini ? "#f87171" : "#94a3b8", cursor: "pointer" }}>
+            <label style={{ display: "flex", alignItems: "center", gap: "6px", color: failGemini ? "#ab2133" : "#456074", cursor: "pointer" }}>
               <input
                 type="checkbox"
                 checked={failGemini}
@@ -438,7 +438,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
               />
               <span>Simulate Gemini Offline (Test RuleEngine Fallback)</span>
             </label>
-            <label style={{ display: "flex", alignItems: "center", gap: "6px", color: failGEE ? "#f87171" : "#94a3b8", cursor: "pointer" }}>
+            <label style={{ display: "flex", alignItems: "center", gap: "6px", color: failGEE ? "#ab2133" : "#456074", cursor: "pointer" }}>
               <input
                 type="checkbox"
                 checked={failGEE}
@@ -446,7 +446,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
               />
               <span>Simulate GEE Offline (Test Cache)</span>
             </label>
-            <label style={{ display: "flex", alignItems: "center", gap: "6px", color: failWeather ? "#f87171" : "#94a3b8", cursor: "pointer" }}>
+            <label style={{ display: "flex", alignItems: "center", gap: "6px", color: failWeather ? "#ab2133" : "#456074", cursor: "pointer" }}>
               <input
                 type="checkbox"
                 checked={failWeather}
@@ -461,7 +461,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
         {showProvenanceDrawer && (
           <div
             style={{
-              background: "rgba(15, 23, 42, 0.95)",
+              background: "var(--bg-surface-elevated)",
               border: "1px solid rgba(59, 130, 246, 0.3)",
               borderRadius: "8px",
               padding: "14px 18px",
@@ -469,14 +469,14 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
               fontSize: "11.5px",
             }}
           >
-            <div style={{ color: "#a78bfa", fontWeight: 700, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+            <div style={{ color: "#005f5b", fontWeight: 700, marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
               <Database size={13} />
               DATA PROVENANCE &amp; TRACEABILITY AUDIT
             </div>
             <div style={{ overflowX: "auto" }}>
-              <table style={{ width: "100%", borderCollapse: "collapse", color: "#cbd5e1" }}>
+              <table style={{ width: "100%", borderCollapse: "collapse", color: "#29495e" }}>
                 <thead>
-                  <tr style={{ borderBottom: "1px solid rgba(255, 255, 255, 0.1)", textAlign: "left", color: "#94a3b8", fontSize: "10.5px" }}>
+                  <tr style={{ borderBottom: "1px solid rgba(255, 255, 255, 0.1)", textAlign: "left", color: "#456074", fontSize: "10.5px" }}>
                     <th style={{ padding: "6px 8px" }}>OUTPUT DOMAIN</th>
                     <th style={{ padding: "6px 8px" }}>DATA SOURCES</th>
                     <th style={{ padding: "6px 8px" }}>DATASET / COLLECTION</th>
@@ -488,15 +488,15 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                 <tbody>
                   {data?.provenance?.map((p, idx) => (
                     <tr key={idx} style={{ borderBottom: "1px solid rgba(255, 255, 255, 0.04)" }}>
-                      <td style={{ padding: "6px 8px", fontWeight: 700, color: "#ffffff" }}>{p.output_domain}</td>
-                      <td style={{ padding: "6px 8px", color: "#94a3b8" }}>{p.data_sources.join(", ")}</td>
-                      <td style={{ padding: "6px 8px", fontFamily: "'Space Mono', monospace", color: "#a78bfa" }}>{p.dataset_collection}</td>
+                      <td style={{ padding: "6px 8px", fontWeight: 700, color: "#102d40" }}>{p.output_domain}</td>
+                      <td style={{ padding: "6px 8px", color: "#456074" }}>{p.data_sources.join(", ")}</td>
+                      <td style={{ padding: "6px 8px", fontFamily: "'Space Mono', monospace", color: "#005f5b" }}>{p.dataset_collection}</td>
                       <td style={{ padding: "6px 8px" }}>{p.model_version}</td>
                       <td style={{ padding: "6px 8px" }}>{p.processing_latency_ms}ms</td>
                       <td style={{ padding: "6px 8px" }}>
                         <span style={{
                           background: p.status === "LIVE" ? "rgba(16, 185, 129, 0.2)" : "rgba(245, 158, 11, 0.2)",
-                          color: p.status === "LIVE" ? "#34d399" : "#fbbf24",
+                          color: p.status === "LIVE" ? "#00624c" : "#814500",
                           padding: "2px 6px",
                           borderRadius: "4px",
                           fontSize: "10px",
@@ -516,7 +516,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
         {/* Challenge 05 Banner Card */}
         <div
           style={{
-            background: "linear-gradient(135deg, rgba(30, 58, 138, 0.28) 0%, rgba(15, 23, 42, 0.85) 100%)",
+            background: "var(--bg-surface-elevated)",
             border: "1px solid rgba(59, 130, 246, 0.4)",
             borderRadius: "12px",
             padding: "24px 28px",
@@ -531,7 +531,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                   width: "50px",
                   height: "50px",
                   borderRadius: "50%",
-                  background: "#6d28d9",
+                  background: "#006e67",
                   color: "#ffffff",
                   display: "flex",
                   alignItems: "center",
@@ -549,7 +549,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                   <span
                     style={{
                       background: "rgba(59, 130, 246, 0.2)",
-                      color: "#a78bfa",
+                      color: "#005f5b",
                       border: "1px solid rgba(59, 130, 246, 0.45)",
                       fontSize: "11px",
                       fontWeight: 700,
@@ -563,7 +563,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                   <span
                     style={{
                       background: "rgba(16, 185, 129, 0.15)",
-                      color: "#34d399",
+                      color: "#00624c",
                       border: "1px solid rgba(16, 185, 129, 0.3)",
                       fontSize: "11px",
                       fontWeight: 600,
@@ -580,7 +580,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                   <span
                     style={{
                       background: "rgba(245, 158, 11, 0.15)",
-                      color: "#fbbf24",
+                      color: "#814500",
                       border: "1px solid rgba(245, 158, 11, 0.3)",
                       fontSize: "11px",
                       fontWeight: 600,
@@ -593,7 +593,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                   <span
                     style={{
                       background: "rgba(168, 85, 247, 0.15)",
-                      color: "#c084fc",
+                      color: "#005f5b",
                       border: "1px solid rgba(168, 85, 247, 0.3)",
                       fontSize: "11px",
                       fontWeight: 600,
@@ -604,10 +604,10 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                     Built for India (Pan-Coastal)
                   </span>
                 </div>
-                <h1 style={{ fontSize: "24px", fontWeight: 700, color: "#ffffff", margin: "0 0 6px 0" }}>
+                <h1 style={{ fontSize: "24px", fontWeight: 700, color: "#102d40", margin: "0 0 6px 0" }}>
                   Track-Based Cyclone Impact &amp; Infrastructure Vulnerability Forecaster
                 </h1>
-                <p style={{ color: "#94a3b8", fontSize: "13.5px", margin: 0, maxWidth: "860px", lineHeight: "1.5" }}>
+                <p style={{ color: "#456074", fontSize: "13.5px", margin: 0, maxWidth: "860px", lineHeight: "1.5" }}>
                   Scenario-based infrastructure vulnerability screening with a satellite product catalogue,
                   real-time meteorological data, and optional Gemini API reasoning. Simulates storm surges, rainfall damage pathways,
                   critical infrastructure exposure (power grids, roads, shelters), and draft exercise advisories.
@@ -622,7 +622,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                 style={{
                   background: deployCountermeasure ? "rgba(16, 185, 129, 0.25)" : "rgba(255, 255, 255, 0.05)",
                   border: `1px solid ${deployCountermeasure ? "#34d399" : "rgba(255, 255, 255, 0.12)"}`,
-                  color: deployCountermeasure ? "#34d399" : "#e2e8f0",
+                  color: deployCountermeasure ? "#00624c" : "#19374a",
                   fontSize: "12px",
                   padding: "8px 13px",
                   borderRadius: "6px",
@@ -645,7 +645,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                 style={{
                   background: "rgba(168, 85, 247, 0.15)",
                   border: "1px solid rgba(168, 85, 247, 0.35)",
-                  color: "#d8b4fe",
+                  color: "#4b2873",
                   fontSize: "12px",
                   padding: "8px 13px",
                   borderRadius: "6px",
@@ -666,7 +666,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                 style={{
                   background: "rgba(59, 130, 246, 0.15)",
                   border: "1px solid rgba(59, 130, 246, 0.35)",
-                  color: "#c4b5fd",
+                  color: "#163e65",
                   fontSize: "12px",
                   padding: "8px 13px",
                   borderRadius: "6px",
@@ -687,7 +687,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                 style={{
                   background: "rgba(245, 158, 11, 0.15)",
                   border: "1px solid rgba(245, 158, 11, 0.35)",
-                  color: "#fde68a",
+                  color: "#6e3900",
                   fontSize: "12px",
                   padding: "8px 13px",
                   borderRadius: "6px",
@@ -728,7 +728,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
         {/* Pan-India Multi-Basin Storm Selector (Scale Across States & Communities) */}
         <div
           style={{
-            background: "rgba(15, 23, 42, 0.65)",
+            background: "var(--bg-surface-elevated)",
             border: "1px solid rgba(255, 255, 255, 0.1)",
             borderRadius: "10px",
             padding: "12px 18px",
@@ -742,7 +742,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
         >
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
             <Compass size={16} color="#a78bfa" />
-            <span style={{ fontSize: "12px", fontWeight: 700, color: "#ffffff", letterSpacing: "0.03em" }}>
+            <span style={{ fontSize: "12px", fontWeight: 700, color: "#102d40", letterSpacing: "0.03em" }}>
               SELECT BASIN &amp; REGIONAL IMPACT ZONE:
             </span>
           </div>
@@ -758,7 +758,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                   style={{
                     background: isSelected ? "rgba(37, 99, 235, 0.3)" : "rgba(255, 255, 255, 0.04)",
                     border: `1px solid ${isSelected ? "#7c3aed" : "rgba(255, 255, 255, 0.1)"}`,
-                    color: isSelected ? "#ffffff" : "#94a3b8",
+                    color: isSelected ? "#102d40" : "#456074",
                     padding: "6px 14px",
                     borderRadius: "6px",
                     fontSize: "12px",
@@ -779,20 +779,20 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                     }}
                   />
                   <strong>{p.name}</strong>
-                  <span style={{ fontSize: "11px", opacity: 0.8 }}>({p.state})</span>
+                  <span style={{ fontSize: "11px" }}>({p.state})</span>
                 </button>
               );
             })}
           </div>
 
           {/* Lifecycle Mode Toggle */}
-          <div style={{ display: "flex", gap: "4px", background: "rgba(0,0,0,0.3)", padding: "3px", borderRadius: "6px" }}>
+          <div style={{ display: "flex", gap: "4px", background: "var(--bg-surface-elevated)", padding: "3px", borderRadius: "6px" }}>
             <button
               type="button"
               onClick={() => setLifecyclePhase("PRE_LANDFALL")}
               style={{
-                background: lifecyclePhase === "PRE_LANDFALL" ? "#6d28d9" : "transparent",
-                color: lifecyclePhase === "PRE_LANDFALL" ? "#ffffff" : "#94a3b8",
+                background: lifecyclePhase === "PRE_LANDFALL" ? "#006e67" : "transparent",
+                color: lifecyclePhase === "PRE_LANDFALL" ? "#ffffff" : "#375468",
                 border: "none",
                 borderRadius: "4px",
                 padding: "4px 10px",
@@ -807,8 +807,8 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
               type="button"
               onClick={() => setLifecyclePhase("POST_LANDFALL")}
               style={{
-                background: lifecyclePhase === "POST_LANDFALL" ? "#7c3aed" : "transparent",
-                color: lifecyclePhase === "POST_LANDFALL" ? "#ffffff" : "#94a3b8",
+                background: lifecyclePhase === "POST_LANDFALL" ? "#006e67" : "transparent",
+                color: lifecyclePhase === "POST_LANDFALL" ? "#ffffff" : "#375468",
                 border: "none",
                 borderRadius: "4px",
                 padding: "4px 10px",
@@ -842,10 +842,10 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
             <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
               <ShieldCheck size={24} color="#34d399" />
               <div>
-                <div style={{ color: "#34d399", fontWeight: 800, fontSize: "13px", letterSpacing: "0.02em" }}>
+                <div style={{ color: "#00624c", fontWeight: 800, fontSize: "13px", letterSpacing: "0.02em" }}>
                   🛡️ VIRTUAL FLOOD COUNTERMEASURE DEPLOYED: INFLATABLE BARRIERS &amp; SANDBAG REVETMENTS
                 </div>
-                <div style={{ color: "#cbd5e1", fontSize: "11.5px", marginTop: "2px" }}>
+                <div style={{ color: "#29495e", fontSize: "11.5px", marginTop: "2px" }}>
                   Barrier assumptions are enabled for this exercise. Road clearance requires field verification.
                 </div>
               </div>
@@ -873,29 +873,29 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
         <div className="saas-landing-live-strip" style={{ marginBottom: "24px" }}>
           <div className="saas-live-stat">
             <span className="saas-live-label">Anticipatory Action Window</span>
-            <span className="saas-live-val" style={{ color: "#8b5cf6" }}>Landfall time unverified</span>
+            <span className="saas-live-val" style={{ color: "#005f5b" }}>Landfall time unverified</span>
           </div>
           <div className="saas-live-stat">
             <span className="saas-live-label">Critical Infrastructure at Risk</span>
-            <span className="saas-live-val" style={{ color: "#ef4444" }}>
+            <span className="saas-live-val" style={{ color: "#ad1b32" }}>
               {data ? `${data.critical_infrastructure.filter((i: any) => i.overall_vulnerability === "CRITICAL" || i.status === "CRITICAL_RISK").length} High-Risk Assets` : (isRefreshing ? "Loading…" : "Unavailable")}
             </span>
           </div>
           <div className="saas-live-stat">
             <span className="saas-live-label">Modeled Storm Surge Reach</span>
-            <span className="saas-live-val" style={{ color: "#f59e0b" }}>
+            <span className="saas-live-val" style={{ color: "#854300" }}>
               {data ? `+${data.surge_and_runoff.peak_surge_height_m}m (${data.surge_and_runoff.inundation_reach_km} km)` : (isRefreshing ? "Loading…" : "Unavailable")}
             </span>
           </div>
           <div className="saas-live-stat">
             <span className="saas-live-label">Parametric Liquidity Simulation</span>
-            <span className="saas-live-val" style={{ color: "#10b981" }}>
+            <span className="saas-live-val" style={{ color: "#00624c" }}>
               {data ? `₹${data.parametric_insurance.disbursed_liquidity_inr_cr} Cr (simulated)` : (isRefreshing ? "Loading…" : "Unavailable")}
             </span>
           </div>
           <div className="saas-live-stat">
             <span className="saas-live-label">AI Decision Confidence</span>
-            <span className="saas-live-val" style={{ color: "#a855f7" }}>
+            <span className="saas-live-val" style={{ color: "#005f5b" }}>
               {data ? data.gemini_multimodal_advisory.confidence_score > 0 ? `${(data.gemini_multimodal_advisory.confidence_score * 100).toFixed(1)}% (uncalibrated)` : "Not calibrated" : (isRefreshing ? "Loading…" : "Unavailable")}
             </span>
           </div>
@@ -917,7 +917,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
               style={{
                 position: "relative",
                 height: "460px",
-                background: "#030508",
+                background: "var(--bg-surface-elevated)",
                 border: "1px solid rgba(255, 255, 255, 0.12)",
                 borderRadius: "8px",
                 overflow: "hidden",
@@ -932,7 +932,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                   left: 0,
                   right: 0,
                   padding: "10px 16px",
-                  background: "rgba(5, 8, 14, 0.92)",
+                  background: "var(--bg-surface-elevated)",
                   borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
                   display: "flex",
                   justifyContent: "space-between",
@@ -940,12 +940,12 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                   zIndex: 10,
                   fontSize: "11px",
                   fontFamily: "'Space Mono', monospace",
-                  color: "#94a3b8",
+                  color: "#456074",
                 }}
               >
                 <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
                   <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#ef4444" }} />
-                  <span style={{ color: "#ffffff", fontWeight: 700 }}>
+                  <span style={{ color: "#102d40", fontWeight: 700 }}>
                     INFRASTRUCTURE EXPOSURE &amp; DRAINAGE RUNOFF · {activePreset.name.toUpperCase()}
                   </span>
                 </div>
@@ -959,14 +959,14 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                   bottom: "12px",
                   left: "14px",
                   zIndex: 10,
-                  background: "rgba(10, 15, 25, 0.92)",
+                  background: "var(--bg-surface-elevated)",
                   border: "1px solid rgba(255, 255, 255, 0.12)",
                   borderRadius: "6px",
                   padding: "6px 12px",
                   display: "flex",
                   gap: "12px",
                   fontSize: "11px",
-                  color: "#ffffff",
+                  color: "#102d40",
                 }}
               >
                 <label style={{ display: "flex", alignItems: "center", gap: "5px", cursor: "pointer" }}>
@@ -1014,11 +1014,11 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                     <stop offset="100%" stopColor="rgba(56, 189, 248, 0.05)" />
                   </linearGradient>
                 </defs>
-                <rect width="540" height="460" fill="#030508" />
+                <rect width="540" height="460" fill="#eef7fa" />
                 <rect width="540" height="460" fill="url(#gridPattern)" />
 
                 {/* Ocean Area */}
-                <rect x="0" y="0" width="200" height="460" fill="rgba(15, 23, 42, 0.65)" />
+                <rect x="0" y="0" width="200" height="460" fill="#c3e3ef" />
                 <text x="30" y="240" fill="#334155" fontSize="13" fontFamily="'Space Mono', monospace" letterSpacing="4">
                   {activePreset.basin.toUpperCase()}
                 </text>
@@ -1029,11 +1029,11 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                     <path
                       d="M 195,0 Q 225,120 235,220 T 245,360 Q 255,410 270,460 L 195,460 Z"
                       fill="url(#surgeGrad)"
-                      stroke="#8b5cf6"
+                      stroke="#006e67"
                       strokeWidth="1.5"
                       strokeDasharray="4 3"
                     />
-                    <text x="210" y="55" fill="#8b5cf6" fontSize="9" fontFamily="'Space Mono', monospace">
+                    <text x="210" y="55" fill="#005851" fontSize="9" fontFamily="'Space Mono', monospace">
                       SURGE CONTOUR (+{data?.surge_and_runoff.peak_surge_height_m}m MSL)
                     </text>
                   </g>
@@ -1042,12 +1042,12 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                 {/* Coastline Contour */}
                 <path
                   d="M 195,0 Q 185,120 205,220 T 215,360 Q 225,410 250,460 L 540,460 L 540,0 Z"
-                  fill="rgba(30, 41, 59, 0.35)"
+                  fill="#ccdee2"
                   stroke="rgba(148, 163, 184, 0.25)"
                   strokeWidth="1.5"
                 />
 
-                <text x="210" y="100" fill="#a78bfa" fontSize="10">Illustrative cross-section</text>
+                <text x="210" y="100" fill="#264555" fontSize="10">Illustrative cross-section</text>
                 {/* Critical Infrastructure Nodes */}
                 {data?.critical_infrastructure.map((item: any, idx: number) => {
                   const isPower = item.category === "POWER_GRID";
@@ -1084,7 +1084,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                       <text
                         x={posX + 12}
                         y={posY + 4}
-                        fill={isSelected ? "#ffffff" : "#94a3b8"}
+                        fill={isSelected ? "#102d40" : "#375468"}
                         fontSize="9.5"
                         fontWeight={isSelected ? 700 : 500}
                         fontFamily="'Space Mono', monospace"
@@ -1098,7 +1098,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                 {/* Storm Eye Coordinate */}
                 <circle cx="120" cy="180" r="14" fill="rgba(239, 68, 68, 0.3)" stroke="#ef4444" strokeWidth="2" />
                 <circle cx="120" cy="180" r="4" fill="#ffffff" />
-                <text x="140" y="185" fill="#ef4444" fontSize="10" fontWeight="bold" fontFamily="'Space Mono', monospace">
+                <text x="140" y="185" fill="#931a2c" fontSize="10" fontWeight="bold" fontFamily="'Space Mono', monospace">
                   CYCLONE EYE ({activePreset.max_wind_kmh} km/h)
                 </text>
               </svg>
@@ -1108,7 +1108,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
             {selectedInfra && (
               <div
                 style={{
-                  background: "rgba(15, 23, 42, 0.8)",
+                  background: "var(--bg-surface-elevated)",
                   border: "1px solid rgba(255, 255, 255, 0.1)",
                   borderRadius: "8px",
                   padding: "16px 20px",
@@ -1123,7 +1123,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                     ) : (
                       <Building2 size={16} color="#10b981" />
                     )}
-                    <h3 style={{ fontSize: "15px", fontWeight: 700, color: "#ffffff", margin: 0 }}>
+                    <h3 style={{ fontSize: "15px", fontWeight: 700, color: "#102d40", margin: 0 }}>
                       {selectedInfra.name}
                     </h3>
                   </div>
@@ -1157,31 +1157,31 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                   }}
                 >
                   <div style={{ background: "rgba(255,255,255,0.03)", padding: "8px 10px", borderRadius: "4px" }}>
-                    <div style={{ color: "#64748b", fontSize: "10.5px" }}>SURFACE ELEVATION</div>
-                    <strong style={{ color: "#ffffff" }}>+{selectedInfra.elevation_m}m MSL</strong>
+                    <div style={{ color: "#415e70", fontSize: "10.5px" }}>SURFACE ELEVATION</div>
+                    <strong style={{ color: "#102d40" }}>+{selectedInfra.elevation_m}m MSL</strong>
                   </div>
                   <div style={{ background: "rgba(255,255,255,0.03)", padding: "8px 10px", borderRadius: "4px" }}>
-                    <div style={{ color: "#64748b", fontSize: "10.5px" }}>WIND EXPOSURE</div>
-                    <strong style={{ color: "#f87171" }}>{selectedInfra.wind_exposure_pct == null ? "Unavailable" : selectedInfra.wind_exposure_pct + "%"}</strong>
+                    <div style={{ color: "#415e70", fontSize: "10.5px" }}>WIND EXPOSURE</div>
+                    <strong style={{ color: "#ab2133" }}>{selectedInfra.wind_exposure_pct == null ? "Unavailable" : selectedInfra.wind_exposure_pct + "%"}</strong>
                   </div>
                   <div style={{ background: "rgba(255,255,255,0.03)", padding: "8px 10px", borderRadius: "4px" }}>
-                    <div style={{ color: "#64748b", fontSize: "10.5px" }}>FLOOD EXPOSURE</div>
-                    <strong style={{ color: "#8b5cf6" }}>{selectedInfra.flood_exposure_pct == null ? "Unavailable" : selectedInfra.flood_exposure_pct + "%"}</strong>
+                    <div style={{ color: "#415e70", fontSize: "10.5px" }}>FLOOD EXPOSURE</div>
+                    <strong style={{ color: "#005f5b" }}>{selectedInfra.flood_exposure_pct == null ? "Unavailable" : selectedInfra.flood_exposure_pct + "%"}</strong>
                   </div>
                   <div style={{ background: "rgba(255,255,255,0.03)", padding: "8px 10px", borderRadius: "4px" }}>
-                    <div style={{ color: "#64748b", fontSize: "10.5px" }}>SALT ARC RISK</div>
-                    <strong style={{ color: "#c084fc" }}>{selectedInfra.salt_spray_exposure_pct == null ? "Unavailable" : selectedInfra.salt_spray_exposure_pct + "%"}</strong>
+                    <div style={{ color: "#415e70", fontSize: "10.5px" }}>SALT ARC RISK</div>
+                    <strong style={{ color: "#005f5b" }}>{selectedInfra.salt_spray_exposure_pct == null ? "Unavailable" : selectedInfra.salt_spray_exposure_pct + "%"}</strong>
                   </div>
                 </div>
 
                 {/* Road Passability & Alternate Route Callout (if Road) */}
                 {selectedInfra.category === "ARTERIAL_ROAD" && selectedInfra.alternate_route && (
                   <div style={{ background: "rgba(245, 158, 11, 0.12)", border: "1px solid rgba(245, 158, 11, 0.3)", padding: "10px 14px", borderRadius: "6px", fontSize: "12px", marginBottom: "12px" }}>
-                    <span style={{ color: "#fbbf24", fontWeight: 700, display: "block", marginBottom: "3px" }}>
+                    <span style={{ color: "#814500", fontWeight: 700, display: "block", marginBottom: "3px" }}>
                       ⚠️ Passability Status: {selectedInfra.passability_status || "Unverified"}
                     </span>
-                    <span style={{ color: "#cbd5e1" }}>
-                      Alternate Elevated Route: <strong style={{ color: "#ffffff" }}>{selectedInfra.alternate_route.name}</strong> (+{selectedInfra.alternate_route.additional_km} km distance penalty)
+                    <span style={{ color: "#29495e" }}>
+                      Alternate Elevated Route: <strong style={{ color: "#102d40" }}>{selectedInfra.alternate_route.name}</strong> (+{selectedInfra.alternate_route.additional_km} km distance penalty)
                     </span>
                   </div>
                 )}
@@ -1189,10 +1189,10 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                 {/* Shelter Readiness Index (if Medical Shelter) */}
                 {selectedInfra.category === "MEDICAL_SHELTER" && selectedInfra.shelter_readiness && (
                   <div style={{ background: "rgba(16, 185, 129, 0.12)", border: "1px solid rgba(16, 185, 129, 0.3)", padding: "10px 14px", borderRadius: "6px", fontSize: "12px", marginBottom: "12px" }}>
-                    <span style={{ color: "#34d399", fontWeight: 700, display: "block", marginBottom: "6px" }}>
+                    <span style={{ color: "#00624c", fontWeight: 700, display: "block", marginBottom: "6px" }}>
                       🏥 Shelter Readiness Index: {selectedInfra.shelter_readiness.overall_readiness_index * 100}%
                     </span>
-                    <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "8px", fontSize: "11px", color: "#cbd5e1" }}>
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "8px", fontSize: "11px", color: "#29495e" }}>
                       <div>Safety: <strong>{(selectedInfra.shelter_readiness.physical_safety_score * 100).toFixed(0)}%</strong></div>
                       <div>Readiness: <strong>{(selectedInfra.shelter_readiness.operational_readiness_score * 100).toFixed(0)}%</strong></div>
                       <div>Access: <strong>{(selectedInfra.shelter_readiness.accessibility_score * 100).toFixed(0)}%</strong></div>
@@ -1203,10 +1203,10 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
 
                 {/* Hardening Action Directive */}
                 <div style={{ background: "rgba(37, 99, 235, 0.12)", border: "1px solid rgba(37, 99, 235, 0.3)", padding: "10px 14px", borderRadius: "6px", fontSize: "12.5px" }}>
-                  <span style={{ color: "#a78bfa", fontWeight: 700, display: "block", marginBottom: "4px" }}>
+                  <span style={{ color: "#005f5b", fontWeight: 700, display: "block", marginBottom: "4px" }}>
                     🛠️ Pre-Landfall Hardening Directive:
                   </span>
-                  <span style={{ color: "#e2e8f0" }}>
+                  <span style={{ color: "#19374a" }}>
                     {selectedInfra.hardening_directive || selectedInfra.details?.hardening_action || "Maintain active emergency monitoring"}
                   </span>
                 </div>
@@ -1217,13 +1217,13 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
             {/* Evacuation Routing Options (Fastest vs Safest Trade-Offs) */}
             <div
               style={{
-                background: "rgba(15, 23, 42, 0.75)",
+                background: "var(--bg-surface-elevated)",
                 border: "1px solid rgba(255, 255, 255, 0.08)",
                 borderRadius: "8px",
                 padding: "16px",
               }}
             >
-              <div style={{ fontSize: "12px", fontWeight: 700, color: "#94a3b8", marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <div style={{ fontSize: "12px", fontWeight: 700, color: "#456074", marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px" }}>
                 <Navigation size={13} />
                 EVACUATION CORRIDOR SELECTION (TRADE-OFF ANALYSIS)
               </div>
@@ -1240,11 +1240,11 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                     }}
                   >
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "3px" }}>
-                      <strong style={{ color: "#ffffff" }}>{rt.name}</strong>
+                      <strong style={{ color: "#102d40" }}>{rt.name}</strong>
                       <span
                         style={{
                           background: rt.route_type === "Safest" ? "rgba(16, 185, 129, 0.2)" : rt.route_type === "Fastest" ? "rgba(245, 158, 11, 0.2)" : "rgba(59, 130, 246, 0.2)",
-                          color: rt.route_type === "Safest" ? "#34d399" : rt.route_type === "Fastest" ? "#fbbf24" : "#a78bfa",
+                          color: rt.route_type === "Safest" ? "#00624c" : rt.route_type === "Fastest" ? "#814500" : "#005f5b",
                           fontSize: "10px",
                           fontWeight: 700,
                           padding: "1px 6px",
@@ -1254,7 +1254,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                         {rt.route_type} ({rt.travel_time_minutes} mins · {rt.distance_km} km)
                       </span>
                     </div>
-                    <p style={{ color: "#94a3b8", margin: 0, fontSize: "11px", lineHeight: "1.4" }}>
+                    <p style={{ color: "#456074", margin: 0, fontSize: "11px", lineHeight: "1.4" }}>
                       {rt.trade_off_explanation}
                     </p>
                   </div>
@@ -1265,18 +1265,18 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
             {/* Google Earth Engine (GEE) Ingestion Drawer */}
             <div
               style={{
-                background: "rgba(15, 23, 42, 0.7)",
+                background: "var(--bg-surface-elevated)",
                 border: "1px solid rgba(255, 255, 255, 0.08)",
                 borderRadius: "8px",
                 padding: "14px 18px",
               }}
             >
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px" }}>
-                <span style={{ fontSize: "12px", fontWeight: 700, color: "#94a3b8", display: "flex", alignItems: "center", gap: "6px" }}>
+                <span style={{ fontSize: "12px", fontWeight: 700, color: "#456074", display: "flex", alignItems: "center", gap: "6px" }}>
                   <Layers size={13} />
                   GOOGLE EARTH ENGINE (GEE) SATELLITE PIPELINE
                 </span>
-                <span style={{ fontSize: "10.5px", color: "#34d399", background: "rgba(16, 185, 129, 0.1)", padding: "2px 6px", borderRadius: "4px" }}>
+                <span style={{ fontSize: "10.5px", color: "#00624c", background: "rgba(16, 185, 129, 0.1)", padding: "2px 6px", borderRadius: "4px" }}>
                   4 Catalogue References
                 </span>
               </div>
@@ -1284,10 +1284,10 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                 {data?.gee_satellite_feeds.map((gee) => (
                   <div key={gee.id} style={{ background: "rgba(255,255,255,0.02)", padding: "8px 10px", borderRadius: "4px", border: "1px solid rgba(255,255,255,0.05)" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "2px" }}>
-                      <strong style={{ color: "#ffffff" }}>{gee.name}</strong>
-                      <span style={{ fontSize: "9.5px", color: gee.status === "LIVE" ? "#34d399" : "#fbbf24" }}>{gee.status}</span>
+                      <strong style={{ color: "#102d40" }}>{gee.name}</strong>
+                      <span style={{ fontSize: "9.5px", color: gee.status === "LIVE" ? "#00624c" : "#814500" }}>{gee.status}</span>
                     </div>
-                    <span style={{ color: "#64748b", display: "block" }}>{gee.gee_collection} ({gee.resolution})</span>
+                    <span style={{ color: "#415e70", display: "block" }}>{gee.gee_collection} ({gee.resolution})</span>
                   </div>
                 ))}
               </div>
@@ -1301,7 +1301,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
             {/* Gemini Decision Intelligence Header Card */}
             <div
               style={{
-                background: "linear-gradient(135deg, rgba(88, 28, 135, 0.3) 0%, rgba(15, 23, 42, 0.9) 100%)",
+                background: "var(--bg-surface-elevated)",
                 border: "1px solid rgba(168, 85, 247, 0.35)",
                 borderRadius: "8px",
                 padding: "16px 20px",
@@ -1310,15 +1310,15 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                   <Cpu size={16} color="#c084fc" />
-                  <span style={{ fontSize: "13px", fontWeight: 700, color: "#ffffff" }}>
+                  <span style={{ fontSize: "13px", fontWeight: 700, color: "#102d40" }}>
                     {data?.gemini_multimodal_advisory?.source || "Decision support · Gemini API or rules"}
                   </span>
                 </div>
-                <span style={{ fontSize: "11px", color: "#c084fc", background: "rgba(168, 85, 247, 0.15)", padding: "2px 8px", borderRadius: "10px" }}>
+                <span style={{ fontSize: "11px", color: "#005f5b", background: "rgba(168, 85, 247, 0.15)", padding: "2px 8px", borderRadius: "10px" }}>
                   Explainable AI (XAI)
                 </span>
               </div>
-              <p style={{ fontSize: "12.5px", color: "#cbd5e1", margin: 0, lineHeight: "1.5" }}>
+              <p style={{ fontSize: "12.5px", color: "#29495e", margin: 0, lineHeight: "1.5" }}>
                 {data?.gemini_multimodal_advisory?.executive_summary || "Synthesizing multimodal satellite feeds, GEE topography, and storm surge dynamics..."}
               </p>
             </div>
@@ -1326,13 +1326,13 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
             {/* Evidence -> Reasoning -> Action Cards */}
             <div
               style={{
-                background: "rgba(15, 23, 42, 0.85)",
+                background: "var(--bg-surface-elevated)",
                 border: "1px solid rgba(168, 85, 247, 0.25)",
                 borderRadius: "8px",
                 padding: "14px 18px",
               }}
             >
-              <div style={{ fontSize: "11px", fontWeight: 700, color: "#c084fc", marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px", letterSpacing: "0.05em" }}>
+              <div style={{ fontSize: "11px", fontWeight: 700, color: "#005f5b", marginBottom: "10px", display: "flex", alignItems: "center", gap: "6px", letterSpacing: "0.05em" }}>
                 <Activity size={12} />
                 GEMINI DECISION REASONING: EVIDENCE → REASONING → ACTION
               </div>
@@ -1349,11 +1349,11 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                     }}
                   >
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "6px" }}>
-                      <strong style={{ color: "#a78bfa" }}>{era.domain}</strong>
+                      <strong style={{ color: "#005f5b" }}>{era.domain}</strong>
                       <span
                         style={{
                           background: era.priority === "CRITICAL" ? "rgba(239, 68, 68, 0.2)" : "rgba(245, 158, 11, 0.2)",
-                          color: era.priority === "CRITICAL" ? "#ef4444" : "#f59e0b",
+                          color: era.priority === "CRITICAL" ? "#ad1b32" : "#854300",
                           fontSize: "10px",
                           fontWeight: 700,
                           padding: "2px 6px",
@@ -1366,20 +1366,20 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                     
                     {/* Evidence */}
                     <div style={{ marginBottom: "4px" }}>
-                      <span style={{ color: "#94a3b8", fontSize: "10.5px", fontWeight: 700 }}>EVIDENCE: </span>
-                      <span style={{ color: "#cbd5e1", fontSize: "11px" }}>{era.evidence.join(" · ")}</span>
+                      <span style={{ color: "#456074", fontSize: "10.5px", fontWeight: 700 }}>EVIDENCE: </span>
+                      <span style={{ color: "#29495e", fontSize: "11px" }}>{era.evidence.join(" · ")}</span>
                     </div>
 
                     {/* Reasoning */}
                     <div style={{ marginBottom: "6px" }}>
-                      <span style={{ color: "#94a3b8", fontSize: "10.5px", fontWeight: 700 }}>REASONING: </span>
-                      <span style={{ color: "#cbd5e1", fontSize: "11px" }}>{era.reasoning}</span>
+                      <span style={{ color: "#456074", fontSize: "10.5px", fontWeight: 700 }}>REASONING: </span>
+                      <span style={{ color: "#29495e", fontSize: "11px" }}>{era.reasoning}</span>
                     </div>
 
                     {/* Action */}
                     <div style={{ background: "rgba(37, 99, 235, 0.15)", padding: "6px 8px", borderRadius: "4px", border: "1px solid rgba(37, 99, 235, 0.3)" }}>
-                      <span style={{ color: "#8b5cf6", fontWeight: 700, fontSize: "10.5px" }}>ACTION: </span>
-                      <span style={{ color: "#ffffff", fontSize: "11px" }}>{era.action}</span>
+                      <span style={{ color: "#005f5b", fontWeight: 700, fontSize: "10.5px" }}>ACTION: </span>
+                      <span style={{ color: "#102d40", fontSize: "11px" }}>{era.action}</span>
                     </div>
                   </div>
                 ))}
@@ -1389,7 +1389,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
             {/* Official Early-Warning Advisory Dispatch Box with Multilingual Support & Voice Broadcast */}
             <div
               style={{
-                background: "rgba(10, 15, 26, 0.92)",
+                background: "var(--bg-surface-elevated)",
                 border: "1px solid rgba(239, 68, 68, 0.35)",
                 borderRadius: "8px",
                 padding: "16px 18px",
@@ -1398,7 +1398,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px", flexWrap: "wrap", gap: "8px" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                   <AlertTriangle size={14} color="#ef4444" />
-                  <span style={{ fontSize: "12px", fontWeight: 700, color: "#ef4444" }}>
+                  <span style={{ fontSize: "12px", fontWeight: 700, color: "#ad1b32" }}>
                     DRAFT EXERCISE ADVISORY
                   </span>
                 </div>
@@ -1411,7 +1411,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                     style={{
                       background: isSpeaking ? "rgba(239, 68, 68, 0.25)" : "rgba(37, 99, 235, 0.2)",
                       border: `1px solid ${isSpeaking ? "#ef4444" : "#7c3aed"}`,
-                      color: isSpeaking ? "#ef4444" : "#a78bfa",
+                      color: isSpeaking ? "#ad1b32" : "#005f5b",
                       fontSize: "11px",
                       fontWeight: 600,
                       padding: "4px 10px",
@@ -1434,7 +1434,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                     style={{
                       background: "rgba(255, 255, 255, 0.08)",
                       border: "none",
-                      color: "#ffffff",
+                      color: "#102d40",
                       fontSize: "11px",
                       padding: "4px 8px",
                       borderRadius: "4px",
@@ -1463,7 +1463,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                   overflowX: "auto",
                 }}
               >
-                <span style={{ fontSize: "10.5px", color: "#94a3b8", display: "flex", alignItems: "center", gap: "3px", marginRight: "4px" }}>
+                <span style={{ fontSize: "10.5px", color: "#456074", display: "flex", alignItems: "center", gap: "3px", marginRight: "4px" }}>
                   <Globe size={11} />
                   LANGUAGE:
                 </span>
@@ -1476,7 +1476,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                       onClick={() => setSelectedLang(lang)}
                       style={{
                         background: isLangActive ? "#6d28d9" : "transparent",
-                        color: isLangActive ? "#ffffff" : "#94a3b8",
+                        color: isLangActive ? "#102d40" : "#456074",
                         border: "none",
                         borderRadius: "4px",
                         padding: "3px 8px",
@@ -1500,10 +1500,10 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                 rows={8}
                 style={{
                   width: "100%",
-                  background: "rgba(0, 0, 0, 0.4)",
+                  background: "var(--bg-surface-elevated)",
                   border: "1px solid rgba(255, 255, 255, 0.08)",
                   borderRadius: "4px",
-                  color: "#e2e8f0",
+                  color: "#19374a",
                   fontSize: "11px",
                   fontFamily: selectedLang === "en" ? "'Space Mono', monospace" : "inherit",
                   padding: "10px",
@@ -1516,13 +1516,13 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
             {/* Dynamic Anticipatory Action Timeline (T-24h to T+24h) */}
             <div
               style={{
-                background: "rgba(15, 23, 42, 0.8)",
+                background: "var(--bg-surface-elevated)",
                 border: "1px solid rgba(255, 255, 255, 0.1)",
                 borderRadius: "8px",
                 padding: "16px",
               }}
             >
-              <div style={{ fontSize: "12px", fontWeight: 700, color: "#94a3b8", marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
+              <div style={{ fontSize: "12px", fontWeight: 700, color: "#456074", marginBottom: "12px", display: "flex", alignItems: "center", gap: "6px" }}>
                 <Clock size={13} />
                 DYNAMIC ANTICIPATORY ACTION TIMELINE (T - 24H TO T + 24H)
               </div>
@@ -1540,10 +1540,10 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                       fontSize: "11px",
                     }}
                   >
-                    <span style={{ color: "#8b5cf6", fontWeight: 700, minWidth: "90px" }}>{tm.phase}</span>
+                    <span style={{ color: "#005f5b", fontWeight: 700, minWidth: "90px" }}>{tm.phase}</span>
                     <div>
-                      <strong style={{ color: "#ffffff", display: "block" }}>{tm.title}</strong>
-                      <span style={{ color: "#94a3b8" }}>{tm.action}</span>
+                      <strong style={{ color: "#102d40", display: "block" }}>{tm.title}</strong>
+                      <span style={{ color: "#456074" }}>{tm.action}</span>
                     </div>
                   </div>
                 ))}
@@ -1553,43 +1553,43 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
             {/* Parametric Insurance Smart Trigger (Fintech Resilience Simulation) */}
             <div
               style={{
-                background: "linear-gradient(135deg, rgba(6, 78, 59, 0.25) 0%, rgba(15, 23, 42, 0.9) 100%)",
+                background: "var(--bg-surface-elevated)",
                 border: "1px solid rgba(16, 185, 129, 0.35)",
                 borderRadius: "8px",
                 padding: "16px",
               }}
             >
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-                <span style={{ fontSize: "12px", fontWeight: 700, color: "#10b981", display: "flex", alignItems: "center", gap: "6px" }}>
+                <span style={{ fontSize: "12px", fontWeight: 700, color: "#00624c", display: "flex", alignItems: "center", gap: "6px" }}>
                   <ShieldAlert size={14} />
                   PARAMETRIC LIQUIDITY SIMULATION
                 </span>
-                <span style={{ fontSize: "11px", fontWeight: 700, color: "#34d399", background: "rgba(16, 185, 129, 0.2)", padding: "2px 8px", borderRadius: "10px" }}>
+                <span style={{ fontSize: "11px", fontWeight: 700, color: "#00624c", background: "rgba(16, 185, 129, 0.2)", padding: "2px 8px", borderRadius: "10px" }}>
                   {data?.parametric_insurance.payout_status}
                 </span>
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "10px" }}>
                 <div>
-                  <span style={{ fontSize: "22px", fontWeight: 800, color: "#ffffff" }}>
+                  <span style={{ fontSize: "22px", fontWeight: 800, color: "#102d40" }}>
                     ₹{data?.parametric_insurance.disbursed_liquidity_inr_cr} Cr
                   </span>
-                  <span style={{ fontSize: "11px", color: "#94a3b8", marginLeft: "6px" }}>
+                  <span style={{ fontSize: "11px", color: "#456074", marginLeft: "6px" }}>
                     / ₹{data?.parametric_insurance.total_coverage_inr_cr} Cr Facility Pool
                   </span>
                 </div>
-                <span style={{ fontSize: "11px", color: "#64748b" }}>
+                <span style={{ fontSize: "11px", color: "#415e70" }}>
                   Execution: &lt; 12 Minutes
                 </span>
               </div>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px", fontSize: "11px", marginBottom: "8px" }}>
                 {data?.parametric_insurance.allocated_funds_use.map((alloc, idx) => (
-                  <div key={idx} style={{ background: "rgba(0,0,0,0.25)", padding: "6px 8px", borderRadius: "4px" }}>
-                    <span style={{ color: "#94a3b8", display: "block" }}>{alloc.item}</span>
-                    <strong style={{ color: "#34d399" }}>₹{alloc.allocation_cr} Cr</strong>
+                  <div key={idx} style={{ background: "var(--bg-surface-elevated)", padding: "6px 8px", borderRadius: "4px" }}>
+                    <span style={{ color: "#456074", display: "block" }}>{alloc.item}</span>
+                    <strong style={{ color: "#00624c" }}>₹{alloc.allocation_cr} Cr</strong>
                   </div>
                 ))}
               </div>
-              <p style={{ margin: 0, fontSize: "10px", color: "#64748b", fontStyle: "italic" }}>
+              <p style={{ margin: 0, fontSize: "10px", color: "#415e70", fontStyle: "italic" }}>
                 {data?.parametric_insurance.disclaimer || "Parametric Liquidity Simulation: Demonstrates pre-agreed smart covenant trigger and resource allocation."}
               </p>
             </div>
@@ -1598,26 +1598,26 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
             {lifecyclePhase === "POST_LANDFALL" && (
               <div
                 style={{
-                  background: "linear-gradient(135deg, rgba(88, 28, 135, 0.25) 0%, rgba(15, 23, 42, 0.9) 100%)",
+                  background: "var(--bg-surface-elevated)",
                   border: "1px solid rgba(168, 85, 247, 0.4)",
                   borderRadius: "8px",
                   padding: "16px",
                 }}
               >
-                <div style={{ fontSize: "12px", fontWeight: 700, color: "#c084fc", marginBottom: "8px" }}>
+                <div style={{ fontSize: "12px", fontWeight: 700, color: "#005f5b", marginBottom: "8px" }}>
                   POST-LANDFALL RAPID ASSESSMENT (SAR FLOOD MASK &amp; VIIRS BLACKOUT ANOMALIES)
                 </div>
-                <p style={{ color: "#cbd5e1", fontSize: "11.5px", margin: "0 0 10px 0" }}>
+                <p style={{ color: "#29495e", fontSize: "11.5px", margin: "0 0 10px 0" }}>
                   {data?.post_landfall?.sar_flood_observation_notes}
                 </p>
-                <div style={{ fontSize: "11px", color: "#ffffff", marginBottom: "10px" }}>
-                  Potential Power Outage Zone: <strong style={{ color: "#ef4444" }}>{data?.post_landfall?.power_outage_risk_area_km2 ?? "Unavailable"} km²</strong>
+                <div style={{ fontSize: "11px", color: "#102d40", marginBottom: "10px" }}>
+                  Potential Power Outage Zone: <strong style={{ color: "#ad1b32" }}>{data?.post_landfall?.power_outage_risk_area_km2 ?? "Unavailable"} km²</strong>
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
                   {data?.post_landfall?.restoration_priority_manifest.map((item, idx) => (
-                    <div key={idx} style={{ background: "rgba(0,0,0,0.3)", padding: "6px 8px", borderRadius: "4px", fontSize: "11px" }}>
-                      <strong style={{ color: "#8b5cf6" }}>Priority {item.priority}: {item.target}</strong>
-                      <span style={{ color: "#94a3b8", display: "block" }}>{item.action}</span>
+                    <div key={idx} style={{ background: "var(--bg-surface-elevated)", padding: "6px 8px", borderRadius: "4px", fontSize: "11px" }}>
+                      <strong style={{ color: "#005f5b" }}>Priority {item.priority}: {item.target}</strong>
+                      <span style={{ color: "#456074", display: "block" }}>{item.action}</span>
                     </div>
                   ))}
                 </div>
@@ -1637,7 +1637,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
               position: "fixed",
               inset: 0,
               zIndex: 1000,
-              background: "rgba(3, 7, 18, 0.88)",
+              background: "var(--bg-surface-elevated)",
               backdropFilter: "blur(6px)",
               display: "flex",
               alignItems: "center",
@@ -1647,7 +1647,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
           >
             <div
               style={{
-                background: "#090d16",
+                background: "var(--bg-surface-elevated)",
                 border: "1px solid rgba(168, 85, 247, 0.4)",
                 borderRadius: "12px",
                 width: "100%",
@@ -1662,10 +1662,10 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                 <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                   <Camera size={20} color="#c084fc" />
                   <div>
-                    <h2 style={{ fontSize: "16px", fontWeight: 700, color: "#ffffff", margin: 0 }}>
+                    <h2 style={{ fontSize: "16px", fontWeight: 700, color: "#102d40", margin: 0 }}>
                       DAMAGE IMAGE REVIEW · SAMPLES & EXPERIMENTAL ANALYSIS
                     </h2>
-                    <span style={{ fontSize: "11px", color: "#94a3b8" }}>
+                    <span style={{ fontSize: "11px", color: "#456074" }}>
                       Choose a demonstration sample or upload an image for optional Gemini analysis. No drone telemetry is assumed.
                     </span>
                   </div>
@@ -1673,7 +1673,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                 <button
                   type="button"
                   onClick={() => setShowDroneModal(false)}
-                  style={{ background: "transparent", border: "none", color: "#94a3b8", cursor: "pointer" }}
+                  style={{ background: "transparent", border: "none", color: "#456074", cursor: "pointer" }}
                 >
                   <X size={20} />
                 </button>
@@ -1709,7 +1709,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                     style={{
                       background: selectedDroneSample === s.id ? "rgba(168, 85, 247, 0.25)" : "rgba(255,255,255,0.04)",
                       border: `1px solid ${selectedDroneSample === s.id ? "#c084fc" : "rgba(255,255,255,0.1)"}`,
-                      color: selectedDroneSample === s.id ? "#ffffff" : "#94a3b8",
+                      color: selectedDroneSample === s.id ? "#102d40" : "#456074",
                       padding: "6px 12px",
                       borderRadius: "6px",
                       fontSize: "11.5px",
@@ -1724,7 +1724,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
 
               {droneReport?.engine === "DEMONSTRATION_SAMPLE" && <p role="status">Demonstration sample. No image analyzed, telemetry observed, or crew dispatched.</p>}
               {droneLoading ? (
-                <div style={{ padding: "40px", textAlign: "center", color: "#c084fc" }}>
+                <div style={{ padding: "40px", textAlign: "center", color: "#005f5b" }}>
                   <RefreshCw size={24} className="animate-spin" style={{ margin: "0 auto 10px auto" }} />
                   <div>Running Computer Vision Inundation &amp; Structural Defect Extraction...</div>
                 </div>
@@ -1733,7 +1733,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                   {/* Left Column: Drone Camera HUD Simulation */}
                   <div
                     style={{
-                      background: "#020408",
+                      background: "var(--bg-surface-elevated)",
                       border: "1px solid rgba(59, 130, 246, 0.3)",
                       borderRadius: "8px",
                       position: "relative",
@@ -1743,7 +1743,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                     }}
                   >
                     {/* Drone Telemetry HUD */}
-                    <div style={{ display: "flex", justifyContent: "space-between", fontSize: "10px", fontFamily: "'Space Mono', monospace", color: "#8b5cf6", marginBottom: "12px" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", fontSize: "10px", fontFamily: "'Space Mono', monospace", color: "#005f5b", marginBottom: "12px" }}>
                       <span>ALT: {droneReport.drone_telemetry.altitude_agl_m}m AGL</span>
                       <span>GIMBAL: {droneReport.drone_telemetry.gimbal_pitch_deg}°</span>
                       <span>FIX: {droneReport.drone_telemetry.gps_fix}</span>
@@ -1778,16 +1778,16 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                           textAlign: "center",
                         }}
                       >
-                        <span style={{ fontSize: "10px", fontWeight: 700, color: "#f87171", display: "block" }}>
+                        <span style={{ fontSize: "10px", fontWeight: 700, color: "#ab2133", display: "block" }}>
                           [TARGET DEFECT DETECTED]
                         </span>
-                        <strong style={{ fontSize: "12px", color: "#ffffff" }}>
+                        <strong style={{ fontSize: "12px", color: "#102d40" }}>
                           {droneReport.detected_defects[0]}
                         </strong>
                       </div>
                     </div>
 
-                    <div style={{ marginTop: "12px", fontSize: "11px", color: "#94a3b8", fontStyle: "italic" }}>
+                    <div style={{ marginTop: "12px", fontSize: "11px", color: "#456074", fontStyle: "italic" }}>
                       📸 {droneReport.image_caption}
                     </div>
                   </div>
@@ -1798,7 +1798,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                       <span
                         style={{
                           background: droneReport.damage_severity === "CRITICAL" ? "rgba(239, 68, 68, 0.2)" : "rgba(245, 158, 11, 0.2)",
-                          color: droneReport.damage_severity === "CRITICAL" ? "#f87171" : "#fbbf24",
+                          color: droneReport.damage_severity === "CRITICAL" ? "#ab2133" : "#814500",
                           border: `1px solid ${droneReport.damage_severity === "CRITICAL" ? "#ef4444" : "#f59e0b"}`,
                           padding: "3px 10px",
                           borderRadius: "12px",
@@ -1808,31 +1808,31 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                       >
                         DAMAGE SEVERITY: {droneReport.damage_severity}
                       </span>
-                      <span style={{ fontSize: "10.5px", color: "#94a3b8" }}>
-                        REPORT SOURCE: <strong style={{ color: "#c084fc" }}>{droneReport.engine}</strong>
+                      <span style={{ fontSize: "10.5px", color: "#456074" }}>
+                        REPORT SOURCE: <strong style={{ color: "#005f5b" }}>{droneReport.engine}</strong>
                       </span>
                     </div>
 
                     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "8px", fontSize: "11px" }}>
                       <div style={{ background: "rgba(255,255,255,0.03)", padding: "8px", borderRadius: "4px" }}>
-                        <span style={{ color: "#94a3b8", display: "block", fontSize: "10px" }}>INTEGRITY</span>
-                        <strong style={{ color: "#ffffff", fontSize: "13px" }}>{droneReport.structural_integrity_pct == null ? "Not measured" : `${droneReport.structural_integrity_pct}% (sample)`}</strong>
+                        <span style={{ color: "#456074", display: "block", fontSize: "10px" }}>INTEGRITY</span>
+                        <strong style={{ color: "#102d40", fontSize: "13px" }}>{droneReport.structural_integrity_pct == null ? "Not measured" : `${droneReport.structural_integrity_pct}% (sample)`}</strong>
                       </div>
                       <div style={{ background: "rgba(255,255,255,0.03)", padding: "8px", borderRadius: "4px" }}>
-                        <span style={{ color: "#94a3b8", display: "block", fontSize: "10px" }}>FAIL PROB</span>
-                        <strong style={{ color: "#ef4444", fontSize: "13px" }}>{droneReport.critical_failure_probability == null ? "Not calibrated" : `${Math.round(droneReport.critical_failure_probability * 100)}% (sample)`}</strong>
+                        <span style={{ color: "#456074", display: "block", fontSize: "10px" }}>FAIL PROB</span>
+                        <strong style={{ color: "#ad1b32", fontSize: "13px" }}>{droneReport.critical_failure_probability == null ? "Not calibrated" : `${Math.round(droneReport.critical_failure_probability * 100)}% (sample)`}</strong>
                       </div>
                       <div style={{ background: "rgba(255,255,255,0.03)", padding: "8px", borderRadius: "4px" }}>
-                        <span style={{ color: "#94a3b8", display: "block", fontSize: "10px" }}>EST. REPAIR</span>
-                        <strong style={{ color: "#8b5cf6", fontSize: "13px" }}>{droneReport.estimated_repair_hours == null ? "Not estimated" : `${droneReport.estimated_repair_hours} hrs (sample)`}</strong>
+                        <span style={{ color: "#456074", display: "block", fontSize: "10px" }}>EST. REPAIR</span>
+                        <strong style={{ color: "#005f5b", fontSize: "13px" }}>{droneReport.estimated_repair_hours == null ? "Not estimated" : `${droneReport.estimated_repair_hours} hrs (sample)`}</strong>
                       </div>
                     </div>
 
                     <div style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "6px", padding: "10px" }}>
-                      <div style={{ fontSize: "11px", fontWeight: 700, color: "#cbd5e1", marginBottom: "6px" }}>
+                      <div style={{ fontSize: "11px", fontWeight: 700, color: "#29495e", marginBottom: "6px" }}>
                         DETECTED STRUCTURAL DEFECTS:
                       </div>
-                      <ul style={{ margin: 0, paddingLeft: "16px", fontSize: "11px", color: "#94a3b8", lineHeight: "1.5" }}>
+                      <ul style={{ margin: 0, paddingLeft: "16px", fontSize: "11px", color: "#456074", lineHeight: "1.5" }}>
                         {droneReport.detected_defects.map((d, idx) => (
                           <li key={idx} style={{ marginBottom: "3px" }}>{d}</li>
                         ))}
@@ -1840,11 +1840,11 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                     </div>
 
                     <div style={{ background: "rgba(37, 99, 235, 0.12)", border: "1px solid rgba(59, 130, 246, 0.3)", borderRadius: "6px", padding: "10px", fontSize: "11px" }}>
-                      <div style={{ color: "#a78bfa", fontWeight: 700, marginBottom: "4px" }}>
+                      <div style={{ color: "#005f5b", fontWeight: 700, marginBottom: "4px" }}>
                         EMERGENCY CREW DISPATCH:
                       </div>
-                      <div style={{ color: "#ffffff" }}>{droneReport.emergency_dispatch_crew}</div>
-                      <div style={{ color: "#94a3b8", marginTop: "4px", fontSize: "10.5px" }}>
+                      <div style={{ color: "#102d40" }}>{droneReport.emergency_dispatch_crew}</div>
+                      <div style={{ color: "#456074", marginTop: "4px", fontSize: "10.5px" }}>
                         Directive: {droneReport.mitigation_recommendation}
                       </div>
                     </div>
@@ -1858,7 +1858,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                         }}
                         style={{
                           flex: 1,
-                          background: "#6d28d9",
+                          background: "#006e67",
                           color: "#ffffff",
                           border: "none",
                           padding: "8px 14px",
@@ -1875,7 +1875,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                         onClick={() => setShowDroneModal(false)}
                         style={{
                           background: "rgba(255,255,255,0.08)",
-                          color: "#e2e8f0",
+                          color: "#19374a",
                           border: "none",
                           padding: "8px 14px",
                           borderRadius: "6px",
@@ -1902,7 +1902,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
               position: "fixed",
               inset: 0,
               zIndex: 1000,
-              background: "rgba(3, 7, 18, 0.88)",
+              background: "var(--bg-surface-elevated)",
               backdropFilter: "blur(6px)",
               display: "flex",
               alignItems: "center",
@@ -1941,7 +1941,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                     type="button"
                     onClick={() => window.print()}
                     style={{
-                      background: "#6d28d9",
+                      background: "#006e67",
                       color: "#ffffff",
                       border: "none",
                       padding: "6px 12px",
@@ -1975,23 +1975,23 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                 </h3>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "8px", fontSize: "11.5px" }}>
                   <div style={{ background: "#f1f5f9", padding: "8px", borderRadius: "4px" }}>
-                    <span style={{ color: "#64748b", display: "block", fontSize: "10px" }}>MAX WINDS</span>
+                    <span style={{ color: "#415e70", display: "block", fontSize: "10px" }}>MAX WINDS</span>
                     <strong>{activePreset.max_wind_kmh} km/h</strong>
                   </div>
                   <div style={{ background: "#f1f5f9", padding: "8px", borderRadius: "4px" }}>
-                    <span style={{ color: "#64748b", display: "block", fontSize: "10px" }}>PEAK SURGE</span>
+                    <span style={{ color: "#415e70", display: "block", fontSize: "10px" }}>PEAK SURGE</span>
                     <strong>+{data?.surge_and_runoff.peak_surge_height_m} m</strong>
                   </div>
                   <div style={{ background: "#f1f5f9", padding: "8px", borderRadius: "4px" }}>
-                    <span style={{ color: "#64748b", display: "block", fontSize: "10px" }}>INUNDATION REACH</span>
+                    <span style={{ color: "#415e70", display: "block", fontSize: "10px" }}>INUNDATION REACH</span>
                     <strong>{data?.surge_and_runoff.inundation_reach_km} km</strong>
                   </div>
                   <div style={{ background: "#f1f5f9", padding: "8px", borderRadius: "4px" }}>
-                    <span style={{ color: "#64748b", display: "block", fontSize: "10px" }}>24H RAINFALL</span>
+                    <span style={{ color: "#415e70", display: "block", fontSize: "10px" }}>24H RAINFALL</span>
                     <strong>{data?.surge_and_runoff.projected_24h_rainfall_mm} mm</strong>
                   </div>
                   <div style={{ background: "#f1f5f9", padding: "8px", borderRadius: "4px" }}>
-                    <span style={{ color: "#64748b", display: "block", fontSize: "10px" }}>DRAINAGE OVERTOPPING</span>
+                    <span style={{ color: "#415e70", display: "block", fontSize: "10px" }}>DRAINAGE OVERTOPPING</span>
                     <strong style={{ color: "#dc2626" }}>Unverified</strong>
                   </div>
                 </div>
@@ -2016,7 +2016,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                     {data?.critical_infrastructure.map((item: any, idx: number) => (
                       <tr key={idx} style={{ borderBottom: "1px solid #e2e8f0" }}>
                         <td style={{ padding: "6px 8px", fontWeight: 700 }}>{item.name}</td>
-                        <td style={{ padding: "6px 8px", color: "#64748b" }}>{item.category}</td>
+                        <td style={{ padding: "6px 8px", color: "#415e70" }}>{item.category}</td>
                         <td style={{ padding: "6px 8px" }}>
                           <span style={{ color: item.overall_vulnerability === "CRITICAL" ? "#dc2626" : "#d97706", fontWeight: 700 }}>
                             {item.overall_vulnerability}
@@ -2043,8 +2043,8 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                   type="button"
                   onClick={() => setShowIAPModal(false)}
                   style={{
-                    background: "#0f172a",
-                    color: "#ffffff",
+                    background: "var(--bg-surface-elevated)",
+                    color: "#102d40",
                     border: "none",
                     padding: "8px 16px",
                     borderRadius: "4px",
@@ -2069,7 +2069,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
               position: "fixed",
               inset: 0,
               zIndex: 1000,
-              background: "rgba(3, 7, 18, 0.88)",
+              background: "var(--bg-surface-elevated)",
               backdropFilter: "blur(6px)",
               display: "flex",
               alignItems: "center",
@@ -2079,7 +2079,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
           >
             <div
               style={{
-                background: "#0a0f1d",
+                background: "var(--bg-surface-elevated)",
                 border: "1px solid rgba(245, 158, 11, 0.4)",
                 borderRadius: "12px",
                 width: "100%",
@@ -2094,10 +2094,10 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                 <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                   <Radio size={20} color="#fbbf24" />
                   <div>
-                    <h2 style={{ fontSize: "16px", fontWeight: 700, color: "#ffffff", margin: 0 }}>
+                    <h2 style={{ fontSize: "16px", fontWeight: 700, color: "#102d40", margin: 0 }}>
                       OASIS COMMON ALERTING PROTOCOL (CAP v1.2) XML
                     </h2>
-                    <span style={{ fontSize: "11px", color: "#94a3b8" }}>
+                    <span style={{ fontSize: "11px", color: "#456074" }}>
                       Interoperable disaster alert schema compliant with ITU-T X.1303 &amp; NDMA SACHET
                     </span>
                   </div>
@@ -2105,14 +2105,14 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                 <button
                   type="button"
                   onClick={() => setShowCAPModal(false)}
-                  style={{ background: "transparent", border: "none", color: "#94a3b8", cursor: "pointer" }}
+                  style={{ background: "transparent", border: "none", color: "#456074", cursor: "pointer" }}
                 >
                   <X size={20} />
                 </button>
               </div>
 
               {loadingCap ? (
-                <div style={{ padding: "40px", textAlign: "center", color: "#fbbf24" }}>
+                <div style={{ padding: "40px", textAlign: "center", color: "#814500" }}>
                   <RefreshCw size={24} className="animate-spin" style={{ margin: "0 auto 10px auto" }} />
                   <div>Generating SACHET-compliant XML Alert...</div>
                 </div>
@@ -2120,13 +2120,13 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                 <>
                   <pre
                     style={{
-                      background: "#03060f",
+                      background: "var(--bg-surface-elevated)",
                       border: "1px solid rgba(255,255,255,0.1)",
                       borderRadius: "6px",
                       padding: "16px",
                       fontSize: "11px",
                       fontFamily: "'Space Mono', monospace",
-                      color: "#8b5cf6",
+                      color: "#005f5b",
                       overflowX: "auto",
                       maxHeight: "420px",
                       whiteSpace: "pre-wrap",
@@ -2146,7 +2146,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                       style={{
                         background: "rgba(245, 158, 11, 0.2)",
                         border: "1px solid #fbbf24",
-                        color: "#fbbf24",
+                        color: "#814500",
                         padding: "8px 14px",
                         borderRadius: "6px",
                         fontSize: "12px",
@@ -2164,7 +2164,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                       href={`data:text/xml;charset=utf-8,${encodeURIComponent(capXml)}`}
                       download={`cyclonex-alert-${activePreset.id}.cap.xml`}
                       style={{
-                        background: "#6d28d9",
+                        background: "#006e67",
                         color: "#ffffff",
                         padding: "8px 14px",
                         borderRadius: "6px",

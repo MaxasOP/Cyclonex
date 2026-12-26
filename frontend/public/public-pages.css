@@ -1,9 +1,9 @@
-:root{color-scheme:dark;--bg:#07131e;--line:#273946;--mint:#61ebd0;--muted:#afc0cf}
+:root{color-scheme:light;--bg:#f5f9fb;--line:#cbdde2;--mint:#006e67;--muted:#415d6e}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#f6f9fc;font:16px/1.55 "Segoe UI",Arial,sans-serif}
+body{margin:0;background:var(--bg);color:#102d40;font:16px/1.55 "Segoe UI",Arial,sans-serif}
 a{color:var(--mint);text-underline-offset:4px}
 a:hover,button:hover{filter:brightness(1.18);text-decoration:underline}
-:focus-visible{outline:3px solid #ffcd72;outline-offset:5px}
+:focus-visible{outline:3px solid #006e67;outline-offset:5px}
 header,main{width:min(88%,1280px);margin:auto}
 header,nav,.brand,.actions,figcaption,.arrows,footer{display:flex;align-items:center}
 header,footer,figcaption{justify-content:space-between}
@@ -22,11 +22,11 @@ h1{font-size:clamp(46px,5.9vw,88px);margin:26px 0}
 p{color:var(--muted);max-width:60ch}
 .copy p{font-size:clamp(17px,1.4vw,21px);max-width:44ch;line-height:1.65}
 .actions{margin-top:36px;flex-wrap:wrap;gap:26px}
-.actions .primary{color:#042224;background:var(--mint);padding:15px 21px;border:0}
+.actions .primary{color:white;background:var(--mint);padding:15px 21px;border:0}
 .primary span{color:inherit;font-size:19px}
-figure{position:relative;margin:0;overflow:hidden;aspect-ratio:1.08;border-radius:22px;background:#102533}
+figure{position:relative;margin:0;overflow:hidden;aspect-ratio:1.08;border-radius:22px;color:#fff;background:#102533}
 figure img{width:100%;height:100%;object-fit:cover;filter:saturate(.65)}
-figure:after{position:absolute;inset:0;content:"";background:linear-gradient(transparent 52%,#04142240 65%,#041422f5);box-shadow:inset 0 0 0 1px #ffffff26;border-radius:inherit;pointer-events:none}
+figure:after{position:absolute;inset:0;content:"";background:linear-gradient(transparent 37%,#041422ca 76%,#041422f5);box-shadow:inset 0 0 0 1px #ffffff26;border-radius:inherit;pointer-events:none}
 .target{position:absolute;left:51%;top:53%;transform:translate(-50%,-50%);width:30%;aspect-ratio:1;border:1px dashed #15475a66;border-radius:50%;display:grid;place-items:center}
 .target i{width:26%;aspect-ratio:1;border:1px solid #065562;border-radius:50%;background:radial-gradient(circle,#005e69 13%,transparent 15%)}
 figcaption{position:absolute;inset:auto 5% 5%;z-index:1;align-items:end}
@@ -41,13 +41,13 @@ button:hover{background:#235261;text-decoration:none}
 .stats div{display:grid;align-content:center;gap:3px}
 .stats div+div{border-left:1px solid var(--line);padding-left:18%}
 .stats a{font-size:14px;color:inherit}
-b{font-size:36px;line-height:1.2;color:white;letter-spacing:-1px}
+b{font-size:36px;line-height:1.2;color:#102d40;letter-spacing:-1px}
 .paths{padding:70px 0}
 h2{font-size:34px;margin-bottom:28px}
 .paths>div{grid-template-columns:repeat(3,1fr);gap:18px}
-.paths a{padding:28px;border:1px solid var(--line);border-radius:14px;background:#0c1c2a}
+.paths a{padding:28px;border:1px solid var(--line);border-radius:14px;background:white}
 .paths a:hover{border-color:var(--mint);text-decoration:none}
-h3{color:white;font-size:24px;margin-top:24px}
+h3{color:#102d40;font-size:24px;margin-top:24px}
 .paths p{margin-bottom:0}
 footer{padding:28px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted);flex-wrap:wrap;gap:12px}
 body:not(.home) main{max-width:800px;padding:42px 0 80px}
@@ -78,3 +78,5 @@ figure{aspect-ratio:1.06}
 .stats div:nth-child(3){padding-left:0}
 .paths{padding:44px 0}
 }
+
+figure small{color:#87ffea}figure time{color:#fff}.paths a{box-shadow:0 5px 18px #153c5108}.primary:hover{filter:brightness(.9)}

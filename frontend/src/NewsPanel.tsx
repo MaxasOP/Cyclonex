@@ -179,7 +179,7 @@ export default function NewsPanel({
         {/* Tab Selection */}
         <div className="flex bg-slate-800/50 p-1 rounded-lg border border-slate-700">
           <button
-            onClick={() => setActiveTab("articles")}
+            aria-pressed={activeTab === "articles"} onClick={() => setActiveTab("articles")}
             className={`flex-1 py-1.5 px-3 rounded-md text-xs font-semibold transition ${
               activeTab === "articles"
                 ? "bg-cyan-500 text-slate-950 shadow"
@@ -189,7 +189,7 @@ export default function NewsPanel({
             📰 Live Cyclone News ({articles.length})
           </button>
           <button
-            onClick={() => setActiveTab("admin")}
+            aria-pressed={activeTab === "admin"} onClick={() => setActiveTab("admin")}
             className={`flex-1 py-1.5 px-3 rounded-md text-xs font-semibold transition ${
               activeTab === "admin"
                 ? "bg-cyan-500 text-slate-950 shadow"
