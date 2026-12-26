@@ -69,6 +69,8 @@ Configure `GEMINI_API_KEY` on the backend for actual image reviews and text reco
 
 Both deployments are linked to the repository. Render builds `pip install -r requirements.txt` and runs `uvicorn main:app --host 0.0.0.0 --port $PORT`. Vercel builds the `frontend` directory. `frontend/vercel.json` supplies the API rewrite.
 
-SQLite stores local scenarios and news. On Render free instances that filesystem is ephemeral across restarts/redeploys; permanent multi-instance storage requires a separately configured persistent database. No paid resources are provisioned by this repository.
+Without Supabase configuration, SQLite stores local scenarios and news. Production uses Supabase Postgres for these records. Map caches remain local. Set SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY and CYCLONEX_STORAGE_TOKEN together on the backend only. Apply database/001_storage.sql to a new database and insert the SHA-256 hex digest of the random server token into cyclonex_private.credentials. Import the desired news sources before enabling the worker. Automatic refresh runs at startup and every 30 minutes while the backend is awake.
+
+Archived land-use ways in config/zones-*.json.gz are partial extracts from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL, queried via Overpass. Each file includes its source timestamp.
 
 The older presentation/design documents describe proposed capabilities. This README and runtime provenance describe the implementation; those documents are not evidence of deployed feature completeness.

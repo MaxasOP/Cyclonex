@@ -12,6 +12,7 @@ import os
 import re
 from typing import Any
 
+from osm_map import mapped_ways
 import requests
 
 OVERPASS_URL = "https://overpass-api.de/api/interpreter"
@@ -132,8 +133,12 @@ def fetch_buildings(south: float, west: float, north: float, east: float) -> dic
             if not isinstance(raw, dict) or not isinstance(raw.get("elements"), list) or raw.get("remark"):
                 raise ValueError("Incomplete Overpass response")
         except (requests.RequestException, ValueError):
-            raw = {}
-            error, status = "Building provider unavailable; no footprints were invented.", "UNAVAILABLE"
+            raw = mapped_ways(q_s, q_w, q_n, q_e, {"building"})
+            if raw is not None:
+                source = "OSM_MAP_API_WAYS"
+            else:
+                raw = {}
+                error, status = "Building provider unavailable; no footprints were invented.", "UNAVAILABLE"
         for item in raw.get("elements", []):
             if not isinstance(item, dict):
                 continue

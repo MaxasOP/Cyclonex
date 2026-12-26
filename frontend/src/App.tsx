@@ -405,6 +405,7 @@ export default function App() {
   const aiRequest = useRef(0);
   const [scenario, setScenario] = useState<ScenarioResult | null>(null);
   const [buildings, setBuildings] = useState<BuildingFeature[]>([]);
+  const [zoneStatus, setZoneStatus] = useState("");
   const [zones, setZones] = useState<ZoneFeature[]>([]);
   const [sheltersPlan, setSheltersPlan] = useState<EvacuationPlan | null>(null);
   const [showZones, setShowZones] = useState(false);
@@ -627,7 +628,7 @@ export default function App() {
     setScenario(null);
     setMlResult(null);
     setBuildings([]);
-    setZones([]);
+    setZones([]); setZoneStatus("");
     setSheltersPlan(null);
     setSelectedCell(null);
     const inputs = { name: scenarioName, lat: latStr, lon: lonStr, wind: windStr, pressure: pressureStr, heading: headingStr, speed: speedStr };
@@ -660,13 +661,13 @@ export default function App() {
       if (requestId !== pipelineRequest.current) return;
       setScenario(scn);
       setBuildings([]);
-      setZones([]);
+      setZones([]); setZoneStatus("");
       setSheltersPlan(null);
 
       void Promise.all([
 
         fetchBuildings(scn.id).then(value => { if (requestId === pipelineRequest.current) setBuildings(value); }),
-        fetchZones(scn.id).then(value => { if (requestId === pipelineRequest.current) setZones(value); }),
+        fetchZones(scn.id).then(value => { if (requestId === pipelineRequest.current) { setZones(value.features); setZoneStatus(value.status); } }),
         fetchSheltersAndEvacuation(scn.id).then(value => { if (requestId === pipelineRequest.current) setSheltersPlan(value); }),
       ]).catch((err) => console.error("Error fetching grid or contextual layers:", err));
     } catch (reason) {
@@ -714,7 +715,7 @@ export default function App() {
     setDraft(p);
     setSelectedSource(p.source);
     setBuildings([]);
-    setZones([]);
+    setZones([]); setZoneStatus("");
     setSheltersPlan(null);
     await runFullPipeline(p.lat, p.lon, p.wind, p.pressure, p.name, p.heading, p.speed, p.radius);
   }
@@ -723,7 +724,7 @@ export default function App() {
     setScenario(null);
     setMlResult(null);
     setBuildings([]);
-    setZones([]);
+    setZones([]); setZoneStatus("");
     setSheltersPlan(null);
     setSelectedPreset("custom");
     ++pipelineRequest.current;
@@ -1295,7 +1296,7 @@ export default function App() {
                               checked={showZones}
                               onChange={(e) => setShowZones(e.target.checked)}
                             />
-                            <span>Land-use zones</span>
+                            <span>Land-use zones {zoneStatus && `· ${zones.length} · ${zoneStatus.toLowerCase()}`}</span>
                           </label>
                           <label className="tactical-layer-item">
                             <input

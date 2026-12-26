@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import os
 import sqlite3
+import cloud_store
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
@@ -76,6 +77,8 @@ def init_db() -> None:
 
 
 def save_scenario(record: dict[str, Any]) -> None:
+    if cloud_store.enabled:
+        return cloud_store.save(record)
     scenario_id = record["id"]
     created_at = record.get("created_at", datetime.now(timezone.utc).isoformat())
     inp = record.get("input", {})
@@ -117,6 +120,8 @@ def save_scenario(record: dict[str, Any]) -> None:
 
 
 def get_scenario(scenario_id: str) -> dict[str, Any] | None:
+    if cloud_store.enabled:
+        return cloud_store.read(scenario_id)
     with get_connection() as conn:
         cursor = conn.execute(
             """
@@ -144,6 +149,9 @@ def get_scenario(scenario_id: str) -> dict[str, Any] | None:
 
 
 def get_scenario_risk_grid(scenario_id: str) -> dict[str, Any] | None:
+    if cloud_store.enabled:
+        record = cloud_store.read(scenario_id)
+        return record["risk_grid"] if record else None
     with get_connection() as conn:
         cursor = conn.execute(
             "SELECT risk_grid_json FROM scenarios WHERE id = ?;", (scenario_id,)

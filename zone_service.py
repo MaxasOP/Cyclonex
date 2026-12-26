@@ -6,6 +6,10 @@ and classifies each zone by structural vulnerability to cyclone hazards.
 
 from __future__ import annotations
 
+import gzip
+import json
+from pathlib import Path
+from shapely.geometry import box
 import math
 import time
 from copy import deepcopy
@@ -13,6 +17,7 @@ from shapely.geometry import LineString, Polygon, mapping
 from shapely.ops import polygonize, unary_union
 from typing import Any
 
+from osm_map import mapped_ways
 import requests
 
 OVERPASS_URL = "https://overpass-api.de/api/interpreter"
@@ -136,6 +141,16 @@ def _ring_area_approx(ring: list[list[float]]) -> float:
     return abs(area) / 2.0
 
 
+def _snapshot(south, west, north, east):
+    """Bounded OSM way extracts for the seven demonstration locations."""
+    for path in (Path(__file__).parent / "config").glob("zones-*.json.gz"):
+        lat, lon = map(float, path.name.removesuffix(".json.gz").split("-")[1:])
+        if south <= lat <= north and west <= lon <= east:
+            with gzip.open(path, "rt", encoding="utf-8") as source:
+                return json.load(source)
+    return None
+
+
 def fetch_zones(south: float, west: float, north: float, east: float) -> dict[str, Any]:
     """Fetch land-use zones from Overpass within a bounding box.
 
@@ -158,9 +173,12 @@ def fetch_zones(south: float, west: float, north: float, east: float) -> dict[st
         cached = None
     if cached and time.time() - cached["metadata"]["fetched_at"] <= 900:
         result = deepcopy(cached)
-        result["metadata"]["status"] = "CACHED" if result["features"] else "NO_DATA"
+        if result["metadata"]["status"] != "SNAPSHOT":
+            result["metadata"]["status"] = "CACHED" if result["features"] else "NO_DATA"
         return result
 
+    snapshot = False
+    source = "OpenStreetMap via Overpass API"
     bbox = f"{south},{west},{north},{east}"
     query = (f'[out:json][timeout:5];(way[landuse]({bbox});relation[landuse]({bbox});'
              f'way["natural"~"water|wetland|wood|scrub|heath"]({bbox});'
@@ -172,13 +190,23 @@ def fetch_zones(south: float, west: float, north: float, east: float) -> dict[st
         if not isinstance(raw, dict) or not isinstance(raw.get("elements"), list) or raw.get("remark"):
             raise ValueError("Incomplete Overpass response")
     except (requests.RequestException, ValueError):
-        if cached:
-            result = deepcopy(cached)
-            result["metadata"].update(status="STALE_CACHE", notice="Overpass is unavailable. Showing the last successful query.")
-            return result
-        return {"type": "FeatureCollection", "features": [], "metadata": {
-            "source": "OpenStreetMap via Overpass API", "status": "UNAVAILABLE", "notice": "Zone provider unavailable."}}
+        raw = _snapshot(south, west, north, east)
+        if raw:
+            snapshot = True
+            source = "OpenStreetMap contributors (ODbL), partial archived ways"
+        else:
+            raw = mapped_ways(south, west, north, east, {"landuse", "amenity", "natural"})
+            source = "OpenStreetMap map API (closed ways only)"
+        if raw is None:
+            if cached:
+                result = deepcopy(cached)
+                result["metadata"].update(status="STALE_CACHE", notice="Overpass is unavailable. Showing the last successful query.")
+                return result
+            return {"type": "FeatureCollection", "features": [], "metadata": {
+                "source": "OpenStreetMap via Overpass API", "status": "UNAVAILABLE", "notice": "Zone provider unavailable."}}
 
+
+    extent = box(west, south, east, north)
     features = []
     for item in raw["elements"]:
         try:
@@ -188,6 +216,8 @@ def fetch_zones(south: float, west: float, north: float, east: float) -> dict[st
         tags = item.get("tags", {})
         zone_type, label, vulnerability, colour = _classify_zone(tags)
         for index, poly in enumerate(polygons):
+            if not poly.intersects(extent):
+                continue
             center = poly.representative_point()
             area = _ring_area_approx(poly.exterior.coords) - sum(_ring_area_approx(r.coords) for r in poly.interiors)
             zone_id = f"zone-{item.get('type', 'way')}-{item['id']}"
@@ -200,8 +230,9 @@ def fetch_zones(south: float, west: float, north: float, east: float) -> dict[st
                 },
             })
     result = {"type": "FeatureCollection", "features": features, "metadata": {
-        "source": "OpenStreetMap via Overpass API", "geometry_version": 2, "fetched_at": time.time(),
-        "status": "LIVE" if features else "NO_DATA",
+        "source": source, "geometry_version": 2, "fetched_at": time.time(),
+        "status": "SNAPSHOT" if snapshot else "LIVE" if features else "NO_DATA",
+        "osm_timestamp": raw.get("osm3s", {}).get("timestamp_osm_base"),
         "note": "Up to 200 mapped elements. Vulnerability scores are assumptions based on land-use type.",
     }}
     _MEMORY_ZONE_CACHE[bbox_key] = deepcopy(result)

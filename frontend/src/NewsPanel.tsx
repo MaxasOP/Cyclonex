@@ -167,11 +167,11 @@ export default function NewsPanel({
             <div className="flex items-center gap-2">
               <span className="inline-block w-2 h-2 rounded-full bg-emerald-400" />
               <span className="font-semibold text-emerald-400">Weather source:</span>
-              <span className="text-slate-300"><a href="https://open-meteo.com/">Open-Meteo</a> model · {new Date(realtimeWeather.timestamp).toLocaleString()}</span>
+              <span className="text-slate-300">{realtimeWeather.source === "MET_NORWAY" ? <a href="https://www.met.no/en">MET Norway forecast</a> : <a href="https://open-meteo.com/">Open-Meteo model</a>} · {new Date(realtimeWeather.timestamp).toLocaleString()}</span>
             </div>
             <div className="flex gap-3 text-cyan-300 font-mono">
               <span>Wind: {realtimeWeather.wind_speed_kph == null ? "Unavailable" : realtimeWeather.wind_speed_kph + " km/h"}</span>
-              <span>Pressure: {realtimeWeather.surface_pressure_hpa == null ? "Unavailable" : realtimeWeather.surface_pressure_hpa + " hPa"}</span>
+              <span>{realtimeWeather.sea_level_pressure_hpa != null ? "Sea level: "+realtimeWeather.sea_level_pressure_hpa+" hPa" : "Surface: "+(realtimeWeather.surface_pressure_hpa == null ? "Unavailable" : realtimeWeather.surface_pressure_hpa + " hPa")}</span>
             </div>
           </div>
         ) : <p role="status">Current weather unavailable.</p>}

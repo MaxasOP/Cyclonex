@@ -1,5 +1,11 @@
 from datetime import datetime, timezone
 import math
+import cloud_store
+import logging
+import time
+from threading import Event, Thread
+from contextlib import asynccontextmanager
+from fastapi.responses import JSONResponse
 from threading import Lock
 from typing import Literal, Optional
 
@@ -45,7 +51,43 @@ from news_service import (
 )
 from ai_cyclone_service import ai_service, CycloneAnalysisRequest
 
+_news_lock = Lock()
+_last_refresh = None
+_refresh_time = 0.0
+
+
+def refresh_news():
+    global _last_refresh, _refresh_time
+    with _news_lock:
+        if _last_refresh and time.monotonic() - _refresh_time < 60:
+            return _last_refresh
+        _last_refresh = scrape_all_active_sources()
+        _refresh_time = time.monotonic()
+        return _last_refresh
+
+
+def _refresh_loop(stop):
+    while not stop.is_set():
+        try:
+            refresh_news()
+        except Exception:
+            logging.exception("News refresh failed")
+        stop.wait(1800)
+
+
+@asynccontextmanager
+async def lifespan(app):
+    stop = Event()
+    if cloud_store.enabled:
+        Thread(target=_refresh_loop, args=(stop,), daemon=True).start()
+    try:
+        yield
+    finally:
+        stop.set()
+
+
 app = FastAPI(
+    lifespan=lifespan,
     title="CYCLONEX Ocean Data Service",
     description="Fetches subsurface ocean TB/VF data and provides satellite-based cyclone ML endpoints.",
     version="0.3.0",
@@ -140,6 +182,12 @@ def ocean_node(
     return {**get_ocean_node(lat, lon, basin), "basin": basin}
 
 
+@app.exception_handler(cloud_store.StorageUnavailable)
+async def storage_error(request, exc):
+    logging.error("Storage error: %s", exc)
+    return JSONResponse(status_code=503, content={"detail":"Storage temporarily unavailable. Please retry."})
+
+
 @app.api_route("/health", methods=["GET", "HEAD"])
 def health():
 
@@ -151,7 +199,7 @@ def health():
         "integrations": {
             "google_maps": "browser_build_configuration",
             "cyclone_forecast": "local_best_track_baseline",
-            "database": "sqlite",
+            "database": "supabase_postgres" if cloud_store.enabled else "sqlite",
             "earth_engine": "catalogue_references_only",
             "gemini": "configured" if __import__("os").getenv("GEMINI_API_KEY") else "rules_fallback",
         },
@@ -736,6 +784,9 @@ def developer_health():
             "damage_formula": "CYCLONEX_DAMAGE_V2_ADDITIVE",
             "land_classifier": "piecewise_coastline_geometry",
         },
+        "database": {"engine": "supabase_postgres" if cloud_store.enabled else "sqlite",
+                     "source_count": len(get_news_sources()), "article_probe": bool(get_news_articles(limit=1))},
+        "last_news_refresh": _last_refresh,
         "system_status": "OPERATIONAL",
     }
 
@@ -831,7 +882,7 @@ def api_delete_news_source(source_id: str):
 @app.post("/api/v2/news/scrape")
 def api_trigger_news_scrape():
     """Trigger live news scraping across all active news sources."""
-    return scrape_all_active_sources()
+    return refresh_news()
 
 
 @app.get("/api/v2/news/articles")
@@ -844,12 +895,52 @@ def api_get_news_articles(
     return get_news_articles(query=query, cyclone_tag=cyclone_tag, limit=limit)
 
 
+def _met_forecast(lat, lon):
+    """MET Norway hourly fallback. Pressure is referenced to sea level."""
+    try:
+        r = requests.get("https://api.met.no/weatherapi/locationforecast/2.0/compact",
+                         params={"lat":round(lat,4),"lon":round(lon,4)},
+                         headers={"User-Agent":"Cyclonex/1.0 (+https://github.com/MaxasOP/Cyclonex)"}, timeout=(3,6))
+        r.raise_for_status()
+        now = datetime.now(timezone.utc)
+        points = [(datetime.fromisoformat(item["time"].replace("Z","+00:00")), item)
+                  for item in r.json()["properties"]["timeseries"]]
+        stamp, item = min(points, key=lambda p: abs((now-p[0]).total_seconds()))
+        if abs((stamp-now).total_seconds()) > 3600:
+            raise ValueError("No current forecast")
+        d = item["data"]["instant"]["details"]
+        fields = ("wind_speed","wind_from_direction","air_pressure_at_sea_level","air_temperature","relative_humidity")
+        if not all(type(d[k]) in (int,float) and math.isfinite(d[k]) for k in fields):
+            raise ValueError("Incomplete forecast")
+        return {"source":"MET_NORWAY","status":"HOURLY_FORECAST","data_kind":"MODELLED_WEATHER",
+                "lat":lat,"lon":lon,"timestamp":stamp.isoformat(),"wind_speed_kph":round(d["wind_speed"]*3.6,1),
+                "wind_direction_deg":d["wind_from_direction"],"sea_level_pressure_hpa":d["air_pressure_at_sea_level"],
+                "surface_pressure_hpa":None,"temperature_c":d["air_temperature"],"humidity_pct":d["relative_humidity"]}
+    except (requests.RequestException, ValueError, KeyError, TypeError, AttributeError, OverflowError) as exc:
+        raise HTTPException(status_code=503, detail="Current weather unavailable or incomplete.") from exc
+
+
 @app.get("/api/v2/realtime-weather")
 def api_get_realtime_weather(
     lat: float = Query(21.62, ge=-90, le=90),
     lon: float = Query(87.51, ge=-180, le=180),
 ):
     """Read current modelled weather for the requested location."""
+    key = (lat,lon)
+    cached = _weather_cache.get(key)
+    if cached and time.monotonic() - cached[0] < 600:
+        return cached[1]
+    data = _read_weather(lat, lon)
+    if len(_weather_cache) >= 256:
+        _weather_cache.pop(next(iter(_weather_cache)), None)
+    _weather_cache[key] = (time.monotonic(), data)
+    return data
+
+
+_weather_cache = {}
+
+
+def _read_weather(lat, lon):
     variables = {"wind_speed_kph": "wind_speed_10m", "wind_gusts_kph": "wind_gusts_10m",
                  "wind_direction_deg": "wind_direction_10m", "surface_pressure_hpa": "surface_pressure",
                  "precipitation_mm": "precipitation", "temperature_c": "temperature_2m",
@@ -868,7 +959,7 @@ def api_get_realtime_weather(
         if not all(type(v) in (float, int) and math.isfinite(v) for v in readings.values()):
             raise ValueError("Incomplete current weather")
     except (requests.RequestException, ValueError, KeyError, TypeError, OverflowError) as exc:
-        raise HTTPException(status_code=503, detail="Current weather unavailable or incomplete.") from exc
+        return _met_forecast(lat, lon)
     return {"source": "OPEN_METEO_LIVE", "lat": lat, "lon": lon, "timestamp": timestamp.isoformat(),
             "status": "LIVE_FEED_SYNCED", "data_kind": "MODELLED_CURRENT_WEATHER", **readings}
 

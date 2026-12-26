@@ -26,7 +26,6 @@ class Settings:
     cyclone_forecast_base_url: str | None = os.getenv(
         "CYCLONE_FORECAST_BASE_URL"
     ) or None
-    database_url: str | None = os.getenv("DATABASE_URL") or None
     cors_allowed_origins: tuple[str, ...] = tuple(
         origin.strip()
         for origin in os.getenv("CORS_ALLOWED_ORIGINS", "*").split(",")

@@ -125,14 +125,14 @@ class FunctionalityTests(unittest.TestCase):
 
     def test_building_provider_failure_does_not_fabricate_geometry(self):
         building_service._MEMORY_BUILDING_CACHE.clear()
-        with patch("building_service.requests.post", side_effect=requests.Timeout), patch("building_service._get_bundled_buildings", return_value=[]):
+        with patch("building_service.mapped_ways", return_value=None), patch("building_service.requests.post", side_effect=requests.Timeout), patch("building_service._get_bundled_buildings", return_value=[]):
             result = building_service.fetch_buildings(10, 70, 10.01, 70.01)
         self.assertEqual(result["features"], [])
         self.assertEqual(result["metadata"]["status"], "UNAVAILABLE")
 
     def test_buildings_bundle_survives_provider_outage(self):
         building_service._MEMORY_BUILDING_CACHE.clear()
-        with patch("building_service.requests.post", side_effect=requests.Timeout):
+        with patch("building_service.mapped_ways", return_value=None), patch("building_service.requests.post", side_effect=requests.Timeout):
             result = building_service.fetch_buildings(21.5, 87.4, 21.75, 87.65)
         self.assertGreater(len(result["features"]), 0)
         self.assertEqual(result["metadata"]["status"], "CACHED")

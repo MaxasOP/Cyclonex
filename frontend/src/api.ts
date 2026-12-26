@@ -427,14 +427,14 @@ export async function fetchDatasetSummary(): Promise<DatasetSummary | null> {
   }
 }
 
-export async function fetchZones(scenarioId: string): Promise<ZoneFeature[]> {
+export async function fetchZones(scenarioId: string) {
   try {
     const response = await fetch(`${apiBaseUrl}/api/v2/scenarios/${scenarioId}/zones`);
-    if (!response.ok) return [];
+    if (!response.ok) throw new Error("Zone lookup failed");
     const result = await response.json();
-    return (result.features || []) as ZoneFeature[];
+    return {features: (result.features || []) as ZoneFeature[], status: String(result.metadata?.status ?? "UNKNOWN")};
   } catch {
-    return [];
+    return {features: [] as ZoneFeature[], status:"UNAVAILABLE"};
   }
 }
 
@@ -478,7 +478,8 @@ export type RealtimeWeather = {
   wind_speed_kph: number;
   wind_gusts_kph?: number;
   wind_direction_deg?: number;
-  surface_pressure_hpa: number;
+  surface_pressure_hpa: number | null;
+  sea_level_pressure_hpa?: number;
   precipitation_mm?: number;
   temperature_c: number;
   humidity_pct?: number;

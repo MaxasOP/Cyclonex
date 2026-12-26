@@ -19,6 +19,7 @@ import requests
 import urllib3
 
 from storage import get_connection
+import cloud_store
 
 DEFAULT_NEWS_SOURCES = [
     {"id": "src_gdacs_rss", "name": "GDACS Global Disaster Alerts", "url": "https://www.gdacs.org/xml/rss.xml", "scrape_type": "rss", "active": 1},
@@ -123,6 +124,8 @@ def init_news_tables() -> None:
 
 def get_news_sources() -> list[dict[str, Any]]:
     """Fetch all configured news sources."""
+    if cloud_store.enabled:
+        return cloud_store.request("news_sources", params={"order":"created_at.desc"})
     init_news_tables()
     with get_connection() as conn:
         cursor = conn.execute(
@@ -144,15 +147,19 @@ def add_news_source(name: str, url: str, scrape_type: str = "html") -> dict[str,
         url = "https://" + url
     _feed_target(url)
 
-    with get_connection() as conn:
-        conn.execute(
-            """
-            INSERT INTO news_sources (id, name, url, scrape_type, active, created_at)
-            VALUES (?, ?, ?, ?, 1, ?);
-            """,
-            (source_id, name.strip(), url.strip(), scrape_type.lower(), created_at),
-        )
-        conn.commit()
+    if cloud_store.enabled:
+        cloud_store.request("news_sources","POST",body=dict(id=source_id,name=name,url=url,
+                            scrape_type=scrape_type.lower(),active=1,created_at=created_at))
+    else:
+        with get_connection() as conn:
+            conn.execute(
+                """
+                INSERT INTO news_sources (id, name, url, scrape_type, active, created_at)
+                VALUES (?, ?, ?, ?, 1, ?);
+                """,
+                (source_id, name.strip(), url.strip(), scrape_type.lower(), created_at),
+            )
+            conn.commit()
 
     # Trigger immediate scrape for newly added source
     try:
@@ -172,6 +179,8 @@ def add_news_source(name: str, url: str, scrape_type: str = "html") -> dict[str,
 
 def delete_news_source(source_id: str) -> bool:
     """Delete a news source and its scraped articles."""
+    if cloud_store.enabled:
+        return bool(cloud_store.request("news_sources","DELETE",params={"id":"eq."+source_id},prefer="return=representation"))
     init_news_tables()
     with get_connection() as conn:
         cursor = conn.execute("DELETE FROM news_sources WHERE id = ?;", (source_id,))
@@ -182,6 +191,8 @@ def delete_news_source(source_id: str) -> bool:
 
 def toggle_news_source(source_id: str, active: int) -> bool:
     """Toggle news source active status."""
+    if cloud_store.enabled:
+        return bool(cloud_store.request("news_sources","PATCH",params={"id":"eq."+source_id},body={"active":active},prefer="return=representation"))
     init_news_tables()
     with get_connection() as conn:
         cursor = conn.execute(
@@ -195,6 +206,8 @@ def get_news_articles(
     query: str | None = None, cyclone_tag: str | None = None, limit: int = 50
 ) -> list[dict[str, Any]]:
     """Retrieve news articles with optional keyword and cyclone tag filtering."""
+    if cloud_store.enabled:
+        return cloud_store.articles(query, cyclone_tag, limit)
     init_news_tables()
     with get_connection() as conn:
         sql = "SELECT id, source_id, source_name, title, url, snippet, published_at, impact_level, cyclone_tag, scraped_at FROM news_articles"
@@ -314,10 +327,13 @@ def scrape_source(source_id: str, source_name: str, url: str, scrape_type: str) 
                             add(title, self.href, "")
                         self.href = None
             Links().feed(content)
-        with get_connection() as conn:
-            for article in articles[:50]:
-                conn.execute("INSERT OR REPLACE INTO news_articles (id,source_id,source_name,title,url,snippet,published_at,impact_level,cyclone_tag,scraped_at) VALUES (?,?,?,?,?,?,?,?,?,?)", article)
-            conn.commit()
+        if cloud_store.enabled:
+            cloud_store.save_articles(articles[:50])
+        else:
+            with get_connection() as conn:
+                for article in articles[:50]:
+                    conn.execute("INSERT OR REPLACE INTO news_articles (id,source_id,source_name,title,url,snippet,published_at,impact_level,cyclone_tag,scraped_at) VALUES (?,?,?,?,?,?,?,?,?,?)", article)
+                conn.commit()
         _SCRAPE_RESULTS[source_id] = {"status": "OK" if articles else "NO_RELEVANT_ARTICLES", "scraped_articles": len(articles[:50])}
         return len(articles[:50])
     except (urllib3.exceptions.HTTPError, OSError, LookupError, ET.ParseError, ValueError) as exc:

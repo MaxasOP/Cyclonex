@@ -357,7 +357,7 @@ class TestSpatialScreening(unittest.TestCase):
         import zone_service
         with patch("storage.get_cached_zones", return_value=None), patch("storage.save_cached_zones"):
             zone_service._MEMORY_ZONE_CACHE.clear()
-            with patch("zone_service.requests.post", side_effect=requests.Timeout):
+            with patch("zone_service.mapped_ways", return_value=None), patch("zone_service.requests.post", side_effect=requests.Timeout):
                 result = zone_service.fetch_zones(11, 81, 11.1, 81.1)
                 self.assertEqual((result["features"], result["metadata"]["status"]), ([], "UNAVAILABLE"))
             with patch("zone_service.requests.post", return_value=Mock(**{"json.return_value": {"elements": []}})):
