@@ -321,7 +321,9 @@ export type MLInferenceResult = {
   ocean_context: { tb_deg_c: number | null; vf_m: number | null; data_status?: string };
 };
 
-export const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? "http://127.0.0.1:8000" : "")).replace(/\/$/, "");
+// The production Vercel rewrite keeps all API requests on the dashboard origin.
+export const apiBaseUrl = window.location.hostname.endsWith(".vercel.app") ? "" :
+  (import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? "http://127.0.0.1:8000" : "")).replace(/\/$/, "");
 
 function errorDetail(payload: {detail?: unknown} | null, message: string) {
   if (typeof payload?.detail === "string") return payload.detail;
