@@ -167,7 +167,7 @@ export default function NewsPanel({
             <div className="flex items-center gap-2">
               <span className="inline-block w-2 h-2 rounded-full bg-emerald-400" />
               <span className="font-semibold text-emerald-400">Weather source:</span>
-              <span className="text-slate-300">{realtimeWeather.status}</span>
+              <span className="text-slate-300"><a href="https://open-meteo.com/">Open-Meteo</a> model · {new Date(realtimeWeather.timestamp).toLocaleString()}</span>
             </div>
             <div className="flex gap-3 text-cyan-300 font-mono">
               <span>Wind: {realtimeWeather.wind_speed_kph == null ? "Unavailable" : realtimeWeather.wind_speed_kph + " km/h"}</span>

@@ -36,3 +36,4 @@ __MACOSX/
 *.db-*
 *.sqlite
 *.sqlite3
+/training/scene_cache/

@@ -1,3 +1,4 @@
+import SatelliteReplay from "../components/SatelliteReplay";
 import { useState } from "react";
 import {
   BarChart3,
@@ -158,9 +159,7 @@ export default function HistoricalAnalyticsPage({
               Historical Analytics
             </h1>
             <p className="op-section-desc" style={{ marginBottom: "0" }}>
-              Reference presets and schematic tracks across Arabian Sea and Bay of Bengal cyclones. These are not a verified hindcast evaluation. Select any historical
-              system to inspect trajectory kinematics, landfall pressure profiles, and synchronized intensity curves.
-            </p>
+              Test the satellite model on storms held out from training. The map and curves below the evaluations are illustrative reference presets.</p>
           </div>
 
           <button
@@ -174,7 +173,8 @@ export default function HistoricalAnalyticsPage({
           </button>
         </div>
 
-        <section className="op-technical-panel"><h2>Baseline evaluation</h2>
+        <SatelliteReplay />
+        <section className="op-technical-panel"><h2>Best-track baseline evaluation</h2>
           <p>Storms in the test split: {datasetSummary?.splits.test.storms ?? "Unavailable"}. Held-out samples evaluated: {datasetSummary?.baseline_model?.metrics?.n_test_samples ?? "Unavailable"}.</p>
           <p>24-hour mean track error: {datasetSummary?.baseline_model?.metrics?.track_error_24h_km_mean == null ? "Unavailable" : datasetSummary.baseline_model.metrics.track_error_24h_km_mean + " km"}. Wind mean absolute error: {datasetSummary?.baseline_model?.metrics?.wind_mae_kph_mean == null ? "Unavailable" : datasetSummary.baseline_model.metrics.wind_mae_kph_mean + " km/h"}.</p>
           <p>These metrics describe the stored reference split. Operational performance on independent observations remains unverified.</p>

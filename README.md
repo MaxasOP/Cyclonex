@@ -6,6 +6,22 @@ Cyclone scenario screening, baseline forecasting, and experimental image analysi
 - Backend: https://cyclonex.onrender.com
 - API documentation: `/docs`; runtime diagnostics: `/health`, `/validation`, `/api/v3/developer-health`.
 
+## Satellite replay
+
+Open [Analytics](https://cyclonex.vercel.app/app#analytics) and run the paired-image model. The request sends only two images. The reference label and optional separate track comparison are displayed after inference. The model needs a candidate centre and cannot search the basin.
+
+To reproduce the experiment with the project dependencies, run these commands from the repository root.
+
+```sh
+python training/collect_scenes.py
+python -m training.train_modis
+python -m unittest test_modis
+```
+
+The collector requests daily [NASA EOSDIS GIBS](https://www.earthdata.nasa.gov/eosdis/science-system-description/eosdis-components/gibs) Terra and Aqua MODIS corrected-reflectance true-colour JPEGs. Each crop spans 12 degrees centred on the New Delhi 06 UTC position in the bundled NOAA IBTrACS v04r01 extract. The collector uses one candidate per available storm day and a same-location control 30 days later if the regional extract contains no storm within one day of the control. Controls are proxy negatives. Missing scenes and low coverage can bias the sample. Updated imagery or provider errors can change the usable set.
+
+The CPU model uses ring statistics from the paired daytime images. Logistic models estimate presence and the intensity group (D/DD versus CS or stronger). Ridge regression estimates the next day's 06 UTC wind. Daily composites can include acquisitions later than 06 UTC. This is a retrospective benchmark with variable lead time. Intensity and wind metrics use known positives independently of detection. Only pairs before 2022 from pre-2022 storms enter training. The published test images, predictions, and confusion counts are under frontend/public/modis. The separate best-track model uses storm state and prior motion. Neither experiment establishes operational readiness.
+
 ## Implemented behavior
 
 - Scenarios produce a deterministic wind/loading and damage **screening index**. Terrain, exposure and resistance are approximate assumptions, not building-level engineering certification.

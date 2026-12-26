@@ -149,7 +149,7 @@ export default function AILabPage({
               AI Satellite &amp; Neural Laboratory
             </h1>
             <p className="op-section-desc" style={{ marginBottom: "0" }}>
-              Upload image channels for experimental inference, or run a labelled synthetic scenario. The diagrams below are illustrations, not observed satellite imagery.
+              <a href="/app#analytics">Run the Terra and Aqua satellite model</a> on archived or uploaded images. This separate lab uses experimental channels or a synthetic scenario. The diagrams below are illustrations, not observed satellite imagery.
             </p>
           </div>
 

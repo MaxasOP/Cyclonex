@@ -1007,3 +1007,29 @@ def api_get_cap_alert_xml(
 
 
 
+
+class ModisPair(BaseModel):
+    terra: str = Field(min_length=1, max_length=200000)
+    aqua: str = Field(min_length=1, max_length=200000)
+
+
+@app.post("/api/v3/modis")
+def analyse_modis(body: ModisPair):
+    """Score aligned daytime true-colour crops without storm metadata."""
+    import base64
+    from io import BytesIO
+    from PIL import Image
+    from modis import pair, predict
+
+    def open_crop(value):
+        return Image.open(BytesIO(base64.b64decode(value, validate=True)), formats=["JPEG", "PNG"])
+
+    try:
+        with open_crop(body.terra) as terra, open_crop(body.aqua) as aqua:
+            features = pair(terra, aqua)
+    except (ValueError, OSError, Image.DecompressionBombError) as exc:
+        raise HTTPException(422, "Supply two aligned 128 x 128 MODIS daytime crops with sufficient coverage.") from exc
+    result = predict(features)
+    if not result["presence"]:
+        result.update(intensity=None, wind=None)
+    return {"model": "MODIS_PAIR_V1", "scope": "RESEARCH_ONLY", "prediction": result}

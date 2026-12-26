@@ -474,12 +474,12 @@ export type RealtimeWeather = {
   lon: number;
   timestamp: string;
   wind_speed_kph: number;
-  wind_gusts_kph: number;
-  wind_direction_deg: number;
+  wind_gusts_kph?: number;
+  wind_direction_deg?: number;
   surface_pressure_hpa: number;
-  precipitation_mm: number;
+  precipitation_mm?: number;
   temperature_c: number;
-  humidity_pct: number;
+  humidity_pct?: number;
   status: string;
 };
 
@@ -535,10 +535,22 @@ export async function fetchNewsArticles(query?: string, cycloneTag?: string): Pr
 }
 
 export async function fetchRealtimeWeather(lat: number, lon: number): Promise<RealtimeWeather | null> {
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat)>90 || Math.abs(lon)>180) return null;
   try {
-    const response = await fetch(`${apiBaseUrl}/api/v2/realtime-weather?lat=${lat}&lon=${lon}`);
+    const response = await fetch(`${apiBaseUrl}/api/v2/realtime-weather?lat=${lat}&lon=${lon}`, {signal:AbortSignal.timeout(8000)});
+    if (response.ok) return await response.json() as RealtimeWeather;
+  } catch { /* Retry the public provider directly when the proxy is unavailable. */ }
+  try {
+    const params = new URLSearchParams({latitude:String(lat),longitude:String(lon),timezone:"GMT",
+      current:"temperature_2m,wind_speed_10m,surface_pressure",wind_speed_unit:"kmh"});
+    const response = await fetch("https://api.open-meteo.com/v1/forecast?"+params,{signal:AbortSignal.timeout(8000)});
     if (!response.ok) return null;
-    return response.json() as Promise<RealtimeWeather>;
+    const {current} = await response.json();
+    const time = Date.parse(current.time+"Z");
+    if (![time,current.temperature_2m,current.wind_speed_10m,current.surface_pressure].every(Number.isFinite)
+        || Math.abs(Date.now()-time)>3600000) return null;
+    return {lat,lon,source:"OPEN_METEO_DIRECT",status:"Open-Meteo model",timestamp:new Date(time).toISOString(),
+      temperature_c:current.temperature_2m,wind_speed_kph:current.wind_speed_10m,surface_pressure_hpa:current.surface_pressure};
   } catch {
     return null;
   }
