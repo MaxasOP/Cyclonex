@@ -344,6 +344,9 @@ function IconTerminal() {
 
 export default function App() {
   const [currentView, setCurrentView] = useState<AppPage>(() => getPageFromHash());
+  useEffect(() => {
+    document.querySelector('.saas-rail-item[aria-current="page"]')?.scrollIntoView({block:"nearest",inline:"center"});
+  }, [currentView]);
 
   // Primary Theme State (Default: light)
   const [theme, setTheme] = useState<"light" | "dark">(() => {
@@ -486,7 +489,7 @@ export default function App() {
     { id: "ai-lab", label: "AI Lab", icon: Brain, tooltip: "AI Satellite & Neural Lab" },
     { id: "forecast", label: "Forecast", icon: TrendingUp, tooltip: "Holland Wind Forecast" },
     { id: "evacuation", label: "Evacuation", icon: Shield, tooltip: "Shelters & Evacuation" },
-    { id: "analytics", label: "Analytics", icon: BarChart3, tooltip: "Historical Storm Analytics" },
+    { id: "analytics", label: "Satellite replay", icon: BarChart3, tooltip: "Historical Storm Analytics" },
     { id: "data-sources", label: "Data Sources", icon: Radio, tooltip: "Data Feeds & Telemetry" },
     { id: "docs", label: "Docs", icon: BookOpen, tooltip: "Methodology & NDMA SOPs" },
     { id: "bulletins", label: "Bulletins", icon: Bell, tooltip: "Port Warnings & SITREP" },
@@ -861,9 +864,9 @@ export default function App() {
     <div className="saas-shell">
       {/* 58px Persistent Left Rail Navigation across ALL views */}
       <aside className="saas-nav-rail" aria-label="Main Navigation">
-        <div className="saas-rail-brand" onClick={() => navigateTo("landing")} title="CYCLONEX">
+        <a className="saas-rail-brand" href="/" aria-label="Cyclonex home">
           <IconVortex />
-        </div>
+        </a>
         <nav className="saas-rail-nav">
           {APP_NAV_ITEMS.map((item) => {
             const Icon = item.icon;
@@ -874,6 +877,7 @@ export default function App() {
                 type="button"
                 className={`saas-rail-item ${isActive ? "active" : ""}`}
                 onClick={() => navigateTo(item.id)}
+                aria-current={isActive ? "page" : undefined}
                 aria-label={item.label}
               >
                 <Icon size={18} />
@@ -907,7 +911,7 @@ export default function App() {
                currentView === "ai-lab" ? "AI Satellite Lab" :
                currentView === "forecast" ? "Holland Wind Forecast" :
                currentView === "evacuation" ? "Shelters & Evacuation" :
-               currentView === "analytics" ? "Historical Analytics" :
+               currentView === "analytics" ? "Satellite replay" :
                currentView === "data-sources" ? "Data Feeds & Telemetry" :
                currentView === "docs" ? "Methodology & NDMA SOPs" :
                currentView === "resilience" ? "Track-Based Infrastructure Vulnerability Forecaster (Challenge 05)" : "Port Warnings & Bulletins"}

@@ -9,7 +9,7 @@ import {
   Layers,
   ArrowRight,
   TrendingUp,
-  Activity,
+
   MapPin
 } from "lucide-react";
 import type { DatasetSummary } from "../api";
@@ -153,24 +153,16 @@ export default function HistoricalAnalyticsPage({
           <div>
             <div className="op-section-kicker">
               <BarChart3 size={12} style={{ display: "inline", marginRight: "6px" }} />
-              HISTORICAL REFERENCE PRESETS &middot; ILLUSTRATIVE TRACKS
+              SATELLITE LAB &middot; HISTORICAL EVALUATION
             </div>
             <h1 className="op-section-title" style={{ fontSize: "28px" }}>
-              Historical Analytics
+              Satellite replay
             </h1>
             <p className="op-section-desc" style={{ marginBottom: "0" }}>
-              Test the satellite model on storms held out from training. The map and curves below the evaluations are illustrative reference presets.</p>
+              Test the model on unseen storms and compare its predictions with the historical record.</p>
           </div>
 
-          <button
-            type="button"
-            className="op-btn-primary"
-            onClick={() => onLoadPreset(currentStorm.key)}
-            style={{ fontSize: "12px", padding: "8px 14px" }}
-          >
-            <Activity size={13} />
-            <span>Load {currentStorm.name} in Map</span>
-          </button>
+
         </div>
 
         <SatelliteReplay />
@@ -179,6 +171,7 @@ export default function HistoricalAnalyticsPage({
           <p>24-hour mean track error: {datasetSummary?.baseline_model?.metrics?.track_error_24h_km_mean == null ? "Unavailable" : datasetSummary.baseline_model.metrics.track_error_24h_km_mean + " km"}. Wind mean absolute error: {datasetSummary?.baseline_model?.metrics?.wind_mae_kph_mean == null ? "Unavailable" : datasetSummary.baseline_model.metrics.wind_mae_kph_mean + " km/h"}.</p>
           <p>These metrics describe the stored reference split. Operational performance on independent observations remains unverified.</p>
         </section>
+        <h2 style={{margin:"32px 0 16px"}}>Illustrative storm tracks and intensity curves</h2>
         {/* Primary Visual Split: Interactive North Indian Ocean Map (Left) & Synced Intensity Chart (Right) */}
         <div className="op-split-grid" style={{ gridTemplateColumns: "1.2fr 0.8fr", gap: "28px", marginBottom: "24px" }}>
           

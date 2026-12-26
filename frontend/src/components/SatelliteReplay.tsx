@@ -98,7 +98,7 @@ function Replay({report}:{report:Report}) {
       <button disabled={busy} aria-pressed={custom} onClick={()=>{setCustom(true);clear();}}>Upload a pair</button>
     </div>
     {custom ? <p>Choose matching NASA GIBS MODIS corrected reflectance true-colour crops from the same day. Use 12° × 12° centred on the candidate, north up, EPSG:4326, 128 × 128 JPEG or PNG. Other products can produce misleading results.</p>
-      : <label>Held-out pair
+      : <label>Test image pair
         <select disabled={busy} value={index} onChange={e=>{setIndex(Number(e.target.value));clear();}}>
           {report.cases.map((c,i)=><option key={c.id} value={i}>{c.day} · {c.lat}° N, {c.lon}° E · {i+1}/{report.test}</option>)}
         </select>
@@ -107,9 +107,10 @@ function Replay({report}:{report:Report}) {
       {["Terra","Aqua"].map(sensor=><label key={sensor}>{sensor} MODIS
         {custom ? <input type="file" disabled={busy} accept="image/jpeg,image/png" onChange={e=>{
           setFiles({...files,[sensor]:e.target.files?.[0]});clear();
-        }}/> : <img width="160" height="160" src={path(sensor)} alt={sensor+" true colour on "+scene.day}/>}
+        }}/> : <img width="220" height="220" src={path(sensor)} alt={sensor+" true colour on "+scene.day}/>}
       </label>)}
-      <div aria-live="polite">
+      <div aria-live="polite" className="sat-output">
+        {!result && <><strong>{busy ? "Processing imagery" : "Model output"}</strong><p>{custom ? "Add both images to start." : "Run the model to reveal the prediction and recorded storm label."}</p></>}
         <button className="op-btn-primary" disabled={busy || (custom && !(files.Terra && files.Aqua))} onClick={run}>
           {busy ? "Scoring pixels…" : "Run satellite model"}
         </button>
@@ -137,8 +138,8 @@ export default function SatelliteReplay() {
   const m = report?.metrics;
   return <section className="op-technical-panel sat-review">
     <div className="op-section-kicker">North Indian Ocean · research model</div>
-    <h2>Can two satellite images identify a storm?</h2>
-    <p>Run inference using pixels alone, then compare with New Delhi best-track records. Each pair covers a known candidate centre. This experiment cannot locate storms across an entire ocean.</p>
+    <h2>Storm detection from paired imagery</h2>
+    <p>Choose a candidate location or upload matching images. The model uses pixels alone and cannot search the whole ocean.</p>
     {report && m ? <>
       <Replay report={report}/>
       <div className="sat-metrics">

@@ -13,7 +13,7 @@
   <meta property="og:title" content="Cyclonex | Cyclone Risk Mapping and Scenario Analysis">
   <meta property="og:description" content="Explore cyclone wind and damage scenarios, inspect 200 m detail grids, and check weather and ocean data provenance.">
   <meta property="og:url" content="https://cyclonex.vercel.app/">
-  <meta property="og:image" content="https://cyclonex.vercel.app/earth-blue-marble.jpg">
+  <meta property="og:image" content="https://cyclonex.vercel.app/amphan.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="google-site-verification" content="VCBmtD7GlhFh-NGe_74Lz9iO0vcnGW3AXmlqJtr9aYY" />
   <script>
@@ -22,18 +22,56 @@
     }
   </script>
 </head>
-<body>
-  <header><a href="/">Cyclonex</a><nav aria-label="Main navigation"><a href="/docs">Documentation</a><a href="/app">Dashboard</a></nav></header>
+<body class="home">
+  <header><a class="brand" href="/"><svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="20" r="7"/><path d="M5 27C5 8 31 5 34 2M35 13C35 32 9 35 6 38"/></svg>Cyclonex</a>
+    <nav aria-label="Main navigation"><a href="/app#analytics">Satellite lab</a><a href="/docs">Methodology</a><a class="outlined" href="/app">Dashboard <span>↗</span></a></nav></header>
   <main>
-    <h1>Cyclone risk mapping and scenario analysis</h1>
-    <p>Cyclonex is a research tool for exploring how tropical cyclone scenarios could affect coastal areas. Set a storm's position, wind speed, pressure and motion to see modeled wind and damage across a map.</p>
-    <p><a class="button" href="/app">Open the cyclone dashboard</a></p>
-    <h2>Explore modeled impacts</h2>
-    <p>Use overview grids for wider areas or select 200 m detail for a bounded area. Inspect a cell to see the assumptions and calculations behind its damage screening index.</p>
-    <h2>Check the source of each result</h2>
-    <p>Cyclonex connects to Open-Meteo for weather and HYCOM for ocean profiles. It labels ocean climatology fallbacks and distinguishes experimental satellite analysis from observed data.</p>
-    <p><a href="/docs">Read the methodology and limitations</a></p>
-    <p><a href="/app#analytics">Test satellite detection on historical storms</a> and compare predictions with recorded winds.</p>
+    <section class="hero">
+      <div class="copy">
+        <div class="eyebrow">North Indian Ocean &nbsp; / &nbsp; Research platform</div>
+        <h1>From cyclone<br>to <em>coastal risk.</em></h1>
+        <p>Detect storms in satellite imagery, compare forecasts with recorded tracks and explore potential impacts down to a 200 m grid.</p>
+        <div class="actions"><a class="primary" href="/app#analytics">Run satellite demo <span>→</span></a><a href="/app">Explore risk map <span>↗</span></a></div>
+      </div>
+      <figure aria-label="Historical satellite imagery">
+        <img id="scene" src="/amphan.jpg" alt="Cyclone Amphan over the Bay of Bengal" fetchpriority="high">
+        <div class="target" aria-hidden="true"><i></i></div>
+        <figcaption>
+          <div aria-live="polite"><small id="source">NASA MODIS / AQUA</small>
+          <strong id="storm">Cyclone Amphan</strong><time id="date">18 May 2020</time></div>
+          <div class="arrows"><button aria-label="Previous cyclone">←</button><button aria-label="Next cyclone">→</button></div>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="stats" aria-label="Historical evaluation">
+      <div><small>Satellite benchmark</small><a href="/modis/results.json" download>Download results ↓</a></div>
+      <div><b>22</b>Held-out storms</div><div><b>90</b>Test image pairs</div><div><b>0.882</b>Detection F1</div>
+    </section>
+    <section class="paths"><h2>Explore the analysis</h2>
+      <div><a href="/app#analytics"><small>01 / Satellite replay</small><h3>Identify a storm ↗</h3><p>Run paired Terra and Aqua images through the model and reveal the historical label.</p></a>
+      <a href="/app#forecast"><small>02 / Forecast</small><h3>Follow the track ↗</h3><p>Inspect projected positions and winds over the next 6, 12 and 24 hours.</p></a>
+      <a href="/app"><small>03 / Impact</small><h3>Inspect the coast ↗</h3><p>Explore wind loading and damage screening estimates for individual grid cells.</p></a></div>
+    </section>
+    <footer>Research scenarios only. For public warnings, follow official advisories. <a href="/docs">Sources and limitations ↗</a></footer>
   </main>
+  <script>
+    const archive = [
+      ["Amphan","18 May 2020","Aqua",51,53],
+      ["Mocha","13 May 2023","Terra",50,58],
+      ["Fani","2 May 2019","Aqua",48,44]
+    ];
+    let selected = 0;
+    document.querySelectorAll(".arrows button").forEach((button,i) => button.onclick = () => {
+      selected = (selected + (i ? 1 : -1) + archive.length) % archive.length;
+      const [name,day,sensor,x,y] = archive[selected];
+      const image = document.querySelector("#scene");
+      image.src = "/" + name.toLowerCase() + ".jpg";
+      image.alt = "Cyclone " + name + " over the Bay of Bengal";
+      document.querySelector("#storm").textContent = "Cyclone " + name;
+      document.querySelector("#source").textContent = "NASA MODIS / " + sensor;
+      document.querySelector("#date").textContent = day;
+      document.querySelector(".target").style.cssText = "left:"+x+"%;top:"+y+"%";
+    });
+  </script>
 </body>
 </html>

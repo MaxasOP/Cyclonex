@@ -6436,3 +6436,67 @@ html, body, #root {
     height: auto !important; overflow: visible !important; display: block !important;
   }
 }
+
+/* Dashboard navigation and satellite review */
+@media screen {
+  .saas-main-viewport { min-width:0 }
+  [data-theme="light"] .saas-shell .saas-breadcrumb-active {color:#18344b}
+  .saas-breadcrumb-active {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .saas-breadcrumb {min-width:0}
+  .saas-header-meta {flex-shrink:0}
+  .saas-rail-item:focus-visible .saas-tooltip {opacity:1}
+  .saas-shell .sat-review {gap:16px;padding:clamp(18px,2.2vw,32px)}
+  .sat-review h2 {font-size:22px;letter-spacing:-.025em}
+  .sat-review .sat-output {background:#0b2234;color:#f1f8fc;border-radius:13px;padding:24px;gap:14px}
+  .sat-output strong,.sat-metrics strong {font-size:18px}
+  .sat-output p {color:#c9dbe8;max-width:38ch}
+  .sat-review .op-btn-primary {background:#58e3ca!important;color:#072f33!important;border:0;padding:13px 18px}
+  .sat-review .op-btn-primary:disabled {opacity:.65}
+  .sat-pair label {flex:1 1 150px;max-width:260px}
+  .sat-pair img {width:100%;height:auto;aspect-ratio:1}
+  .sat-review .sat-metrics {margin-top:8px}
+  .sat-review .sat-metrics>div {border-top:0;border-left:3px solid #14b8a6;padding:10px 14px;background:#14b8a60c}
+  .sat-review .sat-metrics>div:last-child {border-color:#e7a537;background:#e7a5370c}
+  [data-theme="light"] .sat-review :is(summary,a),[data-theme="light"] .op-section-desc a {color:#006e79}
+  .sat-actions button[aria-pressed=true] {background:#095f69}
+  .sat-review+.op-technical-panel {border-radius:14px;gap:10px;line-height:1.6}
+  .sat-review+.op-technical-panel :is(h2,p) {margin:0}
+  .op-showcase-container:has(.sat-review) .op-section-desc {max-width:unset}
+  .saas-shell .saas-rail-item[aria-current="page"] {color:#12a698;background:#14b8a61a}
+}
+@media screen and (max-width:1050px) {
+  .saas-shell .saas-time-pill {display:none}
+  .saas-shell .saas-search-box {width:min(28vw,220px);min-width:0}
+  .saas-shell .saas-search-input {width:100%;min-width:0}
+}
+@media screen and (max-width:760px) {
+  .saas-shell {flex-direction:column;height:100dvh}
+  .saas-shell .saas-main-viewport {height:auto;min-height:0;width:100%}
+  .saas-shell .saas-nav-rail {width:100%;height:60px;flex-direction:row;gap:4px;padding:4px 8px;border-bottom:1px solid #8499ab50}
+  .saas-shell .saas-rail-nav {flex-direction:row;overflow-x:auto;min-width:0;gap:0;scrollbar-width:thin}
+  .saas-shell .saas-rail-brand {margin:0;width:32px;height:36px;flex-shrink:0}
+  .saas-shell .saas-rail-footer {padding:0;width:44px;border:0}
+  .saas-shell .saas-rail-item {flex-direction:column;flex:none;width:auto;min-width:56px;height:48px;padding:4px 7px;gap:3px}
+  .saas-shell .saas-rail-item .saas-tooltip {display:block;position:static;opacity:1;transform:none;box-shadow:none;background:none;border:0;padding:0;color:inherit;font-size:10px}
+  .saas-shell .saas-rail-item:before {display:none}
+  .saas-shell .saas-top-bar {padding:0 10px;gap:8px}
+  .saas-shell .saas-breadcrumb,.saas-header-meta button span {display:none}
+  .saas-shell .saas-search-box {width:auto;flex:1}
+  .saas-shell .saas-header-meta {gap:6px}
+  .saas-shell .saas-header-meta button {padding:8px;width:36px;height:36px;justify-content:center}
+  .saas-shell .op-showcase-container {padding:22px 14px 54px}
+  .saas-shell .op-editorial-header {flex-wrap:wrap}
+  .saas-shell .sat-review {padding:14px;gap:12px}
+  .sat-review .sat-pair {gap:10px}
+  .sat-review .sat-pair label {flex:1 1 40%;font-size:12px}
+  .sat-review .sat-output {flex-basis:100%;padding:16px}
+  .sat-review .sat-actions {gap:6px}
+  .sat-review .sat-actions button {padding:9px;font-size:13px}
+  .sat-review select {display:block;margin:6px 0 0;max-width:100%;width:100%}
+  .sat-review .sat-pair input {width:100%;font-size:11px}
+  .saas-shell .op-split-grid {grid-template-columns:minmax(0,1fr)!important}
+}
+@media screen and (max-height:610px) and (min-width:761px) {
+  .saas-shell .saas-rail-nav {overflow-y:auto;min-height:0}
+  .saas-shell .saas-rail-item {flex-shrink:0}
+}
