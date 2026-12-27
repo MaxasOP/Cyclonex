@@ -239,7 +239,7 @@ export default function AILabPage({
                   </button>
                 ))}
               </div>
-              <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "10.5px", color: "#415e70" }}>
+              <div style={{ fontFamily: "var(--type-ui)", fontSize: "10.5px", color: "#415e70" }}>
                 REFERENCE SENSOR: <strong style={{ color: "#005f5b" }}>{currentChannelObj.sensor}</strong>
               </div>
             </div>
@@ -307,10 +307,10 @@ export default function AILabPage({
                   <circle cx="250" cy="215" r="12" fill="#020408" />
 
                   {/* Stage 1 Raw Metadata */}
-                  <text x="20" y="32" fill="#64748b" fontSize="10" fontFamily="'Space Mono', monospace" fontWeight="700">
+                  <text x="20" y="32" fill="#64748b" fontSize="10" fontFamily="var(--type-ui)" fontWeight="700">
                     ILLUSTRATIVE SCENE · {selectedChannel}
                   </text>
-                  <text x="20" y="47" fill="#475569" fontSize="9" fontFamily="'Space Mono', monospace">
+                  <text x="20" y="47" fill="#475569" fontSize="9" fontFamily="var(--type-ui)">
                     SCHEMATIC ONLY · NO LIVE SATELLITE INGEST
                   </text>
                 </svg>
@@ -405,7 +405,7 @@ export default function AILabPage({
                     <>
                       <circle cx="250" cy="215" r="65" fill="none" stroke="#ec4899" strokeWidth="2" strokeDasharray="3 3" />
                       <rect x="20" y="360" width="160" height="10" fill="url(#irGradient)" rx="2" />
-                      <text x="20" y="354" fill="#94a3b8" fontSize="8.5" fontFamily="'Space Mono', monospace">
+                      <text x="20" y="354" fill="#94a3b8" fontSize="8.5" fontFamily="var(--type-ui)">
                         Tb SCALE: -85°C (WHITE) TO +20°C (BLACK)
                       </text>
                     </>
@@ -428,10 +428,10 @@ export default function AILabPage({
                         strokeWidth="2.5"
                         strokeDasharray="5 3"
                       />
-                      <text x="310" y="48" fill="#8b5cf6" fontSize="10" fontFamily="'Space Mono', monospace" fontWeight="700">
+                      <text x="310" y="48" fill="#8b5cf6" fontSize="10" fontFamily="var(--type-ui)" fontWeight="700">
                         SPIRAL FIT: r = a · e^(bθ)
                       </text>
-                      <text x="310" y="63" fill="#94a3b8" fontSize="9" fontFamily="'Space Mono', monospace">
+                      <text x="310" y="63" fill="#94a3b8" fontSize="9" fontFamily="var(--type-ui)">
                         CONVECTIVE WRAP: 1.35 TURNS
                       </text>
                     </>
@@ -444,13 +444,13 @@ export default function AILabPage({
                       <circle cx="250" cy="215" r="14" fill="none" stroke="#f59e0b" strokeWidth="1.5" strokeDasharray="2 2" />
                       <line x1="220" y1="215" x2="280" y2="215" stroke="#ef4444" strokeWidth="1" strokeDasharray="3 3" />
                       <line x1="250" y1="185" x2="250" y2="245" stroke="#ef4444" strokeWidth="1" strokeDasharray="3 3" />
-                      <text x="272" y="206" fill="#ef4444" fontSize="9" fontFamily="'Space Mono', monospace" fontWeight="bold">
+                      <text x="272" y="206" fill="#ef4444" fontSize="9" fontFamily="var(--type-ui)" fontWeight="bold">
                         EYE: -38.2°C
                       </text>
-                      <text x="272" y="219" fill="#8b5cf6" fontSize="9" fontFamily="'Space Mono', monospace">
+                      <text x="272" y="219" fill="#8b5cf6" fontSize="9" fontFamily="var(--type-ui)">
                         CDO: -74.8°C
                       </text>
-                      <text x="272" y="232" fill="#10b981" fontSize="9" fontFamily="'Space Mono', monospace" fontWeight="bold">
+                      <text x="272" y="232" fill="#10b981" fontSize="9" fontFamily="var(--type-ui)" fontWeight="bold">
                         Illustrative thermal contrast
                       </text>
                     </>
@@ -462,10 +462,10 @@ export default function AILabPage({
                       <circle cx="250" cy="215" r="55" fill="#ef4444" opacity="0.35" filter="blur(14px)" />
                       <circle cx="280" cy="200" r="35" fill="#f59e0b" opacity="0.4" filter="blur(10px)" />
                       <circle cx="220" cy="230" r="30" fill="#f59e0b" opacity="0.4" filter="blur(10px)" />
-                      <text x="310" y="48" fill="#ec4899" fontSize="10" fontFamily="'Space Mono', monospace" fontWeight="700">
+                      <text x="310" y="48" fill="#ec4899" fontSize="10" fontFamily="var(--type-ui)" fontWeight="700">
                         {analysis?.model_status.classification || "NOT RUN"} LAYER 4 ATTENTION
                       </text>
-                      <text x="310" y="63" fill="#94a3b8" fontSize="9" fontFamily="'Space Mono', monospace">
+                      <text x="310" y="63" fill="#94a3b8" fontSize="9" fontFamily="var(--type-ui)">
                         GRAD-CAM FOCUS: EYEWALL TENSOR
                       </text>
                     </>
@@ -475,16 +475,16 @@ export default function AILabPage({
                   {activeStage === 6 && (
                     <>
                       <rect x="290" y="40" width="180" height="90" fill="rgba(2,6,23,0.85)" stroke="rgba(255,255,255,0.1)" rx="4" />
-                      <text x="300" y="58" fill="#8b5cf6" fontSize="10" fontFamily="'Space Mono', monospace" fontWeight="700">
+                      <text x="300" y="58" fill="#8b5cf6" fontSize="10" fontFamily="var(--type-ui)" fontWeight="700">
                         ENSEMBLE POSTERIOR PROB
                       </text>
-                      <text x="300" y="78" fill="#10b981" fontSize="9.5" fontFamily="'Space Mono', monospace">
+                      <text x="300" y="78" fill="#10b981" fontSize="9.5" fontFamily="var(--type-ui)">
                         Illustrative activation map
                       </text>
-                      <text x="300" y="93" fill="#64748b" fontSize="9" fontFamily="'Space Mono', monospace">
+                      <text x="300" y="93" fill="#64748b" fontSize="9" fontFamily="var(--type-ui)">
                         SCS (Cat 2): 4.2%
                       </text>
-                      <text x="300" y="108" fill="#64748b" fontSize="9" fontFamily="'Space Mono', monospace">
+                      <text x="300" y="108" fill="#64748b" fontSize="9" fontFamily="var(--type-ui)">
                         SUCS (Cat 5): 1.1%
                       </text>
                     </>
@@ -494,13 +494,13 @@ export default function AILabPage({
                   {activeStage === 7 && (
                     <>
                       <rect x="290" y="40" width="190" height="75" fill="rgba(239,68,68,0.15)" stroke="#ef4444" rx="4" />
-                      <text x="300" y="60" fill="#ef4444" fontSize="10.5" fontFamily="'Space Mono', monospace" fontWeight="800">
+                      <text x="300" y="60" fill="#ef4444" fontSize="10.5" fontFamily="var(--type-ui)" fontWeight="800">
                         🚨 NDMA STAGE 4: RED ALERT
                       </text>
-                      <text x="300" y="76" fill="#f8fafc" fontSize="9.5" fontFamily="'Space Mono', monospace">
+                      <text x="300" y="76" fill="#f8fafc" fontSize="9.5" fontFamily="var(--type-ui)">
                         DIRECTIVE: MANDATORY EVACUATION
                       </text>
-                      <text x="300" y="92" fill="#94a3b8" fontSize="9" fontFamily="'Space Mono', monospace">
+                      <text x="300" y="92" fill="#94a3b8" fontSize="9" fontFamily="var(--type-ui)">
                         LANDFALL SECTOR: {currentLat.toFixed(2)}°N, {currentLon.toFixed(2)}°E
                       </text>
                     </>
@@ -535,7 +535,7 @@ export default function AILabPage({
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "center",
-                  fontFamily: "'Space Mono', monospace",
+                  fontFamily: "var(--type-ui)",
                   fontSize: "11px",
                   zIndex: 15,
                   borderRadius: "4px",
@@ -587,28 +587,28 @@ export default function AILabPage({
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "14px", marginBottom: "16px" }}>
                 <div>
                   <div style={{ fontSize: "10px", color: "#415e70", textTransform: "uppercase" }}>Wind-derived T proxy</div>
-                  <div style={{ fontSize: "28px", fontWeight: 800, color: "#102d40", fontFamily: "'Space Mono', monospace" }}>
+                  <div style={{ fontSize: "28px", fontWeight: 800, color: "#102d40", fontFamily: "var(--type-ui)" }}>
                     {dvorakCI}
                   </div>
                   <div style={{ fontSize: "10.5px", color: "#456074" }}>Heuristic proxy; not measured Dvorak CI</div>
                 </div>
                 <div>
                   <div style={{ fontSize: "10px", color: "#415e70", textTransform: "uppercase" }}>Estimated Vmax</div>
-                  <div style={{ fontSize: "28px", fontWeight: 800, color: "#005f5b", fontFamily: "'Space Mono', monospace" }}>
+                  <div style={{ fontSize: "28px", fontWeight: 800, color: "#005f5b", fontFamily: "var(--type-ui)" }}>
                     {currentWind} <span style={{ fontSize: "13px" }}>km/h</span>
                   </div>
                   <div style={{ fontSize: "10.5px", color: "#456074" }}>{dvorakKnots} kt Sustained Wind</div>
                 </div>
                 <div>
                   <div style={{ fontSize: "10px", color: "#415e70", textTransform: "uppercase" }}>Min Central Pressure</div>
-                  <div style={{ fontSize: "20px", fontWeight: 700, color: "#854300", fontFamily: "'Space Mono', monospace" }}>
+                  <div style={{ fontSize: "20px", fontWeight: 700, color: "#854300", fontFamily: "var(--type-ui)" }}>
                     {currentPressure} <span style={{ fontSize: "12px" }}>hPa</span>
                   </div>
                   <div style={{ fontSize: "10.5px", color: "#456074" }}>ΔP: {deltaP} hPa deficit</div>
                 </div>
                 <div>
                   <div style={{ fontSize: "10px", color: "#415e70", textTransform: "uppercase" }}>Model Confidence</div>
-                  <div style={{ fontSize: "20px", fontWeight: 700, color: "#00624c", fontFamily: "'Space Mono', monospace" }}>
+                  <div style={{ fontSize: "20px", fontWeight: 700, color: "#00624c", fontFamily: "var(--type-ui)" }}>
                     {confidenceLabel}
                   </div>
                   <div style={{ fontSize: "10.5px", color: "#456074" }}>Experimental outputs; no calibrated confidence</div>
@@ -665,7 +665,7 @@ export default function AILabPage({
                       border: "1px solid rgba(255,255,255,0.1)",
                       color: "#102d40",
                       padding: "6px 8px",
-                      fontFamily: "'Space Mono', monospace",
+                      fontFamily: "var(--type-ui)",
                       fontSize: "12px",
                       borderRadius: "3px",
                     }}
@@ -686,7 +686,7 @@ export default function AILabPage({
                       border: "1px solid rgba(255,255,255,0.1)",
                       color: "#102d40",
                       padding: "6px 8px",
-                      fontFamily: "'Space Mono', monospace",
+                      fontFamily: "var(--type-ui)",
                       fontSize: "12px",
                       borderRadius: "3px",
                     }}
@@ -706,7 +706,7 @@ export default function AILabPage({
                       border: "1px solid rgba(255,255,255,0.1)",
                       color: "#102d40",
                       padding: "6px 8px",
-                      fontFamily: "'Space Mono', monospace",
+                      fontFamily: "var(--type-ui)",
                       fontSize: "12px",
                       borderRadius: "3px",
                     }}
@@ -726,7 +726,7 @@ export default function AILabPage({
                       border: "1px solid rgba(255,255,255,0.1)",
                       color: "#102d40",
                       padding: "6px 8px",
-                      fontFamily: "'Space Mono', monospace",
+                      fontFamily: "var(--type-ui)",
                       fontSize: "12px",
                       borderRadius: "3px",
                     }}

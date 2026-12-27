@@ -217,7 +217,7 @@ export default function AIAnalysisLab({
                 stroke="#10b981"
                 strokeWidth="1.5"
               />
-              <text x="194" y="184" fill="#10b981" fontSize="11" fontFamily="monospace" fontWeight="bold">
+              <text x="194" y="184" fill="#10b981" fontSize="11" fontFamily="var(--type-ui)" fontWeight="bold">
                 ILLUSTRATIVE EYE CORE
               </text>
             </svg>

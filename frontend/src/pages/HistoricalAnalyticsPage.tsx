@@ -198,7 +198,7 @@ export default function HistoricalAnalyticsPage({
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
-                fontFamily: "'Space Mono', monospace",
+                fontFamily: "var(--type-ui)",
                 fontSize: "10.5px",
                 color: "#415e70",
                 zIndex: 10
@@ -229,9 +229,9 @@ export default function HistoricalAnalyticsPage({
                 />
 
                 {/* Sea Region Watermark Labels */}
-                <text x="50" y="240" fill="#1e293b" fontSize="12" fontFamily="'Space Mono', monospace" letterSpacing="3">ARABIAN SEA</text>
-                <text x="360" y="240" fill="#1e293b" fontSize="12" fontFamily="'Space Mono', monospace" letterSpacing="3">BAY OF BENGAL</text>
-                <text x="220" y="160" fill="#475569" fontSize="11" fontFamily="'Space Mono', monospace">INDIA</text>
+                <text x="50" y="240" fill="#1e293b" fontSize="12" fontFamily="var(--type-ui)" letterSpacing="3">ARABIAN SEA</text>
+                <text x="360" y="240" fill="#1e293b" fontSize="12" fontFamily="var(--type-ui)" letterSpacing="3">BAY OF BENGAL</text>
+                <text x="220" y="160" fill="#475569" fontSize="11" fontFamily="var(--type-ui)">INDIA</text>
 
                 {/* All Storm Tracks in Background */}
                 {HISTORICAL_STORMS.map(s => {
@@ -271,7 +271,7 @@ export default function HistoricalAnalyticsPage({
                         y={n.y + 4}
                         fill={isNodeActive ? "#052e39" : "#314c5b"}
                         fontSize="9"
-                        fontFamily="'Space Mono', monospace"
+                        fontFamily="var(--type-ui)"
                         fontWeight={isNodeActive ? "bold" : "normal"}
                       >
                         {n.label.split("(")[0].trim()}
@@ -294,7 +294,7 @@ export default function HistoricalAnalyticsPage({
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
-                fontFamily: "'Space Mono', monospace",
+                fontFamily: "var(--type-ui)",
                 fontSize: "11px",
                 zIndex: 10
               }}>
@@ -339,9 +339,9 @@ export default function HistoricalAnalyticsPage({
                   {/* Axis */}
                   <line x1="30" y1="90" x2="310" y2="90" stroke="#334155" strokeWidth="1" />
                   <line x1="30" y1="15" x2="30" y2="90" stroke="#334155" strokeWidth="1" />
-                  <text x="30" y="102" fill="#475569" fontSize="8" fontFamily="'Space Mono', monospace">T-72h</text>
-                  <text x="170" y="102" fill="#475569" fontSize="8" fontFamily="'Space Mono', monospace">PEAK</text>
-                  <text x="270" y="102" fill="#475569" fontSize="8" fontFamily="'Space Mono', monospace">LANDFALL</text>
+                  <text x="30" y="102" fill="#475569" fontSize="8" fontFamily="var(--type-ui)">T-72h</text>
+                  <text x="170" y="102" fill="#475569" fontSize="8" fontFamily="var(--type-ui)">PEAK</text>
+                  <text x="270" y="102" fill="#475569" fontSize="8" fontFamily="var(--type-ui)">LANDFALL</text>
 
                   {/* Intensity Curve Line */}
                   <path
@@ -368,7 +368,7 @@ export default function HistoricalAnalyticsPage({
                           strokeWidth={isActive ? 2 : 1}
                         />
                         {isActive && (
-                          <text x={cx - 10} y={cy - 10} fill="#ffffff" fontSize="9" fontWeight="bold" fontFamily="'Space Mono', monospace">
+                          <text x={cx - 10} y={cy - 10} fill="#ffffff" fontSize="9" fontWeight="bold" fontFamily="var(--type-ui)">
                             {n.wind} km/h
                           </text>
                         )}
@@ -382,7 +382,7 @@ export default function HistoricalAnalyticsPage({
               <div style={{ padding: "10px", background: "var(--bg-surface-elevated)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "3px" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "4px" }}>
                   <span style={{ fontSize: "11px", fontWeight: 700, color: "#102d40" }}>{activeNode.label}</span>
-                  <span style={{ fontSize: "10.5px", fontFamily: "'Space Mono', monospace", color: "#005f5b" }}>{activeNode.wind} km/h &middot; {activeNode.pressure} hPa</span>
+                  <span style={{ fontSize: "10.5px", fontFamily: "var(--type-ui)", color: "#005f5b" }}>{activeNode.wind} km/h &middot; {activeNode.pressure} hPa</span>
                 </div>
                 <div style={{ fontSize: "10.5px", color: "#415e70" }}>
                   {currentStorm.notes}
@@ -428,7 +428,7 @@ export default function HistoricalAnalyticsPage({
               <CheckCircle2 size={13} style={{ color: "#00624c" }} />
               <span>HINDCAST ERROR VERIFICATION MATRIX</span>
             </div>
-            <span style={{ fontSize: "11px", fontFamily: "'Space Mono', monospace", color: "#415e70" }}>
+            <span style={{ fontSize: "11px", fontFamily: "var(--type-ui)", color: "#415e70" }}>
               10 BENCHMARK CYCLONES (2014–2023)
             </span>
           </div>
@@ -460,9 +460,9 @@ export default function HistoricalAnalyticsPage({
                   </td>
                   <td>{s.basin} · {s.year}</td>
                   <td>{s.landfall}</td>
-                  <td style={{ fontFamily: "'Space Mono', monospace", color: "#005f5b" }}>{s.peakWind}</td>
-                  <td style={{ fontFamily: "'Space Mono', monospace" }}>{s.trackError24h}</td>
-                  <td style={{ fontFamily: "'Space Mono', monospace", color: "#00624c" }}>{s.modelAccuracy}</td>
+                  <td style={{ fontFamily: "var(--type-ui)", color: "#005f5b" }}>{s.peakWind}</td>
+                  <td style={{ fontFamily: "var(--type-ui)" }}>{s.trackError24h}</td>
+                  <td style={{ fontFamily: "var(--type-ui)", color: "#00624c" }}>{s.modelAccuracy}</td>
                   <td style={{ textAlign: "right" }}>
                     <button
                       type="button"

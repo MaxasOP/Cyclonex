@@ -8,7 +8,7 @@
     --atlas-paper:#fff; --atlas-paper-deep:#edf5f7; --atlas-ink:var(--text-primary);
     --atlas-ink-soft:var(--text-muted); --atlas-rule:var(--border-subtle); --atlas-ocean:var(--accent-cyan);
     --status-red:#bc2739; --status-orange:#ac4208; --status-amber:#925000; --status-green:#006e50;
-    --font-sans:"Segoe UI",Arial,sans-serif;
+    --font-sans:var(--type-ui);
   }
   .saas-shell {font-family:var(--font-sans);background:var(--bg-app);color:var(--text-primary)}
   .saas-shell :is(.saas-top-bar,.saas-nav-rail,.map-view-dock,.map-timeline-player,.tactical-panel,.op-technical-panel,.cell-detail-drawer) {
@@ -129,3 +129,21 @@
     .saas-shell .saas-rail-footer .saas-rail-item {min-width:44px;padding-inline:0}
   }
 }
+
+.saas-shell :is(h1,h2,h3,.op-section-title,.op-hero-title,.threat-title,.cell-drawer-title) {
+  font-family:var(--type-display);
+  letter-spacing:-.02em;
+  line-height:1.15;
+}
+.saas-shell .threat-title {font-size:18px}
+.saas-shell :is(.op-section-kicker,.tactical-control-label,.tactical-panel-title) {letter-spacing:.08em}
+.saas-shell :is(button,input,textarea,select,.leaflet-container,.leaflet-tooltip,.leaflet-popup-content,.maplibregl-popup-content) {font-family:var(--type-ui)}
+.saas-shell .op-showcase-container h1.op-section-title {font-size:clamp(28px,3vw,40px)!important;font-weight:400}
+.saas-shell .op-showcase-container h2 {font-size:24px}
+.saas-shell :is(.kpi-val,.op-ledger-table,.sat-metrics,.op-loss-stat) {font-variant-numeric:tabular-nums}
+
+.saas-shell :is(.tactical-layer-item,.tactical-panel-sub,.tactical-recalc-btn,.tactical-secondary-btn,.dossier-row) {font-size:13px}
+.saas-shell :is(.tactical-box-label,.tactical-control-label,.kpi-label,.tactical-unit,.dock-btn) {font-size:11px}
+.saas-shell .tactical-box-input {font-size:15px}
+.saas-shell .tactical-mode-btn {font-size:11px}
+.saas-shell :is(.op-section-desc,.sat-review) {line-height:1.55}

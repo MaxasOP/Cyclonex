@@ -37,3 +37,4 @@ __MACOSX/
 *.sqlite
 *.sqlite3
 /training/scene_cache/
+/frontend/public/fonts/IDGrotesk-Regular.ttf

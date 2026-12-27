@@ -368,7 +368,7 @@ export default function ForecastPage({
               <Clock size={13} style={{ color: "#005f5b" }} />
               <span>FORECAST WAYPOINTS</span>
             </div>
-            <span style={{ fontSize: "11px", fontFamily: "'Space Mono', monospace", color: "#415e70" }}>
+            <span style={{ fontSize: "11px", fontFamily: "var(--type-ui)", color: "#415e70" }}>
               {mlResult?.model_provenance.uncertainty_status ?? "Model unavailable"}
             </span>
           </div>
@@ -397,10 +397,10 @@ export default function ForecastPage({
                   <td style={{ fontWeight: 700, color: w.horizon === selectedHorizon ? "#005f5b" : "#102d40" }}>
                     {w.label}
                   </td>
-                  <td style={{ fontFamily: "'Space Mono', monospace" }}>{w.lat}°N, {w.lon}°E</td>
-                  <td style={{ fontFamily: "'Space Mono', monospace", color: "#005f5b" }}>{w.wind} km/h</td>
-                  <td style={{ fontFamily: "'Space Mono', monospace", color: "#854300" }}>{w.pressure} hPa</td>
-                  <td style={{ fontFamily: "'Space Mono', monospace" }}>{w.uncertaintyKm == null ? "Unavailable" : w.uncertaintyKm + " km"}</td>
+                  <td style={{ fontFamily: "var(--type-ui)" }}>{w.lat}°N, {w.lon}°E</td>
+                  <td style={{ fontFamily: "var(--type-ui)", color: "#005f5b" }}>{w.wind} km/h</td>
+                  <td style={{ fontFamily: "var(--type-ui)", color: "#854300" }}>{w.pressure} hPa</td>
+                  <td style={{ fontFamily: "var(--type-ui)" }}>{w.uncertaintyKm == null ? "Unavailable" : w.uncertaintyKm + " km"}</td>
                   <td style={{ color: w.horizon === 24 ? "#af1935" : "#29495e", fontWeight: w.horizon === 24 ? 700 : "normal" }}>
                     {w.stage}
                   </td>

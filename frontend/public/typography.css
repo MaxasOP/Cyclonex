@@ -1,0 +1,16 @@
+@font-face {
+  font-family: "ID Grotesk";
+  src: url("/fonts/IDGrotesk-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  --type-ui: "ID Grotesk", "IDGrotesk", "Helvetica Neue", Arial, sans-serif;
+  --type-display: Times, "Times New Roman", "Liberation Serif", serif;
+}
+body, button, input, select, textarea, code, pre, kbd {
+  font-family: var(--type-ui);
+  font-variant-numeric: tabular-nums;
+}
+h1, h2, h3 { font-family: var(--type-display); }

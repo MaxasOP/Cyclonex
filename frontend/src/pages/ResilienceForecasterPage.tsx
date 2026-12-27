@@ -359,7 +359,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
             flexWrap: "wrap",
             gap: "10px",
             fontSize: "11px",
-            fontFamily: "'Space Mono', monospace",
+            fontFamily: "var(--type-ui)",
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "14px", flexWrap: "wrap" }}>
@@ -490,7 +490,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                     <tr key={idx} style={{ borderBottom: "1px solid rgba(255, 255, 255, 0.04)" }}>
                       <td style={{ padding: "6px 8px", fontWeight: 700, color: "#102d40" }}>{p.output_domain}</td>
                       <td style={{ padding: "6px 8px", color: "#456074" }}>{p.data_sources.join(", ")}</td>
-                      <td style={{ padding: "6px 8px", fontFamily: "'Space Mono', monospace", color: "#005f5b" }}>{p.dataset_collection}</td>
+                      <td style={{ padding: "6px 8px", fontFamily: "var(--type-ui)", color: "#005f5b" }}>{p.dataset_collection}</td>
                       <td style={{ padding: "6px 8px" }}>{p.model_version}</td>
                       <td style={{ padding: "6px 8px" }}>{p.processing_latency_ms}ms</td>
                       <td style={{ padding: "6px 8px" }}>
@@ -939,7 +939,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                   alignItems: "center",
                   zIndex: 10,
                   fontSize: "11px",
-                  fontFamily: "'Space Mono', monospace",
+                  fontFamily: "var(--type-ui)",
                   color: "#456074",
                 }}
               >
@@ -1019,7 +1019,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
 
                 {/* Ocean Area */}
                 <rect x="0" y="0" width="200" height="460" fill="#c3e3ef" />
-                <text x="30" y="240" fill="#334155" fontSize="13" fontFamily="'Space Mono', monospace" letterSpacing="4">
+                <text x="30" y="240" fill="#334155" fontSize="13" fontFamily="var(--type-ui)" letterSpacing="4">
                   {activePreset.basin.toUpperCase()}
                 </text>
 
@@ -1033,7 +1033,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                       strokeWidth="1.5"
                       strokeDasharray="4 3"
                     />
-                    <text x="210" y="55" fill="#005851" fontSize="9" fontFamily="'Space Mono', monospace">
+                    <text x="210" y="55" fill="#005851" fontSize="9" fontFamily="var(--type-ui)">
                       SURGE CONTOUR (+{data?.surge_and_runoff.peak_surge_height_m}m MSL)
                     </text>
                   </g>
@@ -1087,7 +1087,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                         fill={isSelected ? "#102d40" : "#375468"}
                         fontSize="9.5"
                         fontWeight={isSelected ? 700 : 500}
-                        fontFamily="'Space Mono', monospace"
+                        fontFamily="var(--type-ui)"
                       >
                         {item.name.split("·")[0].split("220kV")[0].trim()}
                       </text>
@@ -1098,7 +1098,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                 {/* Storm Eye Coordinate */}
                 <circle cx="120" cy="180" r="14" fill="rgba(239, 68, 68, 0.3)" stroke="#ef4444" strokeWidth="2" />
                 <circle cx="120" cy="180" r="4" fill="#ffffff" />
-                <text x="140" y="185" fill="#931a2c" fontSize="10" fontWeight="bold" fontFamily="'Space Mono', monospace">
+                <text x="140" y="185" fill="#931a2c" fontSize="10" fontWeight="bold" fontFamily="var(--type-ui)">
                   CYCLONE EYE ({activePreset.max_wind_kmh} km/h)
                 </text>
               </svg>
@@ -1505,7 +1505,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                   borderRadius: "4px",
                   color: "#19374a",
                   fontSize: "11px",
-                  fontFamily: selectedLang === "en" ? "'Space Mono', monospace" : "inherit",
+                  fontFamily: selectedLang === "en" ? "var(--type-ui)" : "inherit",
                   padding: "10px",
                   lineHeight: "1.55",
                   resize: "none",
@@ -1743,7 +1743,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                     }}
                   >
                     {/* Drone Telemetry HUD */}
-                    <div style={{ display: "flex", justifyContent: "space-between", fontSize: "10px", fontFamily: "'Space Mono', monospace", color: "#005f5b", marginBottom: "12px" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", fontSize: "10px", fontFamily: "var(--type-ui)", color: "#005f5b", marginBottom: "12px" }}>
                       <span>ALT: {droneReport.drone_telemetry.altitude_agl_m}m AGL</span>
                       <span>GIMBAL: {droneReport.drone_telemetry.gimbal_pitch_deg}°</span>
                       <span>FIX: {droneReport.drone_telemetry.gps_fix}</span>
@@ -1921,7 +1921,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                 overflowY: "auto",
                 boxShadow: "0 25px 60px rgba(0,0,0,0.9)",
                 padding: "32px",
-                fontFamily: "'Outfit', sans-serif",
+                fontFamily: "var(--type-ui)",
               }}
             >
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", borderBottom: "2px solid #0f172a", paddingBottom: "14px", marginBottom: "18px" }}>
@@ -2125,7 +2125,7 @@ export const ResilienceForecasterPage: React.FC<ResilienceForecasterPageProps> =
                       borderRadius: "6px",
                       padding: "16px",
                       fontSize: "11px",
-                      fontFamily: "'Space Mono', monospace",
+                      fontFamily: "var(--type-ui)",
                       color: "#005f5b",
                       overflowX: "auto",
                       maxHeight: "420px",

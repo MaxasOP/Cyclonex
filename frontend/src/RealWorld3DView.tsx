@@ -1071,7 +1071,7 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
           <span style={{ fontSize: "13px", fontWeight: 800, color: "#8b5cf6", letterSpacing: "0.5px" }}>
             📍 CYCLONEX &bull; 3D CITY DIGITAL TWIN
           </span>
-          <span style={{ fontSize: "11px", color: "#94a3b8", fontFamily: "monospace" }}>
+          <span style={{ fontSize: "11px", color: "#94a3b8", fontFamily: "var(--type-ui)" }}>
             {center.lat.toFixed(4)}° N, {center.lng.toFixed(4)}° E &bull; Alt: {telemetry.eyeAltM}m &bull; Pitch: {telemetry.tiltDeg}°
           </span>
         </div>
@@ -1850,7 +1850,7 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
             borderRadius: "10px",
             padding: "10px 14px",
             fontSize: "10.5px",
-            fontFamily: "monospace",
+            fontFamily: "var(--type-ui)",
             color: "#cbd5e1",
             lineHeight: 1.6,
             minWidth: "210px",

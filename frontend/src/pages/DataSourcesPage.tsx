@@ -174,7 +174,7 @@ export default function DataSourcesPage() {
           </div>
 
           <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-            <span style={{ fontSize: "11px", fontFamily: "'Space Mono', monospace", color: "#00624c", display: "flex", alignItems: "center", gap: "6px" }}>
+            <span style={{ fontSize: "11px", fontFamily: "var(--type-ui)", color: "#00624c", display: "flex", alignItems: "center", gap: "6px" }}>
               <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#10b981" }} />
               REFERENCE CATALOGUE
             </span>
@@ -192,10 +192,10 @@ export default function DataSourcesPage() {
           overflow: "hidden"
         }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px", borderBottom: "1px solid rgba(255,255,255,0.06)", paddingBottom: "10px" }}>
-            <span style={{ fontSize: "11px", fontWeight: 700, fontFamily: "'Space Mono', monospace", color: "#005f5b" }}>
+            <span style={{ fontSize: "11px", fontWeight: 700, fontFamily: "var(--type-ui)", color: "#005f5b" }}>
               DATA INGESTION BUS ARCHITECTURE
             </span>
-            <span style={{ fontSize: "10.5px", color: "#415e70", fontFamily: "'Space Mono', monospace" }}>
+            <span style={{ fontSize: "10.5px", color: "#415e70", fontFamily: "var(--type-ui)" }}>
               CLICK ANY SOURCE TO INSPECT PACKET SPECIFICATION
             </span>
           </div>
@@ -230,10 +230,10 @@ export default function DataSourcesPage() {
                       strokeWidth={isSelected ? 1.8 : 1}
                     />
                     <circle cx="24" cy={y + 1} r="4" fill={s.flowColor} />
-                    <text x="36" y={y - 3} fill="#153c50" fontSize="9.5" fontWeight="bold" fontFamily="'Space Mono', monospace">
+                    <text x="36" y={y - 3} fill="#153c50" fontSize="9.5" fontWeight="bold" fontFamily="var(--type-ui)">
                       {s.name.split(" ")[0]}
                     </text>
-                    <text x="36" y={y + 10} fill="#153c50" fontSize="8" fontFamily="'Space Mono', monospace">
+                    <text x="36" y={y + 10} fill="#153c50" fontSize="8" fontFamily="var(--type-ui)">
                       {s.provider} &middot; {s.cadence.split(" ")[0]}
                     </text>
 
@@ -264,12 +264,12 @@ export default function DataSourcesPage() {
                   filter="drop-shadow(0 0 16px rgba(56, 189, 248, 0.25))"
                 />
                 <circle cx="70" cy="35" r="14" fill="rgba(56, 189, 248, 0.1)" stroke="#8b5cf6" strokeWidth="1.5" />
-                <text x="70" y="39" textAnchor="middle" fill="#153c50" fontSize="10" fontWeight="bold" fontFamily="'Space Mono', monospace">X</text>
+                <text x="70" y="39" textAnchor="middle" fill="#153c50" fontSize="10" fontWeight="bold" fontFamily="var(--type-ui)">X</text>
                 
-                <text x="70" y="65" textAnchor="middle" fill="#153c50" fontSize="11" fontWeight="bold" fontFamily="'Space Mono', monospace">CYCLONEX</text>
-                <text x="70" y="80" textAnchor="middle" fill="#153c50" fontSize="8" fontFamily="'Space Mono', monospace">NORMALIZATION</text>
-                <text x="70" y="93" textAnchor="middle" fill="#153c50" fontSize="8" fontWeight="bold" fontFamily="'Space Mono', monospace">200m GRID ENGINE</text>
-                <text x="70" y="106" textAnchor="middle" fill="#153c50" fontSize="7.5" fontFamily="'Space Mono', monospace">LATENCY: &lt; 1.8s</text>
+                <text x="70" y="65" textAnchor="middle" fill="#153c50" fontSize="11" fontWeight="bold" fontFamily="var(--type-ui)">CYCLONEX</text>
+                <text x="70" y="80" textAnchor="middle" fill="#153c50" fontSize="8" fontFamily="var(--type-ui)">NORMALIZATION</text>
+                <text x="70" y="93" textAnchor="middle" fill="#153c50" fontSize="8" fontWeight="bold" fontFamily="var(--type-ui)">200m GRID ENGINE</text>
+                <text x="70" y="106" textAnchor="middle" fill="#153c50" fontSize="7.5" fontFamily="var(--type-ui)">LATENCY: &lt; 1.8s</text>
               </g>
             </svg>
 
@@ -277,7 +277,7 @@ export default function DataSourcesPage() {
             <div style={{ background: "var(--bg-surface-elevated)", border: "1px solid rgba(255, 255, 255, 0.08)", padding: "16px", borderRadius: "3px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
                 <span style={{ fontSize: "13px", fontWeight: 700, color: "#102d40" }}>{activeSource.name}</span>
-                <span style={{ fontSize: "10px", fontFamily: "'Space Mono', monospace", color: "var(--text-primary)", border: `1px solid ${activeSource.flowColor}`, padding: "1px 6px", borderRadius: "2px" }}>
+                <span style={{ fontSize: "10px", fontFamily: "var(--type-ui)", color: "var(--text-primary)", border: `1px solid ${activeSource.flowColor}`, padding: "1px 6px", borderRadius: "2px" }}>
                   {activeSource.status}
                 </span>
               </div>
@@ -289,7 +289,7 @@ export default function DataSourcesPage() {
                 {activeSource.description}
               </p>
 
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px", fontSize: "10.5px", fontFamily: "'Space Mono', monospace" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px", fontSize: "10.5px", fontFamily: "var(--type-ui)" }}>
                 <div style={{ padding: "6px 8px", background: "var(--bg-surface-elevated)", border: "1px solid rgba(255,255,255,0.05)" }}>
                   <div style={{ color: "#415e70", fontSize: "9px" }}>RESOLUTION</div>
                   <div style={{ color: "#29495e" }}>{activeSource.resolution}</div>
@@ -319,7 +319,7 @@ export default function DataSourcesPage() {
               <Database size={13} style={{ color: "#005f5b" }} />
               <span>EARTH OBSERVATION DATA FEEDS SPECIFICATION</span>
             </div>
-            <span style={{ fontSize: "11px", fontFamily: "'Space Mono', monospace", color: "#415e70" }}>
+            <span style={{ fontSize: "11px", fontFamily: "var(--type-ui)", color: "#415e70" }}>
               5 CATALOGUE ENTRIES
             </span>
           </div>
@@ -350,12 +350,12 @@ export default function DataSourcesPage() {
                     {s.name}
                   </td>
                   <td>{s.provider}</td>
-                  <td style={{ fontFamily: "'Space Mono', monospace" }}>{s.spectrum}</td>
-                  <td style={{ fontFamily: "'Space Mono', monospace" }}>{s.resolution}</td>
-                  <td style={{ fontFamily: "'Space Mono', monospace", color: "#005f5b" }}>{s.cadence}</td>
-                  <td style={{ fontFamily: "'Space Mono', monospace", color: "#00624c" }}>{s.latency}</td>
+                  <td style={{ fontFamily: "var(--type-ui)" }}>{s.spectrum}</td>
+                  <td style={{ fontFamily: "var(--type-ui)" }}>{s.resolution}</td>
+                  <td style={{ fontFamily: "var(--type-ui)", color: "#005f5b" }}>{s.cadence}</td>
+                  <td style={{ fontFamily: "var(--type-ui)", color: "#00624c" }}>{s.latency}</td>
                   <td>
-                    <span style={{ color: "#00624c", fontWeight: 700, fontFamily: "'Space Mono', monospace", fontSize: "10.5px" }}>
+                    <span style={{ color: "#00624c", fontWeight: 700, fontFamily: "var(--type-ui)", fontSize: "10.5px" }}>
                       {s.status}
                     </span>
                   </td>
@@ -404,10 +404,10 @@ export default function DataSourcesPage() {
 
               {activeEndpoint.samplePayload && (
                 <div style={{ marginBottom: "12px" }}>
-                  <div style={{ fontSize: "10px", color: "#415e70", fontFamily: "'Space Mono', monospace", marginBottom: "4px" }}>
+                  <div style={{ fontSize: "10px", color: "#415e70", fontFamily: "var(--type-ui)", marginBottom: "4px" }}>
                     REQUEST BODY (JSON):
                   </div>
-                  <pre style={{ margin: 0, padding: "10px", background: "var(--bg-surface-elevated)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "3px", fontSize: "11px", color: "#005f5b", fontFamily: "'Space Mono', monospace" }}>
+                  <pre style={{ margin: 0, padding: "10px", background: "var(--bg-surface-elevated)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "3px", fontSize: "11px", color: "#005f5b", fontFamily: "var(--type-ui)" }}>
                     {activeEndpoint.samplePayload}
                   </pre>
                 </div>
@@ -427,7 +427,7 @@ export default function DataSourcesPage() {
 
             <div>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "4px" }}>
-                <span style={{ fontSize: "10px", color: "#415e70", fontFamily: "'Space Mono', monospace" }}>
+                <span style={{ fontSize: "10px", color: "#415e70", fontFamily: "var(--type-ui)" }}>
                   HTTP RESPONSE
                 </span>
                 <button
@@ -448,7 +448,7 @@ export default function DataSourcesPage() {
                 borderRadius: "3px",
                 fontSize: "11px",
                 color: "#00624c",
-                fontFamily: "'Space Mono', monospace",
+                fontFamily: "var(--type-ui)",
                 minHeight: "140px", maxHeight: "430px", overflowY: "auto",
                 overflowX: "auto"
               }}>

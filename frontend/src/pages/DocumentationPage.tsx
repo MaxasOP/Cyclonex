@@ -53,7 +53,7 @@ export default function DocumentationPage() {
           
           {/* Sticky Left TOC */}
           <aside style={{ position: "sticky", top: "24px" }}>
-            <div style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#475569", marginBottom: "12px", fontFamily: "'Space Mono', monospace" }}>
+            <div style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#475569", marginBottom: "12px", fontFamily: "var(--type-ui)" }}>
               TABLE OF CONTENTS
             </div>
 

@@ -484,7 +484,7 @@ function buildCellPopupHtml(p: Record<string, unknown>): string {
   const cellColor = popupColor(p.colour, "#75c9f1");
   const isLand = String(p.land_type || "LAND") !== "OCEAN";
 
-  return `<div style="min-width: 280px; font-family: -apple-system, system-ui, sans-serif;">
+  return `<div style="min-width: 280px; font-family: var(--type-ui);">
     <div style="background: ${cellColor}; color: #0a1a2e; padding: 8px 10px; border-radius: 6px 6px 0 0; margin: -10px -10px 8px -10px; font-weight: 700; font-size: 0.95rem;">
       🌀 Cell damage screening
     </div>
@@ -874,7 +874,7 @@ export default function RiskMap({
             }}
           >
             <Popup>
-              <div style={{ fontFamily: "-apple-system, system-ui, sans-serif", fontSize: "0.82rem" }}>
+              <div style={{ fontFamily: "var(--type-ui)", fontSize: "0.82rem" }}>
                 <strong style={{ color: "#ffab40" }}>Illustrative forecast corridor</strong>
                 <div style={{ marginTop: "4px", color: "#d7e5f5", lineHeight: 1.4 }}>
                   Model error estimates by horizon (uncalibrated):
@@ -925,7 +925,7 @@ export default function RiskMap({
               const windKph = (props.wind_kph || 0).toFixed(0);
               const landType = props.land_type || "LAND";
               const isOcean = landType === "OCEAN";
-              const tooltipText = `<div style="font-family: -apple-system, system-ui, sans-serif; font-size: 0.78rem;">
+              const tooltipText = `<div style="font-family: var(--type-ui); font-size: 0.78rem;">
                 <div style="font-weight: 700; color: ${props.colour || '#75c9f1'}; margin-bottom: 2px;">⚡ ${scorePct}% damage</div>
                 <div style="color: #d6e3f5;">💨 ${windKph} km/h · ${landType}</div>
                 <div style="color: #8fa4bf; font-size: 0.7rem; margin-top: 2px;">Click for full analysis</div>
@@ -1104,7 +1104,7 @@ export default function RiskMap({
               const damageScore = props.damage_score;
               const damagePct = damageScore !== null && damageScore !== undefined ? (damageScore * 100).toFixed(1) + "%" : "Unavailable";
               layer.bindPopup(
-                `<div style="min-width: 240px; font-family: -apple-system, system-ui, sans-serif;">
+                `<div style="min-width: 240px; font-family: var(--type-ui);">
                   <div style="background: ${bColor}; color: #ffffff; padding: 8px 10px; border-radius: 6px 6px 0 0; margin: -10px -10px 8px -10px; font-weight: 700; font-size: 0.95rem;">
                     ${escapeLabel(props.name || "Building Footprint")}
                   </div>
@@ -1154,7 +1154,7 @@ export default function RiskMap({
             onEachFeature={(feature, layer) => {
               const props = feature.properties || {};
               layer.bindPopup(
-                `<div style="min-width: 220px; font-family: -apple-system, system-ui, sans-serif;">
+                `<div style="min-width: 220px; font-family: var(--type-ui);">
                   <div style="background: ${popupColor(props.zone_colour, "#6b7f99")}; color: #0a1a2e; padding: 6px 10px; border-radius: 4px 4px 0 0; font-weight: 700; font-size: 0.9rem;">
                     Land-Use: ${escapeLabel(props.zone_label || "Unclassified Zone")}
                   </div>
@@ -1191,7 +1191,7 @@ export default function RiskMap({
             pathOptions={{ color: "#06b6d4", weight: 5, dashArray: "10, 6", opacity: 0.88 }}
           >
             <Popup>
-              <div style={{ fontFamily: "-apple-system, system-ui, sans-serif", minWidth: "230px" }}>
+              <div style={{ fontFamily: "var(--type-ui)", minWidth: "230px" }}>
                 <div style={{ fontWeight: 700, color: "#06b6d4", fontSize: "0.9rem", marginBottom: "6px" }}>
                   🌊 {wall.name}
                 </div>
@@ -1215,7 +1215,7 @@ export default function RiskMap({
             pathOptions={{ fillColor: "#22c55e", color: "#16a34a", weight: 2, fillOpacity: 0.28, dashArray: "4, 4" }}
           >
             <Popup>
-              <div style={{ fontFamily: "-apple-system, system-ui, sans-serif", minWidth: "230px" }}>
+              <div style={{ fontFamily: "var(--type-ui)", minWidth: "230px" }}>
                 <div style={{ fontWeight: 700, color: "#22c55e", fontSize: "0.9rem", marginBottom: "6px" }}>
                   🌿 {bio.name}
                 </div>
@@ -1240,7 +1240,7 @@ export default function RiskMap({
             pathOptions={{ fillColor: "#a16207", color: "#fbbf24", weight: 3, fillOpacity: 0.92 }}
           >
             <Popup>
-              <div style={{ fontFamily: "-apple-system, system-ui, sans-serif", minWidth: "240px" }}>
+              <div style={{ fontFamily: "var(--type-ui)", minWidth: "240px" }}>
                 <div style={{ fontWeight: 700, color: "#fbbf24", fontSize: "0.9rem", marginBottom: "6px", borderBottom: "1px solid rgba(255,255,255,0.1)", paddingBottom: "4px" }}>
                   🪖 {depot.battalion}
                 </div>
@@ -1265,7 +1265,7 @@ export default function RiskMap({
             pathOptions={{ color: "#f59e0b", weight: 4.5, dashArray: "14, 6", opacity: 0.9 }}
           >
             <Popup>
-              <div style={{ fontFamily: "-apple-system, system-ui, sans-serif", minWidth: "240px" }}>
+              <div style={{ fontFamily: "var(--type-ui)", minWidth: "240px" }}>
                 <div style={{ fontWeight: 700, color: "#f59e0b", fontSize: "0.9rem", marginBottom: "6px" }}>
                   🚨 {corridor.name}
                 </div>
@@ -1308,7 +1308,7 @@ export default function RiskMap({
             }}
           >
             <Popup>
-              <div style={{ fontFamily: "-apple-system, system-ui, sans-serif", minWidth: "190px" }}>
+              <div style={{ fontFamily: "var(--type-ui)", minWidth: "190px" }}>
                 <div style={{ fontWeight: 800, color: "#ff9100", fontSize: "0.92rem", marginBottom: "4px" }}>
                   {t.label}
                 </div>
@@ -1349,7 +1349,7 @@ export default function RiskMap({
           }}
         >
           <Popup>
-            <div style={{ fontFamily: "-apple-system, system-ui, sans-serif", minWidth: "220px" }}>
+            <div style={{ fontFamily: "var(--type-ui)", minWidth: "220px" }}>
               <div style={{ fontWeight: 800, color: "#ff6b5b", fontSize: "0.95rem", marginBottom: "4px" }}>
                 {activeEyePoint.label}
               </div>
