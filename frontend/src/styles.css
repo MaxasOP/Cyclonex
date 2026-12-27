@@ -1934,8 +1934,8 @@ html, body, #root {
   border-bottom: none;
 }
 
-.ai-ml-table tr:hover td {
-  background: rgba(255, 255, 255, 0.02);
+.ai-ml-table tr:is(:hover, :focus-within) td {
+  background: var(--bg-surface-hover);
 }
 
 .accuracy-badge {
@@ -2615,8 +2615,8 @@ html, body, #root {
   border-bottom: none;
 }
 
-.benchmark-table tr:hover td {
-  background: rgba(255, 255, 255, 0.02);
+.benchmark-table tr:is(:hover, :focus-within) td {
+  background: var(--bg-surface-hover);
 }
 
 .table-action-btn {
@@ -2920,8 +2920,8 @@ html, body, #root {
   color: #e2e8f0;
 }
 
-.forecast-table tr:hover td {
-  background: rgba(30, 41, 59, 0.4);
+.forecast-table tr:is(:hover, :focus-within) td {
+  background: var(--bg-surface-hover);
 }
 
 /* ==========================================================================
@@ -3730,9 +3730,8 @@ html, body, #root {
   color: #cbd5e1;
 }
 
-.saas-data-table tr:hover td {
-  background: rgba(255, 255, 255, 0.02);
-  color: #f8fafc;
+.saas-data-table tr:is(:hover, :focus-within) td {
+  background: var(--bg-surface-hover);
 }
 
 .saas-panel-card {
@@ -4392,9 +4391,8 @@ html, body, #root {
   color: #cbd5e1;
 }
 
-.op-ledger-table tr:hover td {
-  background: rgba(255, 255, 255, 0.015);
-  color: #ffffff;
+.op-ledger-table tr:is(:hover, :focus-within) td {
+  background: var(--bg-surface-hover);
 }
 
 /* 12.7 Editorial Landing Layout */

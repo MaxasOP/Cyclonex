@@ -1,6 +1,7 @@
 @media screen {
   :root[data-theme="light"] {
     color-scheme: light;
+    --bg-surface-hover:#e9f5f4;
     --bg-app:#f5f9fb; --bg-input:#f4f8fa; --bg-surface-elevated:#edf5f7;
     --text-primary:#102d40; --text-secondary:#284759; --text-muted:#486273; --text-dim:#506979;
     --accent-cyan:#006e67; --accent-blue:#006e67; --accent-blue-dark:#005650;
@@ -15,6 +16,7 @@
     color:var(--text-primary); background:white; border-color:var(--border-subtle);
   }
   .saas-shell .saas-top-bar {min-height:58px}
+  .saas-shell .saas-top-bar:focus-within {position:relative;z-index:1500}
   .saas-shell .saas-breadcrumb-item {font:bold 21px var(--font-sans);color:var(--text-primary);text-decoration:none;letter-spacing:-.7px}
   .saas-shell .saas-breadcrumb-active {font-size:14px}
   .saas-shell .saas-rail-brand {background:none;border:0}
@@ -58,6 +60,23 @@
   .saas-shell button:active:not(:disabled) {transform:scale(.98)}
   .saas-shell :is(button,a,input,select,textarea):focus-visible {outline:3px solid #00736a;outline-offset:2px}
   .saas-shell .tactical-input-box:focus-within {border-color:var(--accent-cyan);box-shadow:0 0 0 2px #09887730}
+  .saas-shell .saas-search-dropdown {
+    background:white;border-color:var(--border-medium);box-shadow:0 12px 32px #102d4024;
+  }
+  .saas-shell .saas-search-item {color:var(--text-primary)}
+  .saas-shell .saas-search-item .badge {background:#e3f5f1;color:#005650}
+  .saas-shell :is(.saas-search-item,.saas-tile,.op-step-node,.op-pipeline-step-btn,.op-workspace-row):is(:hover,:focus-within) {
+    background:var(--bg-surface-hover);color:var(--text-primary);
+  }
+  .saas-shell :is(.op-link-action,.op-tool-btn,.op-drawer-close,.saas-breadcrumb-item):is(:hover,:focus-visible) {
+    color:#005650;
+  }
+  .saas-shell :is(.op-layer-tab,.op-btn-secondary,.timeline-step-btn,.tactical-mode-btn,.dock-btn,.saas-action-btn):not(.active,.primary,:disabled):is(:hover,:focus-visible) {
+    background:#def3ef;color:#004f49;border-color:#78aaa4;
+  }
+  .saas-shell :is(.op-layer-tab,.timeline-step-btn,.tactical-mode-btn,.dock-btn).active:is(:hover,:focus-visible) {
+    background:#005650;color:white;border-color:#005650;
+  }
   @media (hover:hover) and (pointer:fine) {
     .saas-shell :is(.saas-action-btn.primary,.op-btn-primary,.tactical-recalc-btn):hover:not(:disabled) {background:#005650;color:white}
     .saas-shell :is(.saas-rail-item,.tactical-secondary-btn,.tactical-action-btn,.dock-btn:not(.active)):hover {background:#def3ef;color:#004f49}
@@ -73,6 +92,7 @@
   .saas-shell :is(.op-workspace-name,.op-pipeline-step-label) {color:var(--text-primary)}
   .saas-shell .op-pipeline-step-btn.active {background:#ddf4ef;border-color:var(--accent-cyan)}
   .saas-shell .op-ledger-table td {color:var(--text-primary)}
+  .saas-shell .op-step-desc {color:var(--text-muted)}
   .saas-shell .op-editorial-header {display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .saas-shell .op-editorial-header > div {flex-wrap:wrap;max-width:100%}
   .saas-shell .op-section-desc a,.news-drawer a {color:#005e61}

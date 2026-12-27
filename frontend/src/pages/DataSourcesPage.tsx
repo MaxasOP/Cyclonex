@@ -388,7 +388,7 @@ export default function DataSourcesPage() {
                 }}
                 style={{ padding: "6px 12px", fontSize: "11px" }}
               >
-                <span style={{ color: ep.method === "GET" ? "#00624c" : "#005f5b", marginRight: "6px", fontWeight: 800 }}>
+                <span style={{ color: activeEndpointIdx === idx ? "inherit" : "#005f5b", marginRight: "6px", fontWeight: 800 }}>
                   {ep.method}
                 </span>
                 {ep.path}
