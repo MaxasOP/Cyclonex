@@ -611,6 +611,13 @@ export default function App() {
         return;
       }
     }
+    const sourcePreset = Object.values(presets).find(p => p.name === scenarioName);
+    if (sourcePreset && [latStr, lonStr, windStr, pressureStr, headingStr, speedStr].some(
+      (v, i) => Number(v) !== Number([sourcePreset.lat, sourcePreset.lon, sourcePreset.wind, sourcePreset.pressure, sourcePreset.heading, sourcePreset.speed][i])
+    )) {
+      scenarioName = presets.custom.name;
+      setSelectedPreset("custom");
+    }
     const requestId = ++pipelineRequest.current;
     setLoading(true);
     setError("");
@@ -773,7 +780,7 @@ export default function App() {
     if (!mlResult) return [];
     return ([6, 12, 24] as const).map(hours => {
       const point = mlResult[`forecast_${hours}h`];
-      return { lat: point.centre_lat, lng: point.centre_lon, label: `+${hours}h forecast`, uncertaintyKm: point.track_uncertainty_km };
+      return { lat: point.centre_lat, lng: point.centre_lon, label: `+${hours}h forecast`, windSpeedKph: point.max_sustained_wind_kph, pressureHpa: point.central_pressure_hpa, uncertaintyKm: point.track_uncertainty_km };
     });
   }, [mlResult]);
 
@@ -897,7 +904,7 @@ export default function App() {
             <span className="saas-breadcrumb-separator">/</span>
             <span className="saas-breadcrumb-active">
               {currentView === "landing" ? "Overview" :
-               currentView === "app" ? "Tactical Hazard Map" :
+               currentView === "app" ? (viewDimension === "globe" ? "Storm globe" : viewDimension === "real3d" ? "3D terrain" : "Tactical Hazard Map") :
                currentView === "ai-lab" ? "AI Satellite Lab" :
                currentView === "forecast" ? "Holland Wind Forecast" :
                currentView === "evacuation" ? "Shelters & Evacuation" :
@@ -1318,6 +1325,7 @@ export default function App() {
                     zones={zones}
                     sheltersPlan={sheltersPlan}
                     trajectory={trajectoryPoints}
+                    storm={{ windSpeedKph: Number(form.wind), pressureHpa: Number(form.pressure), preset: selectedPreset, loading }}
                     headingDeg={Number(form.heading)}
                     speedKph={Number(form.speed)}
                     analysisMode={analysisMode}

@@ -18,7 +18,6 @@ const RealWorld3DView = lazy(() => import("./RealWorld3DView"));
 const Globe3DView = lazy(() => import("./Globe3DView"));
 import type { BuildingFeature, RiskFeature, FullCellAnalysis, ZoneFeature, EvacuationPlan } from "./api";
 import {
-  NATIONAL_CYCLONE_SHELTERS,
   COASTAL_DEFENSE_SEAWALLS,
   MANGROVE_BIOSHIELDS,
   NDRF_STAGING_DEPOTS,
@@ -258,7 +257,8 @@ type RiskMapProps = {
   buildings: BuildingFeature[];
   zones?: ZoneFeature[];
   sheltersPlan?: EvacuationPlan | null;
-  trajectory?: { lat: number; lng: number; label: string; uncertaintyKm?: number | null }[];
+  trajectory?: { lat: number; lng: number; label: string; windSpeedKph: number; pressureHpa: number; uncertaintyKm?: number | null }[];
+  storm: { windSpeedKph: number; pressureHpa: number; preset: string; loading: boolean };
   headingDeg?: number;
   speedKph?: number;
   analysisMode?: MapAnalysisMode;
@@ -579,6 +579,7 @@ export default function RiskMap({
   viewDimension: viewDimensionProp,
   onViewDimensionChange: onViewDimensionChangeProp,
   onSelectCell,
+  storm,
   locationName,
   onSelectPreset,
   onCustomLocationChange,
@@ -604,11 +605,16 @@ export default function RiskMap({
   const viewDimension = viewDimensionProp ?? internalViewDimension;
   const setViewDimension = onViewDimensionChangeProp ?? setInternalViewDimension;
 
-  // Assemble full trajectory waypoints: [0h (Live), +6h, +12h, +24h]
+  // Assemble full trajectory waypoints: [0h (input), +6h, +12h, +24h]
   const allWaypoints = [
     { lat: center.lat, lng: center.lng, label: "0h scenario eye" },
     ...(trajectory || []),
   ];
+
+  useEffect(() => {
+    setIsPlaying(false);
+    setPlaybackIndex(0);
+  }, [center.lat, center.lng, trajectory, viewDimension]);
 
   // Auto playback loop
   useEffect(() => {
@@ -770,7 +776,7 @@ export default function RiskMap({
                   setIsPlaying(false);
                 }}
               >
-                {idx === 0 ? "0h Live" : wp.label.replace("Forecast", "").trim()}
+                {idx === 0 ? "0h input" : wp.label.replace(/forecast/i, "").trim()}
               </button>
             ))}
           </div>
@@ -783,14 +789,16 @@ export default function RiskMap({
 
       {/* 3D Real-World City & Buildings */}
       {viewDimension === "real3d" && (
-        <Suspense fallback={<div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", backgroundColor: "#070c14", color: "#8fa4bf" }}>Loading 3D view...</div>}>
+        <Suspense fallback={<div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", backgroundColor: "#f3f8fa", color: "#102d40" }}>Loading 3D view...</div>}>
           <RealWorld3DView
             center={center}
             locationName={locationName}
             features={features}
             buildings={buildings}
             sheltersPlan={sheltersPlan}
-            speedKph={speedKph}
+            speedKph={storm.windSpeedKph}
+            pressureHpa={storm.pressureHpa}
+            forwardSpeed={speedKph}
             headingDeg={headingDeg}
             onExitReal3D={() => setViewDimension("2d")}
             onSelectPreset={onSelectPreset}
@@ -801,15 +809,12 @@ export default function RiskMap({
 
       {/* 3D Planetary Globe */}
       {viewDimension === "globe" && (
-        <Suspense fallback={<div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", backgroundColor: "#070c14", color: "#8fa4bf" }}>Loading globe...</div>}>
+        <Suspense fallback={<div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", backgroundColor: "#f3f8fa", color: "#102d40" }}>Loading globe...</div>}>
           <Globe3DView
             center={center}
             trajectory={trajectory}
-            headingDeg={headingDeg}
-            speedKph={speedKph}
+            storm={storm}
             locationName={locationName}
-            shelterNodes={NATIONAL_CYCLONE_SHELTERS}
-            ndrfDepots={NDRF_STAGING_DEPOTS}
             onExit3DGlobe={() => setViewDimension("2d")}
             onSelectPreset={onSelectPreset}
           />

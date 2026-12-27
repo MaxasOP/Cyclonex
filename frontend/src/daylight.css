@@ -147,3 +147,22 @@
 .saas-shell .tactical-box-input {font-size:15px}
 .saas-shell .tactical-mode-btn {font-size:11px}
 .saas-shell :is(.op-section-desc,.sat-review) {line-height:1.55}
+.real-world-3d-container {container-type:inline-size;color:#102d40}
+.city-toolbar button {min-height:28px}
+.city-layers {max-height:calc(100% - 140px);overflow:auto}
+.city-modal>div {max-height:100%!important;overflow:auto}
+@container (max-width:1050px){
+ .city-toolbar>div:first-child {display:none!important}
+ .city-toolbar>div {width:100%;justify-content:space-between}
+}
+@container (max-width:660px){
+ .city-toolbar {inset:6px 6px auto!important;padding:6px!important}
+ .city-toolbar>div>div:first-child {width:100%;justify-content:space-between}
+ .city-toolbar button {padding:4px 6px!important}
+ .city-layers {top:98px!important;left:6px!important;max-height:160px;width:min(260px,90%)!important}
+ .city-info {top:auto!important;bottom:45px;right:6px!important}
+ .city-warning {bottom:162px!important;right:6px!important;max-width:260px!important}
+}
+
+.city-modal :is(button,input,select) {font-family:var(--type-ui)}
+@container (max-width:660px){.city-modal [style*="grid-template-columns"] {grid-template-columns:1fr!important}.city-modal>div>div {flex-shrink:0}}

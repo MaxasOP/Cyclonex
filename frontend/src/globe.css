@@ -1,0 +1,33 @@
+.storm-atlas {
+  position:absolute; inset:0; display:grid; grid-template-columns:minmax(0,1fr) 320px;
+  grid-template-rows:100%; background:white; color:#102d40; font:15px/1.45 var(--type-ui);
+}
+.atlas-stage {display:flex;flex-direction:column; background:radial-gradient(ellipse at 50% 40%,#fff,#deedf2);min-height:0}
+.atlas-earth {flex:1;position:relative;min-height:0}
+.atlas-earth :is(canvas,svg) {position:absolute; inset:0; width:100%;height:100%}
+.storm-atlas aside {padding:22px;overflow:auto;border-left:1px solid #cfdee4}
+.storm-atlas :is(button,select) {font:inherit;color:#15374a;background:white;border:1px solid #bacfd6;border-radius:9px;padding:7px 12px;cursor:pointer}
+.storm-atlas button:disabled {opacity:.55;cursor:default}
+.storm-atlas button:hover:not(:disabled) {border-color:#006e67}
+.storm-atlas button[aria-pressed=true] {background:#006e67!important;color:white!important;border-color:#006e67}
+.atlas-controls,.atlas-player,.atlas-player>div,.atlas-modes {display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}
+.atlas-controls {padding:10px}
+.atlas-player {background:white;padding:14px;gap:14px;border-top:1px solid #cfdee4}
+.atlas-player button {min-width:48px}
+.atlas-player>div:last-child button:nth-child(2) {min-width:84px}
+.atlas-modes button {flex:1}
+.storm-atlas label,.storm-atlas small {display:block;margin:24px 0 10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#00645d}
+.storm-atlas label select {display:block;margin-top:6px;width:100%;font-size:16px}
+.storm-atlas h2 {font:normal 32px/1.08 var(--type-display);margin:0}
+.storm-atlas p {color:#405b6b;margin:12px 0}
+.storm-atlas dl {display:grid;grid-template-columns:1fr auto;gap:12px;padding:18px 0;border-block:1px solid #cfdee4}
+.storm-atlas dd {margin:0;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:900px){
+ .storm-atlas {display:block;overflow:auto}
+ .atlas-stage {height:clamp(420px,60dvh,620px)}
+ .storm-atlas aside {border:0;padding:14px}
+ .storm-atlas :is(button,select) {padding:7px 9px;font-size:14px}
+ .atlas-player {gap:6px;padding:8px}
+ .atlas-player button {min-width:36px}
+ .storm-atlas label,.storm-atlas small {margin-top:12px}
+}

@@ -1,0 +1,45 @@
+export const illustrativeTracks = {
+  nisarga: [
+    {timeOffsetHours: -72, lat: 11.5, lng: 72.8, windSpeedKph: 45, pressureHpa: 1004, statusType: "genesis"},
+    {timeOffsetHours: -36, lat: 14.8, lng: 71.8, windSpeedKph: 85, pressureHpa: 994, statusType: "intensification"},
+    {timeOffsetHours: -12, lat: 16.8, lng: 72.4, windSpeedKph: 110, pressureHpa: 984, statusType: "intensification"},
+    {timeOffsetHours: 0, lat: 18.35, lng: 72.98, windSpeedKph: 120, pressureHpa: 984, statusType: "landfall"},
+    {timeOffsetHours: 12, lat: 19.4, lng: 74.3, windSpeedKph: 75, pressureHpa: 994, statusType: "inland"},
+    {timeOffsetHours: 24, lat: 21.2, lng: 76.8, windSpeedKph: 45, pressureHpa: 1002, statusType: "dissipation"},
+  ],
+  biparjoy: [
+    {timeOffsetHours: -120, lat: 12.0, lng: 66.0, windSpeedKph: 50, pressureHpa: 1002, statusType: "genesis"},
+    {timeOffsetHours: -48, lat: 18.2, lng: 67.6, windSpeedKph: 165, pressureHpa: 955, statusType: "intensification"},
+    {timeOffsetHours: 0, lat: 23.2, lng: 68.6, windSpeedKph: 140, pressureHpa: 965, statusType: "landfall"},
+    {timeOffsetHours: 24, lat: 25.5, lng: 71.8, windSpeedKph: 50, pressureHpa: 996, statusType: "dissipation"},
+  ],
+  dana: [
+    {timeOffsetHours: -48, lat: 14.5, lng: 89.2, windSpeedKph: 55, pressureHpa: 1002, statusType: "genesis"},
+    {timeOffsetHours: -24, lat: 18.2, lng: 88.0, windSpeedKph: 110, pressureHpa: 985, statusType: "intensification"},
+    {timeOffsetHours: 0, lat: 20.85, lng: 86.95, windSpeedKph: 120, pressureHpa: 980, statusType: "landfall"},
+    {timeOffsetHours: 24, lat: 21.8, lng: 85.5, windSpeedKph: 50, pressureHpa: 1000, statusType: "dissipation"},
+  ],
+  amphan: [
+    {timeOffsetHours: -96, lat: 9.8, lng: 86.5, windSpeedKph: 55, pressureHpa: 1004, statusType: "genesis"},
+    {timeOffsetHours: -48, lat: 14.5, lng: 86.8, windSpeedKph: 165, pressureHpa: 940, statusType: "intensification"},
+    {timeOffsetHours: -24, lat: 18.2, lng: 87.2, windSpeedKph: 240, pressureHpa: 920, statusType: "intensification"},
+    {timeOffsetHours: 0, lat: 21.62, lng: 87.51, windSpeedKph: 185, pressureHpa: 950, statusType: "landfall"},
+    {timeOffsetHours: 12, lat: 23.8, lng: 88.5, windSpeedKph: 110, pressureHpa: 978, statusType: "inland"},
+    {timeOffsetHours: 24, lat: 25.5, lng: 89.6, windSpeedKph: 55, pressureHpa: 998, statusType: "dissipation"},
+  ],
+  fani: [
+    {timeOffsetHours: -144, lat: 5.2, lng: 88.5, windSpeedKph: 45, pressureHpa: 1006, statusType: "genesis"},
+    {timeOffsetHours: -72, lat: 12.8, lng: 85.1, windSpeedKph: 160, pressureHpa: 950, statusType: "intensification"},
+    {timeOffsetHours: -24, lat: 16.8, lng: 84.9, windSpeedKph: 215, pressureHpa: 932, statusType: "intensification"},
+    {timeOffsetHours: 0, lat: 19.81, lng: 85.83, windSpeedKph: 185, pressureHpa: 937, statusType: "landfall"},
+    {timeOffsetHours: 12, lat: 21.6, lng: 86.9, windSpeedKph: 90, pressureHpa: 982, statusType: "inland"},
+    {timeOffsetHours: 24, lat: 23.6, lng: 88.2, windSpeedKph: 55, pressureHpa: 996, statusType: "dissipation"},
+  ],
+  hudhud: [
+    {timeOffsetHours: -120, lat: 12.0, lng: 92.5, windSpeedKph: 50, pressureHpa: 1004, statusType: "genesis"},
+    {timeOffsetHours: -48, lat: 15.2, lng: 86.8, windSpeedKph: 150, pressureHpa: 960, statusType: "intensification"},
+    {timeOffsetHours: 0, lat: 17.68, lng: 83.21, windSpeedKph: 185, pressureHpa: 950, statusType: "landfall"},
+    {timeOffsetHours: 12, lat: 19.5, lng: 82.0, windSpeedKph: 80, pressureHpa: 985, statusType: "inland"},
+    {timeOffsetHours: 24, lat: 21.5, lng: 80.5, windSpeedKph: 45, pressureHpa: 1000, statusType: "dissipation"},
+  ],
+}

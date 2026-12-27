@@ -14,7 +14,9 @@ interface RealWorld3DProps {
   features: RiskFeature[];
   buildings: BuildingFeature[];
   sheltersPlan?: EvacuationPlan | null;
-  speedKph?: number;
+  speedKph: number;
+  pressureHpa: number;
+  forwardSpeed: number;
   headingDeg?: number;
   onExitReal3D?: () => void;
   onSelectPreset?: (presetKey: string) => void;
@@ -48,7 +50,7 @@ export default function RealWorld3DView({
   features = [],
   buildings = [],
   sheltersPlan,
-  speedKph = 145,
+  speedKph, pressureHpa, forwardSpeed,
   headingDeg = 315,
   onExitReal3D,
   onSelectPreset,
@@ -62,7 +64,8 @@ export default function RealWorld3DView({
   const buildingListRef = useRef<BuildingDossierInfo[]>([]);
 
   // Debug panel state
-  const [showDebug, setShowDebug] = useState(true);
+  const [mapUnavailable, setMapUnavailable] = useState(false);
+  const [showDebug, setShowDebug] = useState(false);
   const [debugInfo, setDebugInfo] = useState({ featureCount: 0, roadCount: 0, layerActive: false, sourceLoaded: false });
 
   // UI & Simulation State
@@ -370,7 +373,9 @@ export default function RealWorld3DView({
   useEffect(() => {
     if (!mapContainerRef.current) return;
 
-    const map = new MapLibreMap({
+    let map: MapLibreMap;
+    try {
+      map = new MapLibreMap({
       container: mapContainerRef.current,
       style: {
         version: 8,
@@ -576,6 +581,11 @@ export default function RealWorld3DView({
       bearing: currentPreset.oceanBearing || -15,
       maxPitch: 85,
     });
+    } catch {
+      setMapUnavailable(true);
+      return;
+    }
+
 
     map.addControl(new NavigationControl({ visualizePitch: true }), "top-right");
 
@@ -1020,6 +1030,10 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
     }
   };
 
+  if (mapUnavailable) return <div style={{background:"white",color:"#102d40",padding:24,height:"100%"}}>
+    <p>3D rendering is unavailable in this browser. Use the risk map to explore this scenario.</p>
+    <button onClick={onExitReal3D}>Back to risk map</button>
+  </div>;
   return (
     <div
       className="real-world-3d-container"
@@ -1029,7 +1043,7 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
         width: "100%",
         height: "100%",
         overflow: "hidden",
-        backgroundColor: "#030712",
+        backgroundColor: "#eaf3f6",
       }}
     >
       {/* 3D Map Viewport */}
@@ -1047,14 +1061,14 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
       />
 
       {/* Top Telemetry & Global Controls Header */}
-      <div
+      <div className="city-toolbar"
         style={{
           position: "absolute",
           top: "12px",
           left: "14px",
           right: "14px",
           zIndex: 1100,
-          background: "rgba(6, 12, 22, 0.90)",
+          background: "#f6fafb",
           backdropFilter: "blur(16px)",
           border: "1px solid rgba(56, 189, 248, 0.25)",
           borderRadius: "10px",
@@ -1062,44 +1076,44 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          boxShadow: "0 8px 32px rgba(0, 0, 0, 0.6)",
+          boxShadow: "0 8px 32px rgba(20,47,63,.13)",
           gap: "10px",
           flexWrap: "wrap",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-          <span style={{ fontSize: "13px", fontWeight: 800, color: "#8b5cf6", letterSpacing: "0.5px" }}>
-            📍 CYCLONEX &bull; 3D CITY DIGITAL TWIN
+          <span style={{ fontSize: "13px", fontWeight: 800, color: "#006761", letterSpacing: "0.5px" }}>
+            City view
           </span>
-          <span style={{ fontSize: "11px", color: "#94a3b8", fontFamily: "var(--type-ui)" }}>
-            {center.lat.toFixed(4)}° N, {center.lng.toFixed(4)}° E &bull; Alt: {telemetry.eyeAltM}m &bull; Pitch: {telemetry.tiltDeg}°
+          <span style={{ fontSize: "12px", color: "#425c6b", fontFamily: "var(--type-ui)" }}>
+            {center.lat.toFixed(4)}° N, {center.lng.toFixed(4)}° E &bull; Pitch: {telemetry.tiltDeg}°
           </span>
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
           {/* Custom Lat/Lon Direct Input Form */}
-          <div style={{ display: "flex", alignItems: "center", gap: "4px", background: "rgba(15, 23, 42, 0.8)", padding: "2px 6px", borderRadius: "6px", border: "1px solid rgba(56, 189, 248, 0.3)" }}>
-            <span style={{ fontSize: "10px", color: "#94a3b8", fontWeight: 700 }}>Lat:</span>
+          <div style={{ display: "flex", alignItems: "center", gap: "4px", background: "#f6fafb", padding: "2px 6px", borderRadius: "6px", border: "1px solid rgba(56, 189, 248, 0.3)" }}>
+            <span style={{ fontSize: "12px", color: "#425c6b", fontWeight: 700 }}>Lat:</span>
             <input
               type="number"
               step="0.0001"
               value={customLatInput}
               onChange={(e) => setCustomLatInput(e.target.value)}
               onKeyDown={(e) => { if (e.key === "Enter") handleApplyCustomCoords(); }}
-              style={{ width: "62px", background: "#0f172a", border: "1px solid #334155", color: "#8b5cf6", borderRadius: "4px", fontSize: "10px", padding: "2px 4px", fontWeight: 700 }}
+              style={{ width: "62px", background: "#fff", border: "1px solid #334155", color: "#006761", borderRadius: "4px", fontSize: "12px", padding: "2px 4px", fontWeight: 700 }}
             />
-            <span style={{ fontSize: "10px", color: "#94a3b8", fontWeight: 700, marginLeft: "2px" }}>Lon:</span>
+            <span style={{ fontSize: "12px", color: "#425c6b", fontWeight: 700, marginLeft: "2px" }}>Lon:</span>
             <input
               type="number"
               step="0.0001"
               value={customLngInput}
               onChange={(e) => setCustomLngInput(e.target.value)}
               onKeyDown={(e) => { if (e.key === "Enter") handleApplyCustomCoords(); }}
-              style={{ width: "62px", background: "#0f172a", border: "1px solid #334155", color: "#8b5cf6", borderRadius: "4px", fontSize: "10px", padding: "2px 4px", fontWeight: 700 }}
+              style={{ width: "62px", background: "#fff", border: "1px solid #334155", color: "#006761", borderRadius: "4px", fontSize: "12px", padding: "2px 4px", fontWeight: 700 }}
             />
             <button
               onClick={handleApplyCustomCoords}
-              style={{ padding: "2px 6px", borderRadius: "4px", fontSize: "10px", fontWeight: 800, background: "#7c3aed", color: "#ffffff", border: "none", cursor: "pointer" }}
+              style={{ padding: "2px 6px", borderRadius: "4px", fontSize: "12px", fontWeight: 800, background: "#006761", color: "#fff", border: "none", cursor: "pointer" }}
             >
               Go 📍
             </button>
@@ -1111,11 +1125,11 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
             style={{
               padding: "4px 10px",
               borderRadius: "6px",
-              fontSize: "11px",
+              fontSize: "12px",
               fontWeight: 800,
-              background: "linear-gradient(135deg, #059669 0%, #10b981 100%)",
-              color: "#ffffff",
-              border: "1px solid #34d399",
+              background: "linear-gradient(135deg, #006453 0%, #006453 100%)",
+              color: "#fff",
+              border: "1px solid #006453",
               cursor: "pointer",
               boxShadow: "0 0 10px rgba(16, 185, 129, 0.4)",
               display: "flex",
@@ -1126,7 +1140,7 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
           >
             <span>🛡️ Shelters &amp; Mitigations</span>
             {sheltersPlan && (
-              <span style={{ background: "#ffffff", color: "#065f46", fontSize: "9.5px", padding: "1px 5px", borderRadius: "8px", fontWeight: 800 }}>
+              <span style={{ background: "#ffffff", color: "#065f46", fontSize: "12px", padding: "1px 5px", borderRadius: "8px", fontWeight: 800 }}>
                 {sheltersPlan.total_shelters_active} MPCS
               </span>
             )}
@@ -1138,22 +1152,22 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
               style={{
                 padding: "4px 12px",
                 borderRadius: "6px",
-                fontSize: "11px",
+                fontSize: "12px",
                 fontWeight: 700,
                 background: "#dc2626",
-                color: "#ffffff",
+                color: "#fff",
                 border: "none",
                 cursor: "pointer",
               }}
             >
-              ✕ Exit 3D View
+              Back to risk map
             </button>
           )}
         </div>
       </div>
 
       {/* Floating Cyclone Intelligence Card (Top Right, max-width 320px - Step 9) */}
-      <div
+      <div className="city-info"
         style={{
           position: "absolute",
           top: "64px",
@@ -1161,7 +1175,7 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
           width: "250px",
           maxWidth: "320px",
           zIndex: 1050,
-          background: "rgba(6, 12, 22, 0.94)",
+          background: "#f6fafb",
           backdropFilter: "blur(16px)",
           border: "1px solid rgba(239, 68, 68, 0.4)",
           borderRadius: "12px",
@@ -1169,39 +1183,39 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
           display: "flex",
           flexDirection: "column",
           gap: "4px",
-          boxShadow: "0 8px 32px rgba(0,0,0,0.6), 0 0 16px rgba(239, 68, 68, 0.15)",
-          color: "#ffffff",
+          boxShadow: "0 8px 32px rgba(20,47,63,.13), 0 0 16px rgba(239, 68, 68, 0.15)",
+          color: "#102d40",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
             <span style={{ fontSize: "16px" }}>🌀</span>
-            <span style={{ fontSize: "12px", fontWeight: 900, color: "#f87171", letterSpacing: "0.5px" }}>
-              {locationName ? locationName.toUpperCase() : "CYCLONE STORM"}
+            <span style={{ fontSize: "12px", fontWeight: 900, color: "#971936", letterSpacing: "0.5px" }}>
+              {locationName ? locationName.split(" (")[0] : "CYCLONE STORM"}
             </span>
           </div>
-          <span style={{ fontSize: "9px", fontWeight: 800, padding: "2px 6px", borderRadius: "4px", background: "rgba(239, 68, 68, 0.2)", color: "#f87171", border: "1px solid rgba(239, 68, 68, 0.4)" }}>
-            ACTIVE
+          <span style={{ fontSize: "12px", fontWeight: 800, padding: "2px 6px", borderRadius: "4px", background: "rgba(239, 68, 68, 0.2)", color: "#971936", border: "1px solid rgba(239, 68, 68, 0.4)" }}>
+            INPUT
           </span>
         </div>
-        <div style={{ fontSize: "11px", fontWeight: 700, color: "#e2e8f0" }}>
-          {speedKph} km/h • 950 hPa
+        <div style={{ fontSize: "12px", fontWeight: 700, color: "#163446" }}>
+          {speedKph} km/h • {pressureHpa} hPa
         </div>
-        <div style={{ fontSize: "10px", color: "#94a3b8", display: "flex", justifyContent: "space-between" }}>
-          <span>Dyn Pressure: <strong style={{ color: "#f87171" }}>2,800 Pa</strong></span>
-          <span>Heading: <strong style={{ color: "#8b5cf6" }}>{headingDeg}°</strong></span>
+        <div style={{ fontSize: "12px", color: "#425c6b", display: "flex", justifyContent: "space-between" }}>
+          <span>Movement: <strong style={{ color: "#971936" }}>{forwardSpeed} km/h</strong></span>
+          <span>Heading: <strong style={{ color: "#006761" }}>{headingDeg}°</strong></span>
         </div>
       </div>
 
       {/* Floating Compact 3D City Digital Twin Controller (Section 18) */}
-      <div
+      <div className="city-layers"
         style={{
           position: "absolute",
           top: "64px",
           left: "14px",
           width: "270px",
           zIndex: 1050,
-          background: "rgba(6, 12, 22, 0.94)",
+          background: "#f6fafb",
           backdropFilter: "blur(16px)",
           border: "1px solid rgba(56, 189, 248, 0.3)",
           borderRadius: "12px",
@@ -1209,17 +1223,17 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
           display: "flex",
           flexDirection: "column",
           gap: "8px",
-          boxShadow: "0 8px 32px rgba(0,0,0,0.6)",
-          color: "#ffffff",
-          fontSize: "11.5px",
+          boxShadow: "0 8px 32px rgba(20,47,63,.13)",
+          color: "#102d40",
+          fontSize: "12px",
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div>
-            <div style={{ fontSize: "12px", fontWeight: 800, color: "#8b5cf6", letterSpacing: "0.5px" }}>
+            <div style={{ fontSize: "12px", fontWeight: 800, color: "#006761", letterSpacing: "0.5px" }}>
               🏙️ 3D CITY
             </div>
-            <div style={{ fontSize: "10px", color: "#cbd5e1" }}>
+            <div style={{ fontSize: "12px", color: "#284556" }}>
               {currentPreset.label}
             </div>
           </div>
@@ -1227,10 +1241,10 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
             style={{
               padding: "2px 6px",
               borderRadius: "4px",
-              fontSize: "9px",
+              fontSize: "12px",
               fontWeight: 800,
-              background: riskAnalysisStats.maxDamageScore >= 0.55 ? "#ef4444" : "#f59e0b",
-              color: "#ffffff",
+              background: riskAnalysisStats.maxDamageScore >= 0.55 ? "#a71d34" : "#854600",
+              color: "#fff",
             }}
           >
             {riskAnalysisStats.riskLevelLabel}
@@ -1250,11 +1264,11 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
                 flex: 1,
                 padding: "4px 2px",
                 borderRadius: "4px",
-                fontSize: "10px",
+                fontSize: "12px",
                 fontWeight: 700,
-                background: activeCityKey === preset.key ? "#7c3aed" : "rgba(30, 41, 59, 0.8)",
-                color: "#ffffff",
-                border: activeCityKey === preset.key ? "1px solid #8b5cf6" : "1px solid rgba(255,255,255,0.1)",
+                background: activeCityKey === preset.key ? "#006761" : "#f6fafb",
+                color: activeCityKey === preset.key ? "#fff" : "#102d40",
+                border: activeCityKey === preset.key ? "1px solid #006761" : "1px solid #d6e4ea",
                 cursor: "pointer",
               }}
             >
@@ -1264,10 +1278,10 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
         </div>
 
         {/* Interactive Layer Toggles */}
-        <div style={{ display: "flex", flexDirection: "column", gap: "5px", padding: "6px 0", borderTop: "1px solid rgba(255,255,255,0.08)", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "5px", padding: "6px 0", borderTop: "1px solid #d6e4ea", borderBottom: "1px solid #d6e4ea" }}>
           <label style={{ display: "flex", alignItems: "center", justifyContent: "space-between", cursor: "pointer" }}>
             <span>🏢 3D Buildings ({buildingData.buildingList.length})</span>
-            <span style={{ color: "#8b5cf6", fontWeight: 800 }}>● Active</span>
+            <span style={{ color: "#006761", fontWeight: 800 }}>{buildingData.buildingList.length ? "Loaded" : "Unavailable"}</span>
           </label>
           <label style={{ display: "flex", alignItems: "center", justifyContent: "space-between", cursor: "pointer" }}>
             <span>🛣️ OSM Roads ({roadsGeoJson.features.length})</span>
@@ -1294,32 +1308,32 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
         {/* Camera Toolbar & Mode Switcher */}
         <div style={{ display: "flex", flexDirection: "column", gap: "6px", paddingTop: "2px" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-            <span style={{ fontSize: "10px", color: "#94a3b8", fontWeight: 700 }}>Camera:</span>
+            <span style={{ fontSize: "12px", color: "#425c6b", fontWeight: 700 }}>Camera:</span>
             <div style={{ display: "flex", gap: "3px" }}>
               <button
                 onClick={() => mapRef.current?.zoomIn()}
-                style={{ padding: "2px 7px", borderRadius: "4px", fontSize: "11px", fontWeight: 800, background: "rgba(30, 41, 59, 0.9)", color: "#ffffff", border: "1px solid rgba(255,255,255,0.1)", cursor: "pointer" }}
+                style={{ padding: "2px 7px", borderRadius: "4px", fontSize: "12px", fontWeight: 800, background: "#f6fafb", color: "#102d40", border: "1px solid #d6e4ea", cursor: "pointer" }}
                 title="Zoom In"
               >
                 +
               </button>
               <button
                 onClick={() => mapRef.current?.zoomOut()}
-                style={{ padding: "2px 7px", borderRadius: "4px", fontSize: "11px", fontWeight: 800, background: "rgba(30, 41, 59, 0.9)", color: "#ffffff", border: "1px solid rgba(255,255,255,0.1)", cursor: "pointer" }}
+                style={{ padding: "2px 7px", borderRadius: "4px", fontSize: "12px", fontWeight: 800, background: "#f6fafb", color: "#102d40", border: "1px solid #d6e4ea", cursor: "pointer" }}
                 title="Zoom Out"
               >
                 −
               </button>
               <button
                 onClick={handleResetView}
-                style={{ padding: "2px 6px", borderRadius: "4px", fontSize: "10px", fontWeight: 800, background: "rgba(30, 41, 59, 0.9)", color: "#8b5cf6", border: "1px solid rgba(56, 189, 248, 0.3)", cursor: "pointer" }}
+                style={{ padding: "2px 6px", borderRadius: "4px", fontSize: "12px", fontWeight: 800, background: "#f6fafb", color: "#006761", border: "1px solid rgba(56, 189, 248, 0.3)", cursor: "pointer" }}
                 title="Center City"
               >
                 ⌖
               </button>
               <button
                 onClick={() => mapRef.current?.resetNorthPitch({ duration: 600 })}
-                style={{ padding: "2px 6px", borderRadius: "4px", fontSize: "10px", fontWeight: 800, background: "rgba(30, 41, 59, 0.9)", color: "#cbd5e1", border: "1px solid rgba(255,255,255,0.1)", cursor: "pointer" }}
+                style={{ padding: "2px 6px", borderRadius: "4px", fontSize: "12px", fontWeight: 800, background: "#f6fafb", color: "#284556", border: "1px solid #d6e4ea", cursor: "pointer" }}
                 title="Reset North"
               >
                 N
@@ -1334,11 +1348,11 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
                 flex: 1,
                 padding: "5px 4px",
                 borderRadius: "5px",
-                fontSize: "10px",
+                fontSize: "12px",
                 fontWeight: 800,
-                background: viewPerspective === "city3d" ? "#7c3aed" : "rgba(30, 41, 59, 0.8)",
-                color: "#ffffff",
-                border: viewPerspective === "city3d" ? "1px solid #8b5cf6" : "1px solid rgba(255,255,255,0.08)",
+                background: viewPerspective === "city3d" ? "#006761" : "#f6fafb",
+                color: viewPerspective === "city3d" ? "#fff" : "#102d40",
+                border: viewPerspective === "city3d" ? "1px solid #006761" : "1px solid #d6e4ea",
                 cursor: "pointer",
               }}
             >
@@ -1350,11 +1364,11 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
                 flex: 1,
                 padding: "5px 4px",
                 borderRadius: "5px",
-                fontSize: "10px",
+                fontSize: "12px",
                 fontWeight: 800,
-                background: viewPerspective === "street" ? "#7c3aed" : "rgba(30, 41, 59, 0.8)",
-                color: "#ffffff",
-                border: viewPerspective === "street" ? "1px solid #8b5cf6" : "1px solid rgba(255,255,255,0.08)",
+                background: viewPerspective === "street" ? "#006761" : "#f6fafb",
+                color: viewPerspective === "street" ? "#fff" : "#102d40",
+                border: viewPerspective === "street" ? "1px solid #006761" : "1px solid #d6e4ea",
                 cursor: "pointer",
               }}
             >
@@ -1373,7 +1387,7 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
             right: "14px",
             width: "310px",
             zIndex: 1050,
-            background: "rgba(6, 12, 22, 0.95)",
+            background: "#f6fafb",
             backdropFilter: "blur(16px)",
             border: "1px solid rgba(56, 189, 248, 0.4)",
             borderRadius: "12px",
@@ -1382,39 +1396,39 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
             flexDirection: "column",
             gap: "8px",
             boxShadow: "0 8px 32px rgba(0, 0, 0, 0.7)",
-            color: "#ffffff",
-            fontSize: "11px",
+            color: "#102d40",
+            fontSize: "12px",
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid rgba(56, 189, 248, 0.25)", paddingBottom: "6px" }}>
-            <span style={{ fontSize: "11px", fontWeight: 800, color: "#8b5cf6", letterSpacing: "0.5px" }}>
+            <span style={{ fontSize: "12px", fontWeight: 800, color: "#006761", letterSpacing: "0.5px" }}>
               📋 BUILDING ASSESSMENT
             </span>
             <span
               style={{
                 padding: "2px 7px",
                 borderRadius: "4px",
-                fontSize: "9px",
+                fontSize: "12px",
                 fontWeight: 800,
-                background: (selectedBld.damageScore ?? -1) >= 0.55 ? "#ef4444" : (selectedBld.damageScore ?? -1) >= 0.25 ? "#f59e0b" : "#22c55e",
-                color: "#ffffff",
+                background: (selectedBld.damageScore ?? -1) >= 0.55 ? "#a71d34" : (selectedBld.damageScore ?? -1) >= 0.25 ? "#854600" : "#006453",
+                color: "#fff",
               }}
             >
               {selectedBld.classification}
             </span>
           </div>
 
-          <div style={{ fontSize: "13px", fontWeight: 800, color: "#ffffff" }}>
+          <div style={{ fontSize: "13px", fontWeight: 800, color: "#102d40" }}>
             {selectedBld.name}
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "5px", background: "rgba(15, 23, 42, 0.7)", padding: "8px", borderRadius: "6px" }}>
-            <div><span style={{ color: "#94a3b8" }}>Building ID:</span> <strong style={{ color: "#e2e8f0" }}>{selectedBld.id}</strong></div>
-            <div><span style={{ color: "#94a3b8" }}>Height:</span> <strong style={{ color: "#e2e8f0" }}>{selectedBld.height == null ? "Unavailable" : selectedBld.height + " m"}</strong></div>
-            <div><span style={{ color: "#94a3b8" }}>Floors:</span> <strong style={{ color: "#e2e8f0" }}>{selectedBld.stories ?? "Unavailable"}</strong></div>
-            <div><span style={{ color: "#94a3b8" }}>Wind Pressure:</span> <strong style={{ color: "#ef4444" }}>{selectedBld.dynPressurePa == null ? "Unavailable" : (selectedBld.dynPressurePa / 1000).toFixed(2) + " kPa"}</strong></div>
-            <div><span style={{ color: "#94a3b8" }}>Load / Resist:</span> <strong style={{ color: "#f59e0b" }}>{selectedBld.lrr ?? "Unavailable"}</strong></div>
-            <div><span style={{ color: "#94a3b8" }}>Damage index:</span> <strong style={{ color: (selectedBld.damageScore ?? -1) >= 0.55 ? "#ef4444" : "#f59e0b" }}>{selectedBld.damageScore?.toFixed(2) ?? "Unavailable"}</strong></div>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "5px", background: "#f6fafb", padding: "8px", borderRadius: "6px" }}>
+            <div><span style={{ color: "#425c6b" }}>Building ID:</span> <strong style={{ color: "#163446" }}>{selectedBld.id}</strong></div>
+            <div><span style={{ color: "#425c6b" }}>Height:</span> <strong style={{ color: "#163446" }}>{selectedBld.height == null ? "Unavailable" : selectedBld.height + " m"}</strong></div>
+            <div><span style={{ color: "#425c6b" }}>Floors:</span> <strong style={{ color: "#163446" }}>{selectedBld.stories ?? "Unavailable"}</strong></div>
+            <div><span style={{ color: "#425c6b" }}>Wind Pressure:</span> <strong style={{ color: "#a71d34" }}>{selectedBld.dynPressurePa == null ? "Unavailable" : (selectedBld.dynPressurePa / 1000).toFixed(2) + " kPa"}</strong></div>
+            <div><span style={{ color: "#425c6b" }}>Load / Resist:</span> <strong style={{ color: "#854600" }}>{selectedBld.lrr ?? "Unavailable"}</strong></div>
+            <div><span style={{ color: "#425c6b" }}>Damage index:</span> <strong style={{ color: (selectedBld.damageScore ?? -1) >= 0.55 ? "#a71d34" : "#854600" }}>{selectedBld.damageScore?.toFixed(2) ?? "Unavailable"}</strong></div>
           </div>
 
           {/* Nearest Shelter Evacuation Route Button */}
@@ -1428,10 +1442,10 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
                 width: "100%",
                 padding: "6px",
                 borderRadius: "5px",
-                fontSize: "10px",
+                fontSize: "12px",
                 fontWeight: 800,
-                background: "#059669",
-                color: "#ffffff",
+                background: "#006453",
+                color: "#fff",
                 border: "none",
                 cursor: "pointer",
                 display: "flex",
@@ -1450,12 +1464,12 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
           MITIGATION MEASURES & REFUGEE SHELTERS ANALYSIS MODAL (3D COMMAND CENTER)
           ========================================================================= */}
       {showMitigationModal && (
-        <div
+        <div className="city-modal"
           style={{
             position: "absolute",
             inset: 0,
             zIndex: 1300,
-            background: "rgba(3, 7, 18, 0.82)",
+            background: "#f6fafb",
             backdropFilter: "blur(12px)",
             display: "flex",
             alignItems: "center",
@@ -1471,14 +1485,14 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
               width: "100%",
               maxWidth: "880px",
               maxHeight: "90vh",
-              background: "rgba(10, 18, 32, 0.96)",
+              background: "#ffffff",
               border: "1px solid rgba(16, 185, 129, 0.5)",
               borderRadius: "16px",
               boxShadow: "0 24px 64px rgba(0, 0, 0, 0.8), 0 0 32px rgba(16, 185, 129, 0.2)",
               display: "flex",
               flexDirection: "column",
               overflow: "hidden",
-              color: "#ffffff",
+              color: "#102d40",
             }}
           >
             {/* Modal Header */}
@@ -1489,26 +1503,26 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
-                background: "linear-gradient(90deg, rgba(6, 78, 59, 0.5) 0%, rgba(15, 23, 42, 0.8) 100%)",
+                background: "linear-gradient(90deg, #e4f4ee 0%, #f6fafb 100%)",
               }}
             >
               <div>
                 <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                   <span style={{ fontSize: "18px" }}>🛡️</span>
-                  <h3 style={{ margin: 0, fontSize: "15px", fontWeight: 800, color: "#34d399", letterSpacing: "0.5px" }}>
-                    CYCLONE MITIGATION MEASURES &amp; REFUGEE SHELTERS INTELLIGENCE
+                  <h3 style={{ margin: 0, fontSize: "15px", fontWeight: 800, color: "#006453", letterSpacing: "0.5px" }}>
+                    Shelters and mitigation
                   </h3>
                 </div>
-                <div style={{ fontSize: "11px", color: "#94a3b8", marginTop: "2px" }}>
+                <div style={{ fontSize: "12px", color: "#425c6b", marginTop: "2px" }}>
                   Multipurpose Cyclone Shelters (MPCS) Network &middot; IS-875 Part 3 Structural Hardening &middot; Safe Evacuation Corridors
                 </div>
               </div>
               <button
                 onClick={() => setShowMitigationModal(false)}
                 style={{
-                  background: "rgba(30, 41, 59, 0.8)",
-                  border: "1px solid rgba(255, 255, 255, 0.15)",
-                  color: "#cbd5e1",
+                  background: "#f6fafb",
+                  border: "1px solid #d6e4ea",
+                  color: "#284556",
                   fontSize: "14px",
                   fontWeight: 700,
                   width: "32px",
@@ -1528,46 +1542,46 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
             <div style={{ padding: "18px 20px", overflowY: "auto", display: "flex", flexDirection: "column", gap: "16px" }}>
               {/* Top KPI Metric Cards */}
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "10px" }}>
-                <div style={{ background: "rgba(15, 23, 42, 0.8)", border: "1px solid rgba(16, 185, 129, 0.3)", borderRadius: "10px", padding: "10px" }}>
-                  <div style={{ fontSize: "10px", color: "#94a3b8", textTransform: "uppercase", fontWeight: 700 }}>Active MPCS Facilities</div>
-                  <div style={{ fontSize: "18px", fontWeight: 800, color: "#34d399", marginTop: "2px" }}>
+                <div style={{ background: "#f6fafb", border: "1px solid rgba(16, 185, 129, 0.3)", borderRadius: "10px", padding: "10px" }}>
+                  <div style={{ fontSize: "12px", color: "#425c6b", textTransform: "uppercase", fontWeight: 700 }}>Active MPCS Facilities</div>
+                  <div style={{ fontSize: "18px", fontWeight: 800, color: "#006453", marginTop: "2px" }}>
                     {sheltersPlan?.total_shelters_active ?? "Unavailable"} Shelters
                   </div>
-                  <div style={{ fontSize: "10px", color: "#a7f3d0" }}>Pre-positioned Coastal Assets</div>
+                  <div style={{ fontSize: "12px", color: "#163446" }}>Pre-positioned Coastal Assets</div>
                 </div>
 
-                <div style={{ background: "rgba(15, 23, 42, 0.8)", border: "1px solid rgba(56, 189, 248, 0.3)", borderRadius: "10px", padding: "10px" }}>
-                  <div style={{ fontSize: "10px", color: "#94a3b8", textTransform: "uppercase", fontWeight: 700 }}>Reference shelter capacity</div>
-                  <div style={{ fontSize: "18px", fontWeight: 800, color: "#8b5cf6", marginTop: "2px" }}>
-                    {sheltersPlan?.total_capacity.toLocaleString() ?? "Unavailable"} <span style={{ fontSize: "11px", fontWeight: 600 }}>persons</span>
+                <div style={{ background: "#f6fafb", border: "1px solid rgba(56, 189, 248, 0.3)", borderRadius: "10px", padding: "10px" }}>
+                  <div style={{ fontSize: "12px", color: "#425c6b", textTransform: "uppercase", fontWeight: 700 }}>Reference shelter capacity</div>
+                  <div style={{ fontSize: "18px", fontWeight: 800, color: "#006761", marginTop: "2px" }}>
+                    {sheltersPlan?.total_capacity.toLocaleString() ?? "Unavailable"} <span style={{ fontSize: "12px", fontWeight: 600 }}>persons</span>
                   </div>
-                  <div style={{ fontSize: "10px", color: "#bae6fd" }}>Catalogue design capacity</div>
+                  <div style={{ fontSize: "12px", color: "#163446" }}>Catalogue design capacity</div>
                 </div>
 
-                <div style={{ background: "rgba(15, 23, 42, 0.8)", border: "1px solid rgba(239, 68, 68, 0.3)", borderRadius: "10px", padding: "10px" }}>
-                  <div style={{ fontSize: "10px", color: "#94a3b8", textTransform: "uppercase", fontWeight: 700 }}>Immediate Evacuees</div>
-                  <div style={{ fontSize: "18px", fontWeight: 800, color: "#ef4444", marginTop: "2px" }}>
-                    {sheltersPlan?.immediate_evacuation_count?.toLocaleString() ?? "Unavailable"} <span style={{ fontSize: "11px", fontWeight: 600 }}>persons</span>
+                <div style={{ background: "#f6fafb", border: "1px solid rgba(239, 68, 68, 0.3)", borderRadius: "10px", padding: "10px" }}>
+                  <div style={{ fontSize: "12px", color: "#425c6b", textTransform: "uppercase", fontWeight: 700 }}>Immediate Evacuees</div>
+                  <div style={{ fontSize: "18px", fontWeight: 800, color: "#a71d34", marginTop: "2px" }}>
+                    {sheltersPlan?.immediate_evacuation_count?.toLocaleString() ?? "Unavailable"} <span style={{ fontSize: "12px", fontWeight: 600 }}>persons</span>
                   </div>
-                  <div style={{ fontSize: "10px", color: "#fca5a5" }}>Red Zone (&ge;0.55) Risk</div>
+                  <div style={{ fontSize: "12px", color: "#163446" }}>Red Zone (&ge;0.55) Risk</div>
                 </div>
 
-                <div style={{ background: "rgba(15, 23, 42, 0.8)", border: "1px solid rgba(245, 158, 11, 0.3)", borderRadius: "10px", padding: "10px" }}>
-                  <div style={{ fontSize: "10px", color: "#94a3b8", textTransform: "uppercase", fontWeight: 700 }}>Surge Stilt Clearance</div>
-                  <div style={{ fontSize: "18px", fontWeight: 800, color: "#f59e0b", marginTop: "2px" }}>
+                <div style={{ background: "#f6fafb", border: "1px solid rgba(245, 158, 11, 0.3)", borderRadius: "10px", padding: "10px" }}>
+                  <div style={{ fontSize: "12px", color: "#425c6b", textTransform: "uppercase", fontWeight: 700 }}>Surge Stilt Clearance</div>
+                  <div style={{ fontSize: "18px", fontWeight: 800, color: "#854600", marginTop: "2px" }}>
                     Unverified
                   </div>
-                  <div style={{ fontSize: "10px", color: "#fde68a" }}>Surge Height: {surgeHeightM.toFixed(1)}m (scenario input)</div>
+                  <div style={{ fontSize: "12px", color: "#163446" }}>Surge Height: {surgeHeightM.toFixed(1)}m (scenario input)</div>
                 </div>
               </div>
 
               {/* Section 1: Coastal Multipurpose Refugee Shelters Inventory */}
               <div>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-                  <h4 style={{ margin: 0, fontSize: "13px", fontWeight: 800, color: "#8b5cf6", textTransform: "uppercase", display: "flex", alignItems: "center", gap: "6px" }}>
+                  <h4 style={{ margin: 0, fontSize: "13px", fontWeight: 800, color: "#006761", textTransform: "uppercase", display: "flex", alignItems: "center", gap: "6px" }}>
                     <span>🏢</span> Designated Multipurpose Cyclone Shelters (MPCS Roster)
                   </h4>
-                  <span style={{ fontSize: "11px", color: "#94a3b8" }}>
+                  <span style={{ fontSize: "12px", color: "#425c6b" }}>
                     Click &ldquo;Fly to Shelter in 3D&rdquo; to center camera on facility
                   </span>
                 </div>
@@ -1577,8 +1591,8 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
                     <div
                       key={shelter.id}
                       style={{
-                        background: activeShelterId === shelter.id ? "rgba(6, 78, 59, 0.7)" : "rgba(15, 23, 42, 0.75)",
-                        border: "1px solid " + (activeShelterId === shelter.id ? "#34d399" : "rgba(56, 189, 248, 0.25)"),
+                        background: activeShelterId === shelter.id ? "#e4f4ee" : "#f6fafb",
+                        border: "1px solid " + (activeShelterId === shelter.id ? "#006453" : "rgba(56, 189, 248, 0.25)"),
                         borderRadius: "10px",
                         padding: "12px",
                         display: "flex",
@@ -1588,25 +1602,25 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
                     >
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                         <div>
-                          <strong style={{ fontSize: "12px", color: "#f8fafc" }}>{shelter.name}</strong>
-                          <div style={{ fontSize: "10px", color: "#94a3b8" }}>{shelter.district}, {shelter.state}</div>
+                          <strong style={{ fontSize: "12px", color: "#163446" }}>{shelter.name}</strong>
+                          <div style={{ fontSize: "12px", color: "#425c6b" }}>{shelter.district}, {shelter.state}</div>
                         </div>
                         <span
                           style={{
-                            fontSize: "9px",
+                            fontSize: "12px",
                             fontWeight: 800,
                             padding: "2px 6px",
                             borderRadius: "8px",
-                            background: shelter.evacuation_priority === "IMMEDIATE" ? "#dc2626" : shelter.evacuation_priority === "ADVISORY" ? "#d97706" : "#059669",
-                            color: "#ffffff",
+                            background: shelter.evacuation_priority === "IMMEDIATE" ? "#dc2626" : shelter.evacuation_priority === "ADVISORY" ? "#854600" : "#006453",
+                            color: "#fff",
                           }}
                         >
                           {shelter.evacuation_priority}
                         </span>
                       </div>
 
-                      <div style={{ fontSize: "11px", color: "#cbd5e1" }}>
-                        <div>Safe Capacity: <strong style={{ color: "#34d399" }}>{shelter.capacity.toLocaleString()} persons</strong></div>
+                      <div style={{ fontSize: "12px", color: "#284556" }}>
+                        <div>Safe Capacity: <strong style={{ color: "#006453" }}>{shelter.capacity.toLocaleString()} persons</strong></div>
                         <div>Design: <strong>{shelter.facility_type}</strong></div>
                         <div>Distance from eye: <strong>{shelter.distance_km ?? "Unavailable"} km</strong></div>
                       </div>
@@ -1614,16 +1628,16 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
                       {/* Equipment Badges */}
                       <div style={{ display: "flex", gap: "6px", flexWrap: "wrap", marginTop: "2px" }}>
                         {shelter.backup_generator && (
-                          <span style={{ fontSize: "9px", background: "rgba(245, 158, 11, 0.2)", color: "#fcd34d", padding: "1px 5px", borderRadius: "4px" }}>
+                          <span style={{ fontSize: "12px", background: "rgba(245, 158, 11, 0.2)", color: "#163446", padding: "1px 5px", borderRadius: "4px" }}>
                             ⚡ 125 kVA GenSet
                           </span>
                         )}
                         {shelter.helipad && (
-                          <span style={{ fontSize: "9px", background: "rgba(56, 189, 248, 0.2)", color: "#7dd3fc", padding: "1px 5px", borderRadius: "4px" }}>
+                          <span style={{ fontSize: "12px", background: "rgba(56, 189, 248, 0.2)", color: "#163446", padding: "1px 5px", borderRadius: "4px" }}>
                             🚁 Helipad Ready
                           </span>
                         )}
-                        <span style={{ fontSize: "9px", background: "rgba(16, 185, 129, 0.2)", color: "#6ee7b7", padding: "1px 5px", borderRadius: "4px" }}>
+                        <span style={{ fontSize: "12px", background: "rgba(16, 185, 129, 0.2)", color: "#163446", padding: "1px 5px", borderRadius: "4px" }}>
                           🌊 +4.5m Stilt Clearance
                         </span>
                       </div>
@@ -1637,10 +1651,10 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
                           marginTop: "6px",
                           padding: "5px 10px",
                           borderRadius: "6px",
-                          fontSize: "10px",
+                          fontSize: "12px",
                           fontWeight: 800,
-                          background: "#7c3aed",
-                          color: "#ffffff",
+                          background: "#006761",
+                          color: "#fff",
                           border: "none",
                           cursor: "pointer",
                           display: "flex",
@@ -1658,53 +1672,53 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
 
               {/* Section 2: 5 Structural Engineering Mitigation Pillars (IS-875 Part 3) */}
               <div>
-                <h4 style={{ margin: "0 0 8px", fontSize: "13px", fontWeight: 800, color: "#10b981", textTransform: "uppercase", display: "flex", alignItems: "center", gap: "6px" }}>
+                <h4 style={{ margin: "0 0 8px", fontSize: "13px", fontWeight: 800, color: "#006453", textTransform: "uppercase", display: "flex", alignItems: "center", gap: "6px" }}>
                   <span>📐</span> 5 Structural &amp; Engineering Disaster Mitigation Measures
                 </h4>
 
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "10px" }}>
-                  <div style={{ background: "rgba(15, 23, 42, 0.75)", border: "1px solid rgba(56, 189, 248, 0.25)", borderRadius: "8px", padding: "10px" }}>
-                    <div style={{ fontWeight: 800, fontSize: "11px", color: "#8b5cf6", marginBottom: "3px" }}>
+                  <div style={{ background: "#f6fafb", border: "1px solid rgba(56, 189, 248, 0.25)", borderRadius: "8px", padding: "10px" }}>
+                    <div style={{ fontWeight: 800, fontSize: "12px", color: "#006761", marginBottom: "3px" }}>
                       1. Roof Truss Hurricane Tie-Downs
                     </div>
-                    <div style={{ fontSize: "10.5px", color: "#cbd5e1", lineHeight: 1.5 }}>
-                      Galvanized steel hurricane straps between roof rafters and reinforced masonry bond beams. Eliminates upward aerodynamic suction detachment, reducing Load-to-Resistance Ratio (LRR) from <strong style={{ color: "#ef4444" }}>1.45</strong> to <strong style={{ color: "#22c55e" }}>0.62</strong>.
+                    <div style={{ fontSize: "12px", color: "#284556", lineHeight: 1.5 }}>
+                      Galvanized steel hurricane straps between roof rafters and reinforced masonry bond beams. Eliminates upward aerodynamic suction detachment, reducing Load-to-Resistance Ratio (LRR) from <strong style={{ color: "#a71d34" }}>1.45</strong> to <strong style={{ color: "#006453" }}>0.62</strong>.
                     </div>
                   </div>
 
-                  <div style={{ background: "rgba(15, 23, 42, 0.75)", border: "1px solid rgba(56, 189, 248, 0.25)", borderRadius: "8px", padding: "10px" }}>
-                    <div style={{ fontWeight: 800, fontSize: "11px", color: "#8b5cf6", marginBottom: "3px" }}>
+                  <div style={{ background: "#f6fafb", border: "1px solid rgba(56, 189, 248, 0.25)", borderRadius: "8px", padding: "10px" }}>
+                    <div style={{ fontWeight: 800, fontSize: "12px", color: "#006761", marginBottom: "3px" }}>
                       2. Window Impact Storm Shutters
                     </div>
-                    <div style={{ fontSize: "10.5px", color: "#cbd5e1", lineHeight: 1.5 }}>
+                    <div style={{ fontSize: "12px", color: "#284556", lineHeight: 1.5 }}>
                       Boarding or aluminum roll-down shutters prevent glass breach. A single broken windward window induces internal pressurization ($+0.8 C_p$), doubling net roof uplift force and triggering catastrophic structural roof loss.
                     </div>
                   </div>
 
-                  <div style={{ background: "rgba(15, 23, 42, 0.75)", border: "1px solid rgba(56, 189, 248, 0.25)", borderRadius: "8px", padding: "10px" }}>
-                    <div style={{ fontWeight: 800, fontSize: "11px", color: "#8b5cf6", marginBottom: "3px" }}>
+                  <div style={{ background: "#f6fafb", border: "1px solid rgba(56, 189, 248, 0.25)", borderRadius: "8px", padding: "10px" }}>
+                    <div style={{ fontWeight: 800, fontSize: "12px", color: "#006761", marginBottom: "3px" }}>
                       3. Upwind Obstacle Sheltering (15% Reduction)
                     </div>
-                    <div style={{ fontSize: "10.5px", color: "#cbd5e1", lineHeight: 1.5 }}>
-                      Directional upwind structures and mature Casuarina tree belts provide aerodynamic roughness shielding. Reduces effective dynamic wind loading $q \cdot C_d$ by <strong style={{ color: "#34d399" }}>8%–15%</strong> (Shelter Factor $0.85$–$0.92$).
+                    <div style={{ fontSize: "12px", color: "#284556", lineHeight: 1.5 }}>
+                      Directional upwind structures and mature Casuarina tree belts provide aerodynamic roughness shielding. Reduces effective dynamic wind loading $q \cdot C_d$ by <strong style={{ color: "#006453" }}>8%–15%</strong> (Shelter Factor $0.85$–$0.92$).
                     </div>
                   </div>
 
-                  <div style={{ background: "rgba(15, 23, 42, 0.75)", border: "1px solid rgba(56, 189, 248, 0.25)", borderRadius: "8px", padding: "10px" }}>
-                    <div style={{ fontWeight: 800, fontSize: "11px", color: "#8b5cf6", marginBottom: "3px" }}>
+                  <div style={{ background: "#f6fafb", border: "1px solid rgba(56, 189, 248, 0.25)", borderRadius: "8px", padding: "10px" }}>
+                    <div style={{ fontWeight: 800, fontSize: "12px", color: "#006761", marginBottom: "3px" }}>
                       4. RCC Stilted Elevation &amp; Scour Piles
                     </div>
-                    <div style={{ fontSize: "10.5px", color: "#cbd5e1", lineHeight: 1.5 }}>
+                    <div style={{ fontSize: "12px", color: "#284556", lineHeight: 1.5 }}>
                       Elevates shelter functional floors Unverified on reinforced concrete pile stilts. Allows high-velocity storm surge and hydrodynamic wave pounding to flow beneath living quarters without hydrostatic wall collapse.
                     </div>
                   </div>
 
-                  <div style={{ background: "rgba(15, 23, 42, 0.75)", border: "1px solid rgba(56, 189, 248, 0.25)", borderRadius: "8px", padding: "10px", gridColumn: "span 2" }}>
-                    <div style={{ fontWeight: 800, fontSize: "11px", color: "#8b5cf6", marginBottom: "3px" }}>
+                  <div style={{ background: "#f6fafb", border: "1px solid rgba(56, 189, 248, 0.25)", borderRadius: "8px", padding: "10px", gridColumn: "span 2" }}>
+                    <div style={{ fontWeight: 800, fontSize: "12px", color: "#006761", marginBottom: "3px" }}>
                       5. Coastal Mangrove &amp; Casuarina Bio-Shields
                     </div>
-                    <div style={{ fontSize: "10.5px", color: "#cbd5e1", lineHeight: 1.5 }}>
-                      Dense mangrove forest buffer zones physically attenuate and dissipate up to <strong style={{ color: "#34d399" }}>66% of cyclone wave energy</strong> within the first 100 meters of shoreline, protecting inland masonry dwellings from catastrophic hydrodynamic scour.
+                    <div style={{ fontSize: "12px", color: "#284556", lineHeight: 1.5 }}>
+                      Dense mangrove forest buffer zones physically attenuate and dissipate up to <strong style={{ color: "#006453" }}>66% of cyclone wave energy</strong> within the first 100 meters of shoreline, protecting inland masonry dwellings from catastrophic hydrodynamic scour.
                     </div>
                   </div>
                 </div>
@@ -1713,7 +1727,7 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
               {/* Section 3: Sector Evacuation Priority Corridors */}
               {sheltersPlan?.ward_priorities && sheltersPlan.ward_priorities.length > 0 && (
                 <div>
-                  <h4 style={{ margin: "0 0 8px", fontSize: "13px", fontWeight: 800, color: "#f59e0b", textTransform: "uppercase", display: "flex", alignItems: "center", gap: "6px" }}>
+                  <h4 style={{ margin: "0 0 8px", fontSize: "13px", fontWeight: 800, color: "#854600", textTransform: "uppercase", display: "flex", alignItems: "center", gap: "6px" }}>
                     <span>🚨</span> Sector-Level Evacuation Routing &amp; Priority Directives
                   </h4>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "8px" }}>
@@ -1721,22 +1735,22 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
                       <div
                         key={w.ward_id}
                         style={{
-                          background: "rgba(15, 23, 42, 0.8)",
+                          background: "#f6fafb",
                           borderLeft: `4px solid ${w.color}`,
                           borderRadius: "6px",
                           padding: "8px 10px",
-                          fontSize: "10.5px",
+                          fontSize: "12px",
                         }}
                       >
-                        <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 800, color: "#f8fafc" }}>
+                        <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 800, color: "#163446" }}>
                           <span>{w.name}</span>
                           <span style={{ color: w.color }}>[{w.risk_level}]</span>
                         </div>
-                        <div style={{ color: "#cbd5e1", marginTop: "2px" }}>
+                        <div style={{ color: "#284556", marginTop: "2px" }}>
                           {w.action}
                         </div>
-                        <div style={{ color: "#94a3b8", marginTop: "4px", fontSize: "10px" }}>
-                          Assigned Shelter: <strong style={{ color: "#8b5cf6" }}>{w.nearest_shelter}</strong> ({w.distance_km} km)
+                        <div style={{ color: "#425c6b", marginTop: "4px", fontSize: "12px" }}>
+                          Assigned Shelter: <strong style={{ color: "#006761" }}>{w.nearest_shelter}</strong> ({w.distance_km} km)
                         </div>
                       </div>
                     ))}
@@ -1750,26 +1764,24 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
 
       {/* No Buildings Warning */}
       {buildingData.buildingList.length === 0 && (
-        <div style={{
+        <div className="city-warning" style={{
           position: "absolute",
-          top: "50%",
-          left: "50%",
-          transform: "translate(-50%, -50%)",
-          background: "rgba(6, 12, 22, 0.95)",
+          bottom: "38px",
+          right: "14px",
+          pointerEvents: "none",
+          background: "#f6fafb",
           border: "1px solid rgba(245, 158, 11, 0.6)",
           borderRadius: "12px",
-          padding: "20px 28px",
+          padding: "10px",
           zIndex: 1200,
           textAlign: "center",
           maxWidth: "340px",
         }}>
-          <div style={{ fontSize: "28px", marginBottom: "8px" }}>⚠️</div>
-          <div style={{ fontSize: "13px", fontWeight: 800, color: "#f59e0b", marginBottom: "6px" }}>
-            3D BUILDING DATA UNAVAILABLE
+          <div style={{ fontSize: "13px", fontWeight: 800, color: "#854600", marginBottom: "6px" }}>
+            Building footprints unavailable
           </div>
-          <div style={{ fontSize: "11px", color: "#94a3b8", lineHeight: 1.5 }}>
-            No building footprints loaded for this location.
-            Try selecting a preset city (Digha, Puri, or Vizag) from the controls above.
+          <div style={{ fontSize: "12px", color: "#425c6b", lineHeight: 1.5 }}>
+            Try Digha, Puri or Visakhapatnam.
           </div>
         </div>
       )}
@@ -1782,39 +1794,39 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
             left: `${Math.min(hoverPos.x + 14, window.innerWidth - 220)}px`,
             top: `${Math.max(hoverPos.y - 45, 60)}px`,
             zIndex: 1150,
-            background: "rgba(10, 18, 32, 0.95)",
+            background: "#ffffff",
             backdropFilter: "blur(12px)",
             border: "1px solid rgba(56, 189, 248, 0.4)",
             borderRadius: "8px",
             padding: "8px 12px",
-            boxShadow: "0 8px 24px rgba(0,0,0,0.6)",
+            boxShadow: "0 8px 24px rgba(20,47,63,.13)",
             pointerEvents: "none",
-            color: "#ffffff",
-            fontSize: "11px",
+            color: "#102d40",
+            fontSize: "12px",
             minWidth: "180px",
             maxWidth: "240px",
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "3px" }}>
-            <span style={{ fontWeight: 800, color: "#8b5cf6", fontSize: "11.5px" }}>{hoveredBld.name}</span>
+            <span style={{ fontWeight: 800, color: "#006761", fontSize: "12px" }}>{hoveredBld.name}</span>
             <span
               style={{
-                fontSize: "9px",
+                fontSize: "12px",
                 fontWeight: 800,
                 padding: "1px 5px",
                 borderRadius: "4px",
-                background: (hoveredBld.damageScore ?? -1) >= 0.55 ? "#ef4444" : (hoveredBld.damageScore ?? -1) >= 0.25 ? "#f59e0b" : "#22c55e",
-                color: "#ffffff",
+                background: (hoveredBld.damageScore ?? -1) >= 0.55 ? "#a71d34" : (hoveredBld.damageScore ?? -1) >= 0.25 ? "#854600" : "#006453",
+                color: "#fff",
               }}
             >
               {hoveredBld.classification}
             </span>
           </div>
-          <div style={{ fontSize: "10px", color: "#cbd5e1", display: "flex", justifyContent: "space-between" }}>
+          <div style={{ fontSize: "12px", color: "#284556", display: "flex", justifyContent: "space-between" }}>
             <span>{hoveredBld.stories} Floors ({hoveredBld.height}m)</span>
-            <span>Wind: <strong style={{ color: "#ef4444" }}>{hoveredBld.windKph ?? "Unavailable"} km/h</strong></span>
+            <span>Wind: <strong style={{ color: "#a71d34" }}>{hoveredBld.windKph ?? "Unavailable"} km/h</strong></span>
           </div>
-          <div style={{ fontSize: "9px", color: "#94a3b8", marginTop: "3px", textAlign: "center" }}>
+          <div style={{ fontSize: "12px", color: "#425c6b", marginTop: "3px", textAlign: "center" }}>
             💡 Click to inspect structural dossier
           </div>
         </div>
@@ -1830,12 +1842,12 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
         <button
           onClick={() => setShowDebug(!showDebug)}
           style={{
-            background: "rgba(6, 12, 22, 0.85)",
+            background: "#f6fafb",
             border: "1px solid rgba(56, 189, 248, 0.3)",
             borderRadius: "6px",
             padding: "4px 10px",
-            fontSize: "10px",
-            color: "#94a3b8",
+            fontSize: "12px",
+            color: "#425c6b",
             cursor: "pointer",
             marginBottom: showDebug ? "6px" : "0",
           }}
@@ -1844,35 +1856,35 @@ levels property: ${firstFeat?.properties?.["building:levels"] !== undefined || f
         </button>
         {showDebug && (
           <div style={{
-            background: "rgba(6, 12, 22, 0.94)",
+            background: "#f6fafb",
             backdropFilter: "blur(16px)",
-            border: debugInfo.featureCount === 0 ? "1.5px solid #ef4444" : "1px solid rgba(56, 189, 248, 0.35)",
+            border: debugInfo.featureCount === 0 ? "1.5px solid #a71d34" : "1px solid rgba(56, 189, 248, 0.35)",
             borderRadius: "10px",
             padding: "10px 14px",
-            fontSize: "10.5px",
+            fontSize: "12px",
             fontFamily: "var(--type-ui)",
-            color: "#cbd5e1",
+            color: "#284556",
             lineHeight: 1.6,
             minWidth: "210px",
-            boxShadow: "0 8px 32px rgba(0,0,0,0.6)",
+            boxShadow: "0 8px 32px rgba(20,47,63,.13)",
           }}>
-            <div style={{ fontWeight: 900, color: "#8b5cf6", marginBottom: "4px", fontSize: "11px", letterSpacing: "0.5px" }}>
+            <div style={{ fontWeight: 900, color: "#006761", marginBottom: "4px", fontSize: "12px", letterSpacing: "0.5px" }}>
               3D CITY STATUS
             </div>
             {debugInfo.featureCount === 0 ? (
-              <div style={{ color: "#ef4444", fontWeight: 800, padding: "4px 0" }}>
+              <div style={{ color: "#a71d34", fontWeight: 800, padding: "4px 0" }}>
                 ❌ BUILDING DATA NOT LOADED
               </div>
             ) : (
               <>
-                <div><span style={{ color: "#94a3b8" }}>MapLibre: </span><span style={{ color: "#22c55e", fontWeight: 700 }}>READY</span></div>
-                <div><span style={{ color: "#94a3b8" }}>Satellite: </span><span style={{ color: "#22c55e", fontWeight: 700 }}>READY</span></div>
-                <div><span style={{ color: "#94a3b8" }}>Buildings: </span><span style={{ color: "#22c55e", fontWeight: 700 }}>READY</span></div>
-                <div><span style={{ color: "#94a3b8" }}>Building Features: </span><strong style={{ color: "#8b5cf6" }}>{debugInfo.featureCount.toLocaleString()}</strong></div>
-                <div><span style={{ color: "#94a3b8" }}>3D Extrusion: </span><span style={{ color: "#22c55e", fontWeight: 700 }}>{debugInfo.layerActive ? "ACTIVE" : "MISSING"}</span></div>
-                <div><span style={{ color: "#94a3b8" }}>Roads: </span><span style={{ color: "#22c55e", fontWeight: 700 }}>{debugInfo.roadCount > 0 ? "READY" : "EMPTY"}</span></div>
-                <div style={{ borderTop: "1px solid rgba(255,255,255,0.08)", marginTop: "4px", paddingTop: "4px" }}>
-                  <div style={{ color: "#94a3b8", fontWeight: 700, marginBottom: "2px" }}>Camera:</div>
+                <div><span style={{ color: "#425c6b" }}>MapLibre: </span><span style={{ color: "#006453", fontWeight: 700 }}>READY</span></div>
+                <div><span style={{ color: "#425c6b" }}>Satellite: </span><span style={{ color: "#006453", fontWeight: 700 }}>READY</span></div>
+                <div><span style={{ color: "#425c6b" }}>Buildings: </span><span style={{ color: "#006453", fontWeight: 700 }}>READY</span></div>
+                <div><span style={{ color: "#425c6b" }}>Building Features: </span><strong style={{ color: "#006761" }}>{debugInfo.featureCount.toLocaleString()}</strong></div>
+                <div><span style={{ color: "#425c6b" }}>3D Extrusion: </span><span style={{ color: "#006453", fontWeight: 700 }}>{debugInfo.layerActive ? "INPUT" : "MISSING"}</span></div>
+                <div><span style={{ color: "#425c6b" }}>Roads: </span><span style={{ color: "#006453", fontWeight: 700 }}>{debugInfo.roadCount > 0 ? "READY" : "EMPTY"}</span></div>
+                <div style={{ borderTop: "1px solid #d6e4ea", marginTop: "4px", paddingTop: "4px" }}>
+                  <div style={{ color: "#425c6b", fontWeight: 700, marginBottom: "2px" }}>Camera:</div>
                   <div>Zoom {telemetry.zoom || "16.5"}</div>
                   <div>Pitch {telemetry.tiltDeg}°</div>
                   <div>Bearing {telemetry.headingDeg}°</div>
